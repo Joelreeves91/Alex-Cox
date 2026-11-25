@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PT62 Anatomy · OSSM</title>
+<style>
+:root{
+  --paper:#EFECE5; --panel:#F7F5EF; --ink:#26292F; --dim:#6B6E66; --line:#D8D3C6;
+  --muscle:#8E3B2C; --muscle-soft:#F0E2DC; --bone:#31656D; --bone-soft:#DFE8E7;
+  --amber:#8A6320; --amber-soft:#EFE6D2; --green:#3E6B45; --green-soft:#E1EADF;
+  --red:#9C3A32; --red-soft:#F0DEDB;
+  color-scheme: light dark;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#16181C; --panel:#1E2126; --ink:#E8E5DD; --dim:#9A9D94; --line:#34373D;
+    --muscle:#CB6A52; --muscle-soft:#33231F; --bone:#79AEB4; --bone-soft:#1E2E30;
+    --amber:#C99B4F; --amber-soft:#2E2718; --green:#7FAE86; --green-soft:#1F2B21;
+    --red:#D07A70; --red-soft:#33201E;
+  }
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;min-height:100%;line-height:1.45;}
+.wrap{max-width:560px;margin:0 auto;padding:14px 16px 72px;}
+header.site{display:flex;align-items:baseline;justify-content:space-between;border-bottom:2px solid var(--ink);padding:10px 0 8px;margin-bottom:14px;}
+.brand{font-family:Georgia,'Times New Roman',serif;font-size:21px;font-weight:700;letter-spacing:.3px;}
+.brand em{font-style:normal;color:var(--muscle);}
+.cohort{font-size:12px;color:var(--dim);}
+h2.plate{font-family:Georgia,serif;font-size:18px;font-weight:700;margin:4px 0 10px;}
+.fig{font-family:Georgia,serif;font-style:italic;color:var(--dim);font-size:13px;}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:12px;}
+.testrow{display:flex;gap:10px;align-items:baseline;border-top:1px solid var(--line);padding:10px 2px;cursor:pointer;}
+.testrow:first-of-type{border-top:none;}
+.testrow .n{font-family:Georgia,serif;font-size:22px;color:var(--muscle);min-width:26px;}
+.testrow .t{flex:1;}
+.testrow .t b{font-size:15px;}
+.testrow .t .sub{font-size:12px;color:var(--dim);}
+.testrow .due{font-size:12px;color:var(--dim);text-align:right;white-space:nowrap;}
+.due.soon{color:var(--red);font-weight:600;}
+.btn{display:block;width:100%;background:var(--panel);border:1px solid var(--line);color:var(--ink);border-radius:9px;padding:12px 14px;font-size:15px;cursor:pointer;text-align:left;margin-bottom:8px;font-family:inherit;}
+.btn:active{transform:translateY(1px);}
+.btn.primary{background:var(--ink);color:var(--paper);border-color:var(--ink);text-align:center;font-weight:600;}
+.btn.ghost{background:transparent;}
+.btn.correct{border-color:var(--green);background:var(--green-soft);}
+.btn.wrong{border-color:var(--red);background:var(--red-soft);}
+.btn:disabled{opacity:.6;}
+.btnrow{display:flex;gap:8px;}
+.btnrow .btn{text-align:center;}
+.badge{display:inline-block;font-size:11px;border-radius:5px;padding:2px 8px;font-weight:600;}
+.badge.detail{background:var(--amber-soft);color:var(--amber);}
+.badge.general{background:var(--bone-soft);color:var(--bone);}
+.badge.deep{background:var(--panel);border:1px dashed var(--dim);color:var(--dim);font-weight:500;}
+.badge.region{background:var(--muscle-soft);color:var(--muscle);}
+.qtext{font-size:17px;line-height:1.4;margin:8px 0 14px;font-weight:600;}
+.why{border-left:3px solid var(--green);background:var(--green-soft);border-radius:0 8px 8px 0;padding:10px 12px;font-size:14px;margin-top:10px;}
+.why.bad{border-left-color:var(--red);background:var(--red-soft);}
+.mini{font-size:12px;color:var(--dim);}
+.topnav{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:13px;color:var(--dim);}
+a.lnk{color:var(--bone);cursor:pointer;text-decoration:underline;background:none;border:none;font:inherit;padding:0;}
+.flash{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:18px 16px;min-height:220px;display:flex;flex-direction:column;justify-content:center;cursor:pointer;}
+.flash .name{font-family:Georgia,serif;font-size:24px;margin:6px 0 10px;}
+.oia{margin-top:10px;font-size:14.5px;}
+.oia dt{font-weight:700;font-size:12px;color:var(--muscle);margin-top:9px;}
+.oia dd{margin:1px 0 0;}
+.bar{height:7px;background:var(--line);border-radius:4px;overflow:hidden;margin:6px 0 12px;}
+.bar i{display:block;height:100%;background:var(--muscle);transition:width .25s;}
+.statgrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;text-align:center;margin:8px 0;}
+.statgrid .v{font-family:Georgia,serif;font-size:24px;}
+.statgrid .k{font-size:11px;color:var(--dim);}
+.platebox{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px;overflow:hidden;}
+.platebox svg{width:100%;height:auto;display:block;touch-action:manipulation;}
+.pin{cursor:pointer;}
+.pin circle{fill:var(--panel);stroke:var(--muscle);stroke-width:1.6;}
+.pin.bonepin circle{stroke:var(--bone);}
+.pin.deep circle{stroke-dasharray:3 2;}
+.pin text{font-size:10px;font-weight:700;fill:var(--ink);text-anchor:middle;dominant-baseline:central;}
+.pin.done-right circle{fill:var(--green);stroke:var(--green);}
+.pin.done-wrong circle{fill:var(--red);stroke:var(--red);}
+.pin.done-right text,.pin.done-wrong text{fill:#fff;}
+.pin.active circle{stroke-width:3;}
+.figure-outline{fill:none;stroke:var(--dim);stroke-width:1.4;}
+.figure-fill{fill:var(--line);opacity:.25;stroke:none;}
+.sheet{position:fixed;left:0;right:0;bottom:0;background:var(--panel);border-top:1px solid var(--line);padding:14px 16px calc(14px + env(safe-area-inset-bottom,0px));box-shadow:0 -6px 24px rgba(0,0,0,.18);z-index:30;}
+.sheet input{width:100%;background:var(--paper);border:1px solid var(--line);border-radius:9px;color:var(--ink);padding:12px;font-size:16px;font-family:inherit;margin:8px 0;}
+.sheet input:focus{outline:2px solid var(--muscle);outline-offset:0;border-color:var(--muscle);}
+.answer-reveal{font-family:Georgia,serif;font-size:18px;margin-top:4px;}
+.listline{display:flex;justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding:8px 2px;font-size:14px;}
+.listline:first-child{border-top:none;}
+.footer-note{text-align:center;color:var(--dim);font-size:11px;margin-top:22px;}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="site">
+  <div class="brand">PT62 <em>Anatomy</em></div>
+  <div class="cohort">OSSM · Soft Tissue Therapy</div>
+</header>
+<div id="app"></div>
+<div class="footer-note">Built for Alex · progress saves on this device</div>
+</div>
+<script>
+"use strict";
+/* ================= DATA: MUSCLES =================
+ tier: 'detail' = attachments + actions in good detail (orange rows)
+       'general' = general attachments and actions only (white rows)
+ NOTE FOR JOEL: tier assignments are best-guess from the photo of the
+ sheet - verify against the real sheet and flip any that are wrong.
+ deep: true = not directly palpable at surface (dashed pin on plates) */
+const MUSCLES=[
+// ---- ANTERIOR TORSO (Test 2) ----
+{id:"scalenes",name:"Scalenes",region:"Anterior Torso",test:2,tier:"general",deep:false,
+ loc:"Deep lateral neck - transverse processes of cervical vertebrae down to ribs 1-2.",
+ a:"Laterally flex the neck; elevate ribs 1-2 to assist inspiration.",accept:["scalene"]},
+{id:"scm",name:"Sternocleidomastoid",region:"Anterior Torso",test:2,tier:"detail",deep:false,
+ o:"Manubrium of sternum and medial third of clavicle.",i:"Mastoid process (of the temporal bone).",
+ a:"Unilaterally: laterally flexes neck to same side and rotates head to opposite side. Bilaterally: flexes the neck; assists inspiration.",
+ accept:["scm","sterno cleido mastoid"]},
+{id:"subclavius",name:"Subclavius",region:"Anterior Torso",test:2,tier:"detail",deep:true,
+ o:"First rib and its costal cartilage.",i:"Inferior surface of the clavicle.",
+ a:"Depresses and stabilises the clavicle at the sternoclavicular joint.",accept:[]},
+{id:"pecmajor",name:"Pectoralis Major",region:"Anterior Torso",test:2,tier:"detail",deep:false,
+ o:"Medial half of clavicle, sternum and costal cartilages of ribs 1-6.",
+ i:"Lateral lip of the bicipital groove of the humerus.",
+ a:"Adducts and medially rotates the humerus; clavicular fibres flex the shoulder, sternal fibres extend it from a flexed position; horizontal adduction.",
+ accept:["pec major","pecs","pectoralis"]},
+{id:"pecminor",name:"Pectoralis Minor",region:"Anterior Torso",test:2,tier:"detail",deep:true,
+ o:"Anterior surfaces of ribs 3-5.",i:"Coracoid process of the scapula.",
+ a:"Depresses, protracts and downwardly rotates the scapula; assists inspiration by lifting the ribs when the scapula is fixed.",
+ accept:["pec minor"]},
+{id:"serratusant",name:"Serratus Anterior",region:"Anterior Torso",test:2,tier:"general",deep:false,
+ loc:"Side of the ribcage - outer surfaces of ribs 1-9 wrapping back to the medial border of the scapula (costal surface).",
+ a:"Protracts and upwardly rotates the scapula; holds the scapula flat against the ribcage.",accept:["serratus"]},
+{id:"rectusabd",name:"Rectus Abdominis",region:"Anterior Torso",test:2,tier:"detail",deep:false,
+ o:"Pubic crest and pubic symphysis.",i:"Xiphoid process and costal cartilages of ribs 5-7.",
+ a:"Flexes the trunk; posteriorly tilts the pelvis; compresses the abdomen.",accept:["rectus abdominus","abs"]},
+{id:"obliques",name:"Internal and External Obliques",region:"Anterior Torso",test:2,tier:"general",deep:false,
+ loc:"Lateral abdominal wall between the lower ribs, iliac crest and the linea alba.",
+ a:"Rotate and laterally flex the trunk (external rotates to the opposite side, internal to the same side); both flex the trunk and compress the abdomen.",
+ accept:["obliques","internal oblique","external oblique","internal and external oblique"]},
+{id:"tva",name:"Transverse Abdominals",region:"Anterior Torso",test:2,tier:"general",deep:true,
+ loc:"Deepest abdominal layer - fibres wrap horizontally around the trunk from the lower ribs, thoracolumbar fascia and iliac crest to the linea alba.",
+ a:"Compresses the abdomen; core stabilisation (no trunk movement of its own).",
+ accept:["transverse abdominis","transversus abdominis","tva","transverse abdominal"]},
+{id:"intercostals",name:"Internal and External Intercostals",region:"Anterior Torso",test:2,tier:"general",deep:true,
+ loc:"Between adjacent ribs, in two layers around the ribcage.",
+ a:"Externals lift the ribs for inspiration; internals depress the ribs in forced expiration; both stabilise the ribcage.",
+ accept:["intercostals","intercostal"]},
+{id:"diaphragm",name:"Diaphragm",region:"Anterior Torso",test:2,tier:"general",deep:true,
+ loc:"Dome-shaped sheet sealing the bottom of the ribcage - from the costal margin, xiphoid process and lumbar vertebrae into its own central tendon.",
+ a:"Prime mover of inspiration - flattens as it contracts, drawing air into the lungs.",accept:[]},
+{id:"pelvicfloor",name:"Pelvic Floor",region:"Anterior Torso",test:2,tier:"general",deep:true,
+ loc:"Muscular sling across the base of the pelvis, from the pubis back to the coccyx.",
+ a:"Supports the pelvic organs; continence; works with the diaphragm and deep abdominals in core stability.",
+ accept:["pelvic floor muscles"]},
+// ---- POSTERIOR TORSO (Test 2) ----
+{id:"erectorspinae",name:"Erector Spinae (group)",region:"Posterior Torso",test:2,tier:"general",deep:false,
+ loc:"Three columns (iliocostalis, longissimus, spinalis) running from the sacrum and iliac crest up the spine to the ribs, vertebrae and base of the skull.",
+ a:"Bilaterally: extend the spine. Unilaterally: laterally flex the spine. Control trunk flexion eccentrically.",
+ accept:["erector spinae","erectors","spinal erectors"]},
+{id:"multifidus",name:"Multifidus",region:"Posterior Torso",test:2,tier:"general",deep:true,
+ loc:"Deep spinal muscle - short fibres from the sacrum and transverse processes up to spinous processes 2-4 vertebrae above, along the whole spine.",
+ a:"Segmental stabilisation of the spine; assists extension and rotation.",accept:[]},
+{id:"levscap",name:"Levator Scapulae",region:"Posterior Torso",test:2,tier:"detail",deep:false,
+ o:"Transverse processes of C1-C4.",i:"Superior angle and upper medial border of the scapula.",
+ a:"Elevates and downwardly rotates the scapula; laterally flexes the neck when the scapula is fixed.",
+ accept:["levator scap","lev scap"]},
+{id:"traps",name:"Trapezius",region:"Posterior Torso",test:2,tier:"detail",deep:false,
+ o:"External occipital protuberance, nuchal ligament and spinous processes of C7-T12.",
+ i:"Lateral third of clavicle, acromion and spine of the scapula.",
+ a:"Upper fibres elevate the scapula and extend the neck; middle fibres retract; lower fibres depress; upper and lower together upwardly rotate the scapula.",
+ accept:["traps","trapezium muscle"]},
+{id:"rhomboids",name:"Rhomboids",region:"Posterior Torso",test:2,tier:"detail",deep:true,
+ o:"Spinous processes of C7-T5.",i:"Medial border of the scapula, below the spine of the scapula.",
+ a:"Retract, elevate and downwardly rotate the scapula.",accept:["rhomboid","rhomboid major and minor"]},
+{id:"lats",name:"Latissimus Dorsi",region:"Posterior Torso",test:2,tier:"general",deep:false,
+ loc:"Broad sheet across the lower back - thoracolumbar fascia, spinous processes of T7 down, iliac crest and lower ribs, converging into the bicipital groove of the humerus.",
+ a:"Extends, adducts and medially rotates the humerus (pulling movements).",
+ accept:["lats","lat dorsi","latissimus"]},
+{id:"ql",name:"Quadratus Lumborum",region:"Posterior Torso",test:2,tier:"general",deep:true,
+ loc:"Deep in the posterior abdominal wall - iliac crest up to the 12th rib and transverse processes of L1-L4.",
+ a:"Laterally flexes the trunk; hikes the hip; fixes the 12th rib during breathing.",
+ accept:["ql","quadratus lumborium"]},
+// ---- ANTERIOR HIP (Test 1) ----
+{id:"psoas",name:"Psoas",region:"Anterior Hip",test:1,tier:"detail",deep:true,
+ o:"Bodies and transverse processes of T12-L5.",i:"Lesser trochanter of the femur (shared with iliacus).",
+ a:"Flexes the hip; flexes the trunk on the hip; assists lateral rotation of the hip.",
+ accept:["psoas major","iliopsoas"]},
+{id:"iliacus",name:"Iliacus",region:"Anterior Hip",test:1,tier:"general",deep:true,
+ loc:"Fills the iliac fossa on the inside of the pelvis, joining psoas into the lesser trochanter.",
+ a:"Flexes the hip (part of iliopsoas).",accept:[]},
+{id:"recfem",name:"Rectus Femoris",region:"Anterior Hip",test:1,tier:"detail",deep:false,
+ o:"Anterior inferior iliac spine (AIIS).",i:"Tibial tuberosity, via the patella and patellar tendon.",
+ a:"Extends the knee and flexes the hip - the only quadriceps muscle to cross both joints.",
+ accept:["rec fem"]},
+{id:"tfl",name:"Tensor Fascia Lata",region:"Anterior Hip",test:1,tier:"general",deep:false,
+ loc:"Small muscle just behind the ASIS on the iliac crest, blending into the iliotibial band which runs to the lateral tibia.",
+ a:"Flexes, abducts and medially rotates the hip; tensions the ITB to stabilise the knee.",
+ accept:["tfl","tensor fasciae latae","tensor fascia latae"]},
+// ---- POSTERIOR HIP (Test 1) ----
+{id:"glutemax",name:"Gluteus Maximus",region:"Posterior Hip",test:1,tier:"detail",deep:false,
+ o:"Posterior iliac crest, posterior sacrum and coccyx, sacrotuberous ligament.",
+ i:"Gluteal tuberosity of the femur and the iliotibial band.",
+ a:"Extends and laterally rotates the hip; powerful in climbing, sprinting and rising from sitting.",
+ accept:["glute max","glut max"]},
+{id:"glutemedmin",name:"Gluteus Medius and Minimus",region:"Posterior Hip",test:1,tier:"detail",deep:false,
+ o:"External surface of the ilium, between the gluteal lines.",i:"Greater trochanter of the femur.",
+ a:"Abduct the hip; anterior fibres medially rotate; stabilise the pelvis on the stance leg during gait.",
+ accept:["gluteus medius","gluteus minimus","glute med","glute min","glute med and min"]},
+{id:"piriformis",name:"Piriformis",region:"Posterior Hip",test:1,tier:"detail",deep:true,
+ o:"Anterior surface of the sacrum.",i:"Superior aspect of the greater trochanter.",
+ a:"Laterally rotates the hip; abducts the hip when it is flexed.",accept:[]},
+{id:"obturators",name:"Obturator Internus and Externus",region:"Posterior Hip",test:1,tier:"general",deep:true,
+ loc:"Deep lateral rotators either side of the obturator membrane of the pelvis, running to the greater trochanter region.",
+ a:"Laterally rotate the hip; stabilise the hip joint.",
+ accept:["obturators","obturator internus","obturator externus"]},
+{id:"gemelli",name:"Gemellus Superior and Inferior",region:"Posterior Hip",test:1,tier:"general",deep:true,
+ loc:"Two small deep muscles from the ischial spine and ischial tuberosity, joining obturator internus into the greater trochanter.",
+ a:"Laterally rotate the hip.",accept:["gemelli","gemellus"]},
+{id:"quadfem",name:"Quadratus Femoris",region:"Posterior Hip",test:1,tier:"general",deep:true,
+ loc:"Deep, square muscle from the ischial tuberosity to the intertrochanteric crest of the femur.",
+ a:"Laterally rotates the hip.",accept:["quad fem"]},
+// ---- ANTERIOR LEG (Test 1) ----
+{id:"vastus",name:"Vastus Lateralis / Intermedius / Medialis",region:"Anterior Leg",test:1,tier:"detail",deep:false,
+ o:"Lateralis: lateral lip of the linea aspera and greater trochanter. Medialis: medial lip of the linea aspera. Intermedius: anterior shaft of the femur.",
+ i:"Tibial tuberosity, via the patella and patellar tendon.",
+ a:"Extend the knee (with rectus femoris they form the quadriceps).",
+ accept:["vastus","vastus lateralis","vastus medialis","vastus intermedius","quads","quadriceps"]},
+{id:"tibant",name:"Tibialis Anterior",region:"Anterior Leg",test:1,tier:"general",deep:false,
+ loc:"Shin muscle on the lateral surface of the tibia, tendon crossing to the medial cuneiform and base of the 1st metatarsal.",
+ a:"Dorsiflexes the ankle and inverts the foot.",accept:["tib ant"]},
+{id:"peroneals",name:"Peroneus Longus and Brevis",region:"Anterior Leg",test:1,tier:"general",deep:false,
+ loc:"Lateral compartment of the lower leg on the fibula; longus crosses under the sole to the 1st metatarsal, brevis to the base of the 5th metatarsal.",
+ a:"Evert the foot; assist plantarflexion.",
+ accept:["peroneals","peroneus longus","peroneus brevis","fibularis longus","fibularis brevis","fibularis longus and brevis"]},
+{id:"adductors",name:"Adductor Longus / Brevis / Magnus",region:"Anterior Leg",test:1,tier:"detail",deep:false,
+ o:"Pubis (longus and brevis) and ischial tuberosity (magnus).",
+ i:"Along the linea aspera of the femur; magnus also to the adductor tubercle.",
+ a:"Adduct the hip; magnus's posterior fibres assist hip extension.",
+ accept:["adductors","adductor longus","adductor brevis","adductor magnus","adductor group"]},
+{id:"sartorius",name:"Sartorius",region:"Anterior Leg",test:1,tier:"general",deep:false,
+ loc:"Longest muscle in the body - runs diagonally from the ASIS across the thigh to the pes anserinus on the medial tibia.",
+ a:"Flexes, abducts and laterally rotates the hip; flexes the knee (cross-legged sitting).",accept:[]},
+{id:"gracilis",name:"Gracilis",region:"Anterior Leg",test:1,tier:"general",deep:false,
+ loc:"Strap muscle down the inner thigh - pubis to the pes anserinus on the medial tibia.",
+ a:"Adducts the hip; assists knee flexion.",accept:[]},
+{id:"pectineus",name:"Pectineus",region:"Anterior Leg",test:1,tier:"general",deep:true,
+ loc:"Short flat muscle at the top of the inner thigh - superior pubis to the upper medial femur.",
+ a:"Adducts and flexes the hip.",accept:[]},
+// ---- POSTERIOR LEG (Test 1) ----
+{id:"semimem",name:"Semimembranosus",region:"Posterior Leg",test:1,tier:"detail",deep:false,
+ o:"Ischial tuberosity.",i:"Posterior aspect of the medial condyle of the tibia.",
+ a:"Flexes the knee; extends the hip; medially rotates the flexed knee.",accept:["semi mem"]},
+{id:"semitend",name:"Semitendinosus",region:"Posterior Leg",test:1,tier:"detail",deep:false,
+ o:"Ischial tuberosity.",i:"Pes anserinus on the proximal medial tibia.",
+ a:"Flexes the knee; extends the hip; medially rotates the flexed knee.",accept:["semi tend","semitendinosis"]},
+{id:"bicepsfem",name:"Biceps Femoris",region:"Posterior Leg",test:1,tier:"detail",deep:false,
+ o:"Long head: ischial tuberosity. Short head: linea aspera of the femur.",
+ i:"Head of the fibula.",
+ a:"Flexes the knee; long head extends the hip; laterally rotates the flexed knee.",
+ accept:["bicep femoris","hamstring biceps"]},
+{id:"plantaris",name:"Plantaris",region:"Posterior Leg",test:1,tier:"general",deep:true,
+ loc:"Small muscle belly above the lateral knee with a very long thin tendon running to the calcaneus.",
+ a:"Weakly assists knee flexion and plantarflexion.",accept:[]},
+{id:"popliteus",name:"Popliteus",region:"Posterior Leg",test:1,tier:"general",deep:true,
+ loc:"Small muscle behind the knee - lateral femoral condyle to the posterior proximal tibia.",
+ a:"'Unlocks' the extended knee by medially rotating the tibia to begin flexion.",accept:[]},
+{id:"gastroc",name:"Gastrocnemius",region:"Posterior Leg",test:1,tier:"detail",deep:false,
+ o:"Medial and lateral condyles of the femur (two heads).",
+ i:"Calcaneus, via the Achilles tendon.",
+ a:"Plantarflexes the ankle; assists knee flexion (crosses both joints).",
+ accept:["gastroc","gastrocnemious","calf"]},
+{id:"soleus",name:"Soleus",region:"Posterior Leg",test:1,tier:"detail",deep:false,
+ o:"Soleal line of the posterior tibia and the posterior fibula.",
+ i:"Calcaneus, via the Achilles tendon.",
+ a:"Plantarflexes the ankle (works regardless of knee position; postural endurance muscle).",accept:[]},
+{id:"fdl",name:"Flexor Digitorum Longus",region:"Posterior Leg",test:1,tier:"general",deep:true,
+ loc:"Deep posterior compartment - posterior tibia, tendon passing behind the medial malleolus to the distal phalanges of toes 2-5.",
+ a:"Flexes toes 2-5; assists plantarflexion and inversion.",accept:["fdl"]},
+{id:"fhl",name:"Flexor Hallucis Longus",region:"Posterior Leg",test:1,tier:"general",deep:true,
+ loc:"Deep posterior compartment - posterior fibula, tendon passing behind the medial malleolus to the distal phalanx of the big toe.",
+ a:"Flexes the big toe; assists plantarflexion; push-off in gait.",accept:["fhl"]},
+{id:"tibpost",name:"Tibialis Posterior",region:"Posterior Leg",test:1,tier:"general",deep:true,
+ loc:"Deepest calf muscle - posterior tibia, fibula and interosseous membrane, tendon behind the medial malleolus to the navicular and neighbouring bones.",
+ a:"Inverts the foot; assists plantarflexion; main support of the medial arch.",accept:["tib post"]},
+// ---- SHOULDER (Test 3) ----
+{id:"deltoid",name:"Deltoid",region:"Shoulder",test:3,tier:"detail",deep:false,
+ o:"Lateral third of clavicle, acromion and spine of the scapula.",
+ i:"Deltoid tuberosity of the humerus.",
+ a:"All fibres abduct the shoulder; anterior fibres flex and medially rotate; posterior fibres extend and laterally rotate.",
+ accept:["delts","deltoids"]},
+{id:"supraspinatus",name:"Supraspinatus",region:"Shoulder",test:3,tier:"detail",deep:true,
+ o:"Supraspinous fossa of the scapula.",i:"Greater tubercle of the humerus (superior facet).",
+ a:"Initiates abduction of the shoulder; stabilises the glenohumeral joint (rotator cuff).",
+ accept:["supraspinatis"]},
+{id:"infraspinatus",name:"Infraspinatus",region:"Shoulder",test:3,tier:"detail",deep:false,
+ o:"Infraspinous fossa of the scapula.",i:"Greater tubercle of the humerus (middle facet).",
+ a:"Laterally rotates the shoulder; stabilises the glenohumeral joint (rotator cuff).",
+ accept:["infraspinatis"]},
+{id:"teresmajor",name:"Teres Major",region:"Shoulder",test:3,tier:"detail",deep:false,
+ o:"Inferior angle of the scapula.",i:"Medial lip of the bicipital groove of the humerus.",
+ a:"Extends, adducts and medially rotates the shoulder ('lat's little helper').",accept:[]},
+{id:"teresminor",name:"Teres Minor",region:"Shoulder",test:3,tier:"detail",deep:false,
+ o:"Upper lateral border of the scapula.",i:"Greater tubercle of the humerus (inferior facet).",
+ a:"Laterally rotates the shoulder; stabilises the glenohumeral joint (rotator cuff).",accept:[]},
+{id:"subscapularis",name:"Subscapularis",region:"Shoulder",test:3,tier:"detail",deep:true,
+ o:"Subscapular fossa (anterior surface of the scapula).",i:"Lesser tubercle of the humerus.",
+ a:"Medially rotates the shoulder; stabilises the glenohumeral joint (rotator cuff).",
+ accept:["subscap"]},
+{id:"coracobrachialis",name:"Coracobrachialis",region:"Shoulder",test:3,tier:"general",deep:true,
+ loc:"Slender muscle from the coracoid process of the scapula to the medial shaft of the humerus.",
+ a:"Flexes and adducts the shoulder.",accept:["coraco brachialis"]},
+// ---- ANTERIOR ARM (Test 3) ----
+{id:"bicepsbrachii",name:"Biceps Brachii",region:"Anterior Arm",test:3,tier:"detail",deep:false,
+ o:"Long head: supraglenoid tubercle of the scapula. Short head: coracoid process.",
+ i:"Radial tuberosity and the bicipital aponeurosis.",
+ a:"Flexes the elbow; supinates the forearm; weakly flexes the shoulder.",
+ accept:["biceps","bicep","bicep brachii"]},
+{id:"brachialis",name:"Brachialis",region:"Anterior Arm",test:3,tier:"general",deep:true,
+ loc:"Beneath biceps on the distal anterior humerus, inserting on the ulna (ulnar tuberosity and coronoid process).",
+ a:"Flexes the elbow - the workhorse elbow flexor in any forearm position.",accept:[]},
+{id:"brachioradialis",name:"Brachioradialis",region:"Anterior Arm",test:3,tier:"general",deep:false,
+ loc:"Forearm muscle from the lateral supracondylar ridge of the humerus down to the radial styloid process.",
+ a:"Flexes the elbow, strongest in mid-pronation (hammer-grip position).",
+ accept:["brachio radialis"]},
+{id:"wristflexors",name:"Wrist Flexor (group)",region:"Anterior Arm",test:3,tier:"general",deep:false,
+ loc:"Common flexor origin on the medial epicondyle of the humerus, running down the anterior forearm into the wrist and hand.",
+ a:"Flex the wrist and fingers; grip.",
+ accept:["wrist flexors","flexor group","common flexors","wrist flexor group"]},
+// ---- POSTERIOR ARM (Test 3) ----
+{id:"triceps",name:"Triceps Brachii",region:"Posterior Arm",test:3,tier:"detail",deep:false,
+ o:"Long head: infraglenoid tubercle of the scapula. Lateral and medial heads: posterior shaft of the humerus.",
+ i:"Olecranon process of the ulna.",
+ a:"Extends the elbow; long head also extends the shoulder.",
+ accept:["triceps","tricep","tricep brachii"]},
+{id:"anconeus",name:"Anconeus",region:"Posterior Arm",test:3,tier:"general",deep:false,
+ loc:"Small triangular muscle from the lateral epicondyle of the humerus to the olecranon and posterior ulna.",
+ a:"Assists elbow extension; stabilises the elbow joint.",accept:[]},
+{id:"wristextensors",name:"Wrist Extensor (group)",region:"Posterior Arm",test:3,tier:"general",deep:false,
+ loc:"Common extensor origin on the lateral epicondyle of the humerus, running down the posterior forearm into the wrist and hand.",
+ a:"Extend the wrist and fingers; stabilise the wrist during grip.",
+ accept:["wrist extensors","extensor group","common extensors","wrist extensor group"]}
+];
+/* ================= DATA: BONES & PROMINENCES ================= */
+const BONES=[
+// Lower limb (Test 1)
+{id:"ilium",bone:"Ilium",test:1,proms:["Iliac Crest","Anterior Superior Iliac Spine (ASIS)","Anterior Inferior Iliac Spine (AIIS)","Posterior Superior Iliac Spine (PSIS)","Posterior Inferior Iliac Spine (PIIS)"],accept:["pelvis","hip bone"]},
+{id:"femur",bone:"Femur",test:1,proms:["Greater Trochanter","Lesser Trochanter","Medial and Lateral Epicondyles","Medial and Lateral Condyles"],accept:["thigh bone"]},
+{id:"patella",bone:"Patella",test:1,proms:[],accept:["kneecap","knee cap"]},
+{id:"tibia",bone:"Tibia",test:1,proms:["Tibial Tuberosity","Medial Malleolus"],accept:["shin bone"]},
+{id:"fibula",bone:"Fibula",test:1,proms:["Head of Fibula","Lateral Malleolus"],accept:[]},
+{id:"tarsals",bone:"Tarsal bones (group)",test:1,proms:[],accept:["tarsals","tarsal bones"]},
+{id:"calcaneus",bone:"Calcaneus",test:1,proms:[],accept:["heel bone"]},
+{id:"metatarsals",bone:"Metatarsal bones",test:1,proms:[],accept:["metatarsals"]},
+{id:"phalangesfoot",bone:"Phalanges (foot)",test:1,proms:[],accept:["phalanges","toes","toe bones"]},
+// Torso (Test 2)
+{id:"mandible",bone:"Mandible",test:2,proms:[],accept:["jaw","jaw bone","jawbone"]},
+{id:"occipital",bone:"Occipital",test:2,proms:["Mastoid Process"],accept:["occiput","occipital bone"]},
+{id:"clavicle",bone:"Clavicle",test:2,proms:[],accept:["collar bone","collarbone"]},
+{id:"sternum",bone:"Sternum",test:2,proms:["Manubrium","Xiphoid Process"],accept:["breastbone","breast bone"]},
+{id:"ribs",bone:"Ribs",test:2,proms:["10 joined","Costal Cartilage","2 floating"],accept:["rib","ribcage","rib cage"]},
+{id:"spine",bone:"Spine",test:2,proms:["Atlas","Axis","7 Cervical","C6 & C7 joint","12 Thoracic","5 Lumbar","L5/S1 joint","Sacrum","Coccyx"],accept:["vertebral column","spinal column","vertebrae"]},
+// Upper limb (Test 3)
+{id:"scapula",bone:"Scapula",test:3,proms:["Acromion Process","Coracoid Process","Spine of Scapula","Superior Angle","Medial Border","Inferior Angle"],accept:["shoulder blade","shoulderblade"]},
+{id:"humerus",bone:"Humerus",test:3,proms:["Head of Humerus","Medial and Lateral Condyles","Olecranon Fossa"],accept:["upper arm bone"]},
+{id:"radius",bone:"Radius",test:3,proms:["Radial Styloid Process"],accept:[]},
+{id:"ulna",bone:"Ulna",test:3,proms:["Ulna Styloid Process","Olecranon Process"],accept:[]},
+{id:"carpals",bone:"Carpal bones (group)",test:3,proms:[],accept:["carpals","carpal bones","wrist bones"]},
+{id:"metacarpals",bone:"Metacarpal bones",test:3,proms:[],accept:["metacarpals"]},
+{id:"phalangeshand",bone:"Phalanges (hand)",test:3,proms:[],accept:["phalanges","fingers","finger bones"]}
+];
+const JOINTS=[
+{n:"Atlas / Axis (atlanto-axial)",t:2},{n:"Intervertebral",t:2},{n:"Sacro-iliac",t:2},
+{n:"Hip",t:1},{n:"Knee",t:1},{n:"Ankle",t:1},
+{n:"Sternoclavicular",t:3},{n:"Acromioclavicular",t:3},{n:"Glenohumeral",t:3},{n:"Elbow",t:3},{n:"Wrist",t:3}
+];
+/* ================= PLATE PINS =================
+ view: 'ant' | 'post'. kind: 'm' (MUSCLES id) | 'b' (bone/prominence label). */
+const PINS=[
+// --- anterior muscles ---
+{v:"ant",kind:"m",ref:"scm",x:137,y:72},{v:"ant",kind:"m",ref:"scalenes",x:163,y:74},
+{v:"ant",kind:"m",ref:"subclavius",x:128,y:93},{v:"ant",kind:"m",ref:"pecmajor",x:132,y:120},
+{v:"ant",kind:"m",ref:"pecminor",x:168,y:110},{v:"ant",kind:"m",ref:"serratusant",x:112,y:152},
+{v:"ant",kind:"m",ref:"intercostals",x:184,y:138},{v:"ant",kind:"m",ref:"diaphragm",x:150,y:162},
+{v:"ant",kind:"m",ref:"rectusabd",x:150,y:192},{v:"ant",kind:"m",ref:"obliques",x:120,y:202},
+{v:"ant",kind:"m",ref:"tva",x:180,y:207},{v:"ant",kind:"m",ref:"pelvicfloor",x:150,y:282},
+{v:"ant",kind:"m",ref:"psoas",x:160,y:242},{v:"ant",kind:"m",ref:"iliacus",x:138,y:256},
+{v:"ant",kind:"m",ref:"tfl",x:112,y:270},{v:"ant",kind:"m",ref:"pectineus",x:163,y:300},
+{v:"ant",kind:"m",ref:"sartorius",x:141,y:312},{v:"ant",kind:"m",ref:"recfem",x:126,y:330},
+{v:"ant",kind:"m",ref:"adductors",x:161,y:332},{v:"ant",kind:"m",ref:"vastus",x:124,y:368},
+{v:"ant",kind:"m",ref:"gracilis",x:164,y:372},
+{v:"ant",kind:"m",ref:"tibant",x:126,y:482},{v:"ant",kind:"m",ref:"peroneals",x:111,y:498},
+{v:"ant",kind:"m",ref:"deltoid",x:201,y:98},{v:"ant",kind:"m",ref:"coracobrachialis",x:196,y:120},
+{v:"ant",kind:"m",ref:"bicepsbrachii",x:203,y:144},{v:"ant",kind:"m",ref:"brachialis",x:205,y:168},
+{v:"ant",kind:"m",ref:"brachioradialis",x:207,y:196},{v:"ant",kind:"m",ref:"wristflexors",x:208,y:220},
+// --- posterior muscles ---
+{v:"post",kind:"m",ref:"levscap",x:163,y:84},{v:"post",kind:"m",ref:"traps",x:150,y:106},
+{v:"post",kind:"m",ref:"supraspinatus",x:118,y:95},{v:"post",kind:"m",ref:"rhomboids",x:136,y:122},
+{v:"post",kind:"m",ref:"infraspinatus",x:112,y:118},{v:"post",kind:"m",ref:"teresminor",x:104,y:131},
+{v:"post",kind:"m",ref:"subscapularis",x:123,y:132},{v:"post",kind:"m",ref:"teresmajor",x:109,y:144},
+{v:"post",kind:"m",ref:"erectorspinae",x:158,y:158},{v:"post",kind:"m",ref:"lats",x:146,y:182},
+{v:"post",kind:"m",ref:"multifidus",x:150,y:218},{v:"post",kind:"m",ref:"ql",x:136,y:224},
+{v:"post",kind:"m",ref:"glutemedmin",x:119,y:258},{v:"post",kind:"m",ref:"piriformis",x:148,y:265},
+{v:"post",kind:"m",ref:"glutemax",x:161,y:274},{v:"post",kind:"m",ref:"obturators",x:168,y:284},
+{v:"post",kind:"m",ref:"gemelli",x:155,y:288},{v:"post",kind:"m",ref:"quadfem",x:147,y:295},
+{v:"post",kind:"m",ref:"semitend",x:166,y:336},{v:"post",kind:"m",ref:"bicepsfem",x:121,y:345},
+{v:"post",kind:"m",ref:"semimem",x:170,y:368},{v:"post",kind:"m",ref:"plantaris",x:131,y:416},
+{v:"post",kind:"m",ref:"popliteus",x:127,y:431},{v:"post",kind:"m",ref:"gastroc",x:128,y:462},
+{v:"post",kind:"m",ref:"tibpost",x:171,y:478},{v:"post",kind:"m",ref:"soleus",x:122,y:506},
+{v:"post",kind:"m",ref:"fdl",x:167,y:506},{v:"post",kind:"m",ref:"fhl",x:160,y:522},
+{v:"post",kind:"m",ref:"triceps",x:203,y:148},{v:"post",kind:"m",ref:"anconeus",x:206,y:182},
+{v:"post",kind:"m",ref:"wristextensors",x:208,y:212},
+// --- anterior bones/prominences ---
+{v:"ant",kind:"b",label:"Mandible",bone:"mandible",t:2,x:150,y:52},
+{v:"ant",kind:"b",label:"Clavicle",bone:"clavicle",t:2,x:127,y:88},
+{v:"ant",kind:"b",label:"Manubrium",bone:"sternum",t:2,x:150,y:97},
+{v:"ant",kind:"b",label:"Xiphoid Process",bone:"sternum",t:2,x:150,y:150},
+{v:"ant",kind:"b",label:"Ribs",bone:"ribs",t:2,x:179,y:132},
+{v:"ant",kind:"b",label:"Iliac Crest",bone:"ilium",t:1,x:111,y:246},
+{v:"ant",kind:"b",label:"ASIS",bone:"ilium",t:1,x:121,y:258},
+{v:"ant",kind:"b",label:"Greater Trochanter",bone:"femur",t:1,x:106,y:284},
+{v:"ant",kind:"b",label:"Patella",bone:"patella",t:1,x:127,y:416},
+{v:"ant",kind:"b",label:"Tibial Tuberosity",bone:"tibia",t:1,x:127,y:434},
+{v:"ant",kind:"b",label:"Head of Fibula",bone:"fibula",t:1,x:112,y:430},
+{v:"ant",kind:"b",label:"Medial Malleolus",bone:"tibia",t:1,x:136,y:574},
+{v:"ant",kind:"b",label:"Lateral Malleolus",bone:"fibula",t:1,x:114,y:574},
+{v:"ant",kind:"b",label:"Tarsal bones",bone:"tarsals",t:1,x:126,y:598},
+{v:"ant",kind:"b",label:"Metatarsal bones",bone:"metatarsals",t:1,x:122,y:612},
+{v:"ant",kind:"b",label:"Acromion Process",bone:"scapula",t:3,x:196,y:84},
+{v:"ant",kind:"b",label:"Coracoid Process",bone:"scapula",t:3,x:189,y:93,deep:true},
+{v:"ant",kind:"b",label:"Radial Styloid Process",bone:"radius",t:3,x:211,y:228},
+{v:"ant",kind:"b",label:"Ulna Styloid Process",bone:"ulna",t:3,x:201,y:230},
+{v:"ant",kind:"b",label:"Carpal bones",bone:"carpals",t:3,x:207,y:240},
+{v:"ant",kind:"b",label:"Metacarpal bones",bone:"metacarpals",t:3,x:207,y:250},
+// --- posterior bones/prominences ---
+{v:"post",kind:"b",label:"Occipital",bone:"occipital",t:2,x:150,y:33},
+{v:"post",kind:"b",label:"Mastoid Process",bone:"occipital",t:2,x:132,y:48},
+{v:"post",kind:"b",label:"Cervical spine (7)",bone:"spine",t:2,x:150,y:78},
+{v:"post",kind:"b",label:"Thoracic spine (12)",bone:"spine",t:2,x:150,y:142},
+{v:"post",kind:"b",label:"Lumbar spine (5)",bone:"spine",t:2,x:150,y:212},
+{v:"post",kind:"b",label:"Sacrum",bone:"spine",t:2,x:150,y:252},
+{v:"post",kind:"b",label:"Coccyx",bone:"spine",t:2,x:150,y:270},
+{v:"post",kind:"b",label:"Superior Angle",bone:"scapula",t:3,x:130,y:88},
+{v:"post",kind:"b",label:"Spine of Scapula",bone:"scapula",t:3,x:118,y:102},
+{v:"post",kind:"b",label:"Medial Border",bone:"scapula",t:3,x:135,y:118},
+{v:"post",kind:"b",label:"Inferior Angle",bone:"scapula",t:3,x:126,y:150},
+{v:"post",kind:"b",label:"PSIS",bone:"ilium",t:1,x:139,y:254},
+{v:"post",kind:"b",label:"Olecranon Process",bone:"ulna",t:3,x:204,y:164},
+{v:"post",kind:"b",label:"Calcaneus",bone:"calcaneus",t:1,x:124,y:604}
+];
+/* ================= FIGURE OUTLINE (shared by both plates) ================= */
+function figureSVG(inner){
+ return '<svg viewBox="0 0 300 640" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Body plate">'
+  +'<g class="figure-fill">'
+  +'<ellipse cx="150" cy="40" rx="20" ry="24"/>'
+  +'<rect x="141" y="60" width="18" height="18" rx="6"/>'
+  +'<path d="M110 82 Q150 70 190 82 L196 152 Q196 182 188 206 L183 250 Q150 263 117 250 L112 206 Q104 182 104 152 Z"/>'
+  +'<path d="M117 250 Q150 263 183 250 L189 294 Q150 309 111 294 Z"/>'
+  +'<path d="M113 294 L143 299 L140 420 L136 446 L140 562 L142 600 L116 600 L115 562 L119 446 L111 420 Z"/>'
+  +'<path d="M157 299 L187 294 L189 420 L181 446 L185 562 L184 600 L158 600 L156 562 L160 446 L160 420 Z"/>'
+  +'<rect x="112" y="600" width="34" height="14" rx="6"/>'
+  +'<rect x="154" y="600" width="34" height="14" rx="6"/>'
+  +'<path d="M110 84 L100 150 L96 212 L92 252 L106 254 L111 214 L116 154 Z"/>'
+  +'<path d="M190 84 L200 150 L204 212 L208 252 L194 254 L189 214 L184 154 Z"/>'
+  +'<ellipse cx="97" cy="262" rx="8" ry="11"/><ellipse cx="203" cy="262" rx="8" ry="11"/>'
+  +'</g>'
+  +'<g class="figure-outline">'
+  +'<ellipse cx="150" cy="40" rx="20" ry="24"/>'
+  +'<path d="M110 82 Q150 70 190 82 L196 152 Q196 182 188 206 L183 250 Q150 263 117 250 L112 206 Q104 182 104 152 Z"/>'
+  +'<path d="M117 250 Q150 263 183 250 L189 294 Q150 309 111 294 Z"/>'
+  +'<path d="M113 294 L143 299 L140 420 L136 446 L140 562 L142 600"/>'
+  +'<path d="M113 294 L111 420 L119 446 L115 562 L116 600"/>'
+  +'<path d="M157 299 L187 294 L189 420 L181 446 L185 562 L184 600"/>'
+  +'<path d="M157 299 L160 420 L160 446 L156 562 L158 600"/>'
+  +'<path d="M110 84 L100 150 L96 212 L92 252"/><path d="M116 154 L111 214 L106 254"/>'
+  +'<path d="M190 84 L200 150 L204 212 L208 252"/><path d="M184 154 L189 214 L194 254"/>'
+  +'</g>'+inner+'</svg>';
+}
+/* ================= APP ================= */
+const TESTS=[
+ {n:1,name:"Lower Limb",date:"2026-12-12",weekend:"12/13 Dec 2026",regions:["Anterior Hip","Posterior Hip","Anterior Leg","Posterior Leg"]},
+ {n:2,name:"Torso",date:"2027-02-13",weekend:"13/14 Feb 2027",regions:["Anterior Torso","Posterior Torso"]},
+ {n:3,name:"Upper Limb",date:"2027-05-08",weekend:"8/9 May 2027",regions:["Shoulder","Anterior Arm","Posterior Arm"]}
+];
+const MB={}; MUSCLES.forEach(m=>MB[m.id]=m);
+const BB={}; BONES.forEach(b=>BB[b.id]=b);
+const KEY="pt62-anatomy-v1";
+let st={v:1,totals:{n:0,r:0},items:{},learned:{},labelBest:{}};
+try{const raw=localStorage.getItem(KEY); if(raw){const p=JSON.parse(raw); if(p&&p.v===1)st=p;}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}}
+function irec(id){if(!st.items[id])st.items[id]={n:0,r:0};return st.items[id];}
+function isWeak(id){const r=st.items[id];return r&&r.n>0&&(r.r/r.n)<0.6;}
+const app=document.getElementById("app");
+function h(html){app.innerHTML=html;window.scrollTo(0,0);}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function pick(a,n){return shuffle(a).slice(0,n);}
+function daysUntil(d){const t=new Date(d+"T09:00:00");return Math.ceil((t-Date.now())/86400000);}
+/* ---- fuzzy answer matching ---- */
+function norm(s){return String(s).toLowerCase().replace(/\(.*?\)/g," ").replace(/[^a-z0-9 ]/g," ").replace(/\b(the|of|and|process|bones|bone|group)\b/g," ").replace(/\s+/g," ").trim();}
+function lev(a,b){const m=a.length,n=b.length;if(!m)return n;if(!n)return m;let prev=Array.from({length:n+1},(_,j)=>j);for(let i=1;i<=m;i++){const cur=[i];for(let j=1;j<=n;j++){cur[j]=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1));}prev=cur;}return prev[n];}
+function matches(ans,target,extra){
+ const a=norm(ans); if(!a)return false;
+ const cands=[target].concat(extra||[]).map(norm).filter(Boolean);
+ for(const c of cands){
+   if(a===c)return true;
+   const tol=c.length>=12?2:(c.length>=6?1:0);
+   if(tol&&lev(a,c)<=tol)return true;
+   // allow matching any full word-chunk for slash/multi names (e.g. "vastus lateralis")
+   for(const part of c.split(/\s*\/\s*/)){if(a===norm(part))return true;}
+ }
+ return false;
+}
+/* ================= HOME ================= */
+window.home=function(){
+ const next=TESTS.find(t=>daysUntil(t.date)>=0)||TESTS[2];
+ const dd=daysUntil(next.date);
+ let rows=TESTS.map(t=>{
+   const d=daysUntil(t.date);
+   const due=d<0?"done":(d+" days");
+   return '<div class="testrow" onclick="testMenu('+t.n+')"><div class="n">'+t.n+'</div>'
+    +'<div class="t"><b>Anatomy Test '+t.n+' · '+t.name+'</b><div class="sub">'+t.regions.join(" · ")+'</div></div>'
+    +'<div class="due'+(d>=0&&d<=21?' soon':'')+'">'+t.weekend+'<br>'+due+'</div></div>';
+ }).join("");
+ const acc=st.totals.n?Math.round(100*st.totals.r/st.totals.n):null;
+ h('<div class="card"><div class="fig">Next up</div>'
+  +'<h2 class="plate">Test '+next.n+' · '+next.name+(dd>=0?' <span style="color:var(--muscle)">in '+dd+' days</span>':'')+'</h2>'
+  +'<button class="btn primary" onclick="startQuiz('+next.n+')">Quick quiz · Test '+next.n+'</button>'
+  +'<div class="btnrow"><button class="btn" onclick="learnMenu('+next.n+')">Learn</button>'
+  +'<button class="btn" onclick="labelMenu('+next.n+')">Label the plate</button></div></div>'
+  +'<div class="card"><div class="fig">The three anatomy tests</div>'+rows+'</div>'
+  +'<div class="card"><div class="fig">Everything else</div>'
+  +'<button class="btn" onclick="browse()">Full muscle &amp; bone reference</button>'
+  +'<button class="btn" onclick="startQuiz(0)">Mixed quiz · all regions</button>'
+  +'<button class="btn" onclick="statsView()">Progress'+(acc!==null?' · '+acc+'% overall':'')+'</button></div>'
+  +'<p class="mini" style="padding:0 2px">Orange-tier muscles need attachments and actions in detail; blue-tier need general location and actions only, exactly as the OSSM sheet splits them. Tap any test to drill just that region.</p>');
+};
+window.testMenu=function(n){
+ const t=TESTS[n-1];
+ h('<div class="topnav"><button class="lnk" onclick="home()">&larr; Home</button><span>'+t.weekend+'</span></div>'
+  +'<h2 class="plate">Test '+n+' · '+t.name+'</h2>'
+  +'<div class="card">'
+  +'<button class="btn primary" onclick="startQuiz('+n+')">Quiz me</button>'
+  +'<button class="btn" onclick="learnMenu('+n+')">Learn (flashcards)</button>'
+  +'<button class="btn" onclick="labelMenu('+n+')">Label the plate</button>'
+  +'<button class="btn ghost" onclick="browse('+n+')">Read the reference</button></div>');
+};
+/* ================= LEARN (flashcards) ================= */
+let deck=[],deckTotal=0,deckDone=0,flipped=false;
+window.learnMenu=function(n){
+ const t=TESTS[n-1];
+ const btns=t.regions.map(r=>'<button class="btn" onclick="startLearn(\''+r+'\')">'+r+' <span class="mini">('+MUSCLES.filter(m=>m.region===r).length+' muscles)</span></button>').join("");
+ h('<div class="topnav"><button class="lnk" onclick="testMenu('+n+')">&larr; Test '+n+'</button></div>'
+  +'<h2 class="plate">Learn · '+t.name+'</h2><div class="card">'+btns
+  +'<button class="btn ghost" onclick="startLearnBones('+n+')">Bones &amp; prominences</button></div>');
+};
+window.startLearn=function(region){
+ deck=shuffle(MUSCLES.filter(m=>m.region===region)); deckTotal=deck.length; deckDone=0; renderCard(region);
+};
+function cardBody(m){
+ if(m.tier==="detail"){
+  return '<dl class="oia"><dt>Origin</dt><dd>'+m.o+'</dd><dt>Insertion</dt><dd>'+m.i+'</dd><dt>Actions</dt><dd>'+m.a+'</dd></dl>';
+ }
+ return '<dl class="oia"><dt>General attachments</dt><dd>'+m.loc+'</dd><dt>Actions</dt><dd>'+m.a+'</dd></dl>';
+}
+function renderCard(region){
+ if(!deck.length){
+   h('<div class="card"><h2 class="plate">'+region+' done</h2><p>'+deckTotal+' cards reviewed.</p>'
+    +'<button class="btn primary" style="margin-top:12px" onclick="startLearn(\''+region+'\')">Go again</button>'
+    +'<button class="btn" onclick="home()">Home</button></div>');return;
+ }
+ const m=deck[0]; flipped=false;
+ h('<div class="topnav"><button class="lnk" onclick="home()">&larr; End session</button><span>'+(deckDone+1)+' / '+deckTotal+'</span></div>'
+  +'<div class="bar"><i style="width:'+Math.round(100*deckDone/deckTotal)+'%"></i></div>'
+  +'<div class="flash" id="flash" onclick="flipCard()">'
+  +'<div><span class="badge '+m.tier+'">'+(m.tier==="detail"?"Detail tier":"General tier")+'</span> '
+  +(m.deep?'<span class="badge deep">deep</span> ':'')+'<span class="badge region">'+m.region+'</span></div>'
+  +'<div class="name">'+m.name+'</div>'
+  +'<div id="cardback" class="mini">Tap to reveal</div></div>'
+  +'<div class="btnrow" id="learnbtns" style="margin-top:10px;visibility:hidden">'
+  +'<button class="btn" onclick="learnAgain(\''+region+'\')">Again</button>'
+  +'<button class="btn primary" onclick="learnGot(\''+region+'\')">Got it</button></div>');
+}
+window.flipCard=function(){
+ if(flipped)return; flipped=true;
+ const m=deck[0];
+ document.getElementById("cardback").outerHTML=cardBody(m);
+ document.getElementById("learnbtns").style.visibility="visible";
+};
+window.learnAgain=function(region){const m=deck.shift();deck.splice(Math.min(3,deck.length),0,m);renderCard(region);};
+window.learnGot=function(region){const m=deck.shift();st.learned[m.id]=true;deckDone++;save();renderCard(region);};
+window.startLearnBones=function(n){
+ const items=BONES.filter(b=>b.test===n).map(b=>({id:"bone-"+b.id,name:b.bone,region:"Bones · Test "+n,tier:"general",deep:false,
+  loc:b.proms.length?("Prominences to know: "+b.proms.join(", ")+"."):"Know its location and shape.",
+  a:JOINTS.filter(j=>j.t===n).length?"Joints for this test: "+JOINTS.filter(j=>j.t===n).map(j=>j.n).join(", ")+".":""}));
+ deck=shuffle(items);deckTotal=deck.length;deckDone=0;renderCard("Bones · Test "+n);
+};
+/* ================= QUIZ ================= */
+let qz={qs:[],i:0,right:0,picked:null};
+function mkQ(correctText,optTexts,prompt,why,itemId){
+ const opts=shuffle([correctText].concat(optTexts));
+ return {prompt,opts,correct:opts.indexOf(correctText),why,itemId};
+}
+function distinct(arr,notEq,n){const out=[];for(const x of shuffle(arr)){if(x!==notEq&&!out.includes(x))out.push(x);if(out.length===n)break;}return out;}
+function buildQuiz(testN){
+ const ms=MUSCLES.filter(m=>!testN||m.test===testN);
+ const bs=BONES.filter(b=>!testN||b.test===testN);
+ const qs=[];
+ const weakFirst=shuffle(ms).sort((a,b)=>(isWeak(b.id)?1:0)-(isWeak(a.id)?1:0));
+ for(const m of weakFirst){
+  const peers=ms.filter(x=>x.id!==m.id);
+  const names=peers.map(p=>p.name);
+  if(m.tier==="detail"){
+   const kind=["o","i","which","id"][Math.floor(Math.random()*4)];
+   if(kind==="o"){
+    const d=distinct(peers.filter(p=>p.tier==="detail").map(p=>p.o),m.o,3);
+    if(d.length===3)qs.push(mkQ(m.o,d,"Where does <b>"+m.name+"</b> originate?","Origin: "+m.o+" · Insertion: "+m.i,m.id));
+   }else if(kind==="i"){
+    const d=distinct(peers.filter(p=>p.tier==="detail").map(p=>p.i),m.i,3);
+    if(d.length===3)qs.push(mkQ(m.i,d,"Where does <b>"+m.name+"</b> insert?","Origin: "+m.o+" · Insertion: "+m.i,m.id));
+   }else if(kind==="which"){
+    const d=distinct(names,m.name,3);
+    if(d.length===3)qs.push(mkQ(m.name,d,"Which muscle? <b>Actions:</b> "+m.a,m.name+" - origin: "+m.o+" Insertion: "+m.i,m.id));
+   }else{
+    const d=distinct(names,m.name,3);
+    if(d.length===3)qs.push(mkQ(m.name,d,"Which muscle? <b>Origin:</b> "+m.o+" <b>Insertion:</b> "+m.i,"Actions: "+m.a,m.id));
+   }
+  }else{
+   const useLoc=Math.random()<0.5&&m.loc;
+   const d=distinct(names,m.name,3);
+   if(d.length===3)qs.push(mkQ(m.name,d,"Which muscle? "+(useLoc?"<b>Found:</b> "+m.loc:"<b>Actions:</b> "+m.a),(useLoc?"Actions: "+m.a:"Found: "+m.loc),m.id));
+  }
+ }
+ // bone questions
+ const withProms=bs.filter(b=>b.proms.length);
+ for(const b of shuffle(withProms)){
+  const prom=pick(b.proms,1)[0];
+  const d=distinct(bs.map(x=>x.bone),b.bone,3);
+  if(d.length===3)qs.push(mkQ(b.bone,d,"The <b>"+prom+"</b> is a feature of which bone?","The "+b.bone+"'s prominences: "+b.proms.join(", ")+".","bone-"+b.id));
+  const otherProms=withProms.filter(x=>x.id!==b.id).flatMap(x=>x.proms);
+  const prom2=pick(b.proms,1)[0];
+  const d2=distinct(otherProms,prom2,3);
+  if(d2.length===3)qs.push(mkQ(prom2,d2,"Which of these is found on the <b>"+b.bone+"</b>?","The "+b.bone+"'s prominences: "+b.proms.join(", ")+".","bone-"+b.id));
+ }
+ return pick(qs,10);
+}
+window.startQuiz=function(testN){
+ qz={qs:buildQuiz(testN),i:0,right:0,picked:null,testN};
+ if(!qz.qs.length){h('<div class="card">Not enough material for a quiz here yet.</div>');return;}
+ renderQ();
+};
+function renderQ(){
+ if(qz.i>=qz.qs.length){
+  const pct=Math.round(100*qz.right/qz.qs.length);
+  h('<div class="card"><div class="fig">Quiz complete</div>'
+   +'<h2 class="plate">'+qz.right+' / '+qz.qs.length+' · '+pct+'%</h2>'
+   +'<p class="mini">'+(pct>=80?"Test standard. Keep it ticking over.":pct>=60?"Getting there - weak spots will come round again.":"Early days - hit Learn mode for this region, then quiz again.")+'</p>'
+   +'<button class="btn primary" style="margin-top:12px" onclick="startQuiz('+(qz.testN||0)+')">Another round</button>'
+   +'<button class="btn" onclick="home()">Home</button></div>');return;
+ }
+ const q=qz.qs[qz.i]; qz.picked=null;
+ h('<div class="topnav"><button class="lnk" onclick="home()">&larr; Quit</button><span>'+(qz.i+1)+' / '+qz.qs.length+'</span></div>'
+  +'<div class="bar"><i style="width:'+Math.round(100*qz.i/qz.qs.length)+'%"></i></div>'
+  +'<div class="qtext">'+q.prompt+'</div>'
+  +q.opts.map((o,i)=>'<button class="btn" id="opt'+i+'" onclick="answer('+i+')">'+esc(o)+'</button>').join("")
+  +'<div id="qwhy"></div>');
+}
+window.answer=function(i){
+ if(qz.picked!==null)return; qz.picked=i;
+ const q=qz.qs[qz.i]; const ok=i===q.correct;
+ const r=irec(q.itemId); r.n++; if(ok)r.r++;
+ st.totals.n++; if(ok){st.totals.r++;qz.right++;} save();
+ q.opts.forEach((_,j)=>{const el=document.getElementById("opt"+j);el.disabled=true;
+  if(j===q.correct)el.classList.add("correct"); else if(j===i&&!ok)el.classList.add("wrong");});
+ document.getElementById("qwhy").innerHTML='<div class="why'+(ok?'':' bad')+'">'+(ok?'':'<b>Not this time.</b> ')+q.why+'</div>'
+  +'<button class="btn primary" style="margin-top:10px" onclick="qnext()">Next</button>';
+};
+window.qnext=function(){qz.i++;renderQ();};
+/* ================= LABEL THE PLATE ================= */
+let lb={pins:[],results:{},active:null,testN:0,view:"ant",kind:"m"};
+window.labelMenu=function(n){
+ h('<div class="topnav"><button class="lnk" onclick="testMenu('+n+')">&larr; Test '+n+'</button></div>'
+  +'<h2 class="plate">Label the plate · Test '+n+'</h2>'
+  +'<p class="mini" style="margin-bottom:10px">Tap each pin and type the name, like the workbook pages. Dashed pins are deep muscles. Spelling close enough counts.</p>'
+  +'<div class="card">'
+  +'<button class="btn" onclick="startLabel('+n+',\'ant\',\'m\')">Muscles · anterior view</button>'
+  +'<button class="btn" onclick="startLabel('+n+',\'post\',\'m\')">Muscles · posterior view</button>'
+  +'<button class="btn" onclick="startLabel('+n+',\'ant\',\'b\')">Bones · anterior view</button>'
+  +'<button class="btn" onclick="startLabel('+n+',\'post\',\'b\')">Bones · posterior view</button></div>');
+};
+function pinTest(p){return p.kind==="m"?MB[p.ref].test:p.t;}
+window.startLabel=function(n,view,kind){
+ const pins=PINS.filter(p=>p.v===view&&p.kind===kind&&(!n||pinTest(p)===n));
+ if(!pins.length){h('<div class="card">No '+(kind==="m"?"muscles":"bones")+' on this view for this test. <button class="lnk" onclick="labelMenu('+n+')">Back</button></div>');return;}
+ lb={pins,results:{},active:null,testN:n,view,kind};
+ renderLabel();
+};
+function renderLabel(){
+ const done=Object.keys(lb.results).length;
+ const pinsSvg=lb.pins.map((p,idx)=>{
+  const res=lb.results[idx];
+  const deep=p.kind==="m"?MB[p.ref].deep:p.deep;
+  const cls="pin"+(p.kind==="b"?" bonepin":"")+(deep?" deep":"")+(res?(res.ok?" done-right":" done-wrong"):"")+(lb.active===idx?" active":"");
+  return '<g class="'+cls+'" onclick="openPin('+idx+')"><circle cx="'+p.x+'" cy="'+p.y+'" r="11"/><text x="'+p.x+'" y="'+(p.y+0.5)+'">'+(idx+1)+'</text></g>';
+ }).join("");
+ const title=(lb.kind==="m"?"Muscles":"Bones")+' · '+(lb.view==="ant"?"anterior":"posterior")+(lb.testN?' · Test '+lb.testN:'');
+ let footer="";
+ if(done===lb.pins.length){
+  const right=Object.values(lb.results).filter(r=>r.ok).length;
+  const bestKey=lb.testN+lb.view+lb.kind;
+  if(!st.labelBest[bestKey]||right>st.labelBest[bestKey])st.labelBest[bestKey]=right; save();
+  const misses=lb.pins.map((p,i)=>({p,i,r:lb.results[i]})).filter(x=>!x.r.ok)
+   .map(x=>'<div class="listline"><span>Pin '+(x.i+1)+': you put "'+esc(x.r.given||"-")+'"</span><b>'+esc(pinName(x.p))+'</b></div>').join("");
+  footer='<div class="card" style="margin-top:12px"><h2 class="plate">'+right+' / '+lb.pins.length+'</h2>'
+   +(misses?'<div class="fig" style="margin-bottom:4px">To revisit</div>'+misses:'<p>Clean sheet. That is the workbook page done from memory.</p>')
+   +'<button class="btn primary" style="margin-top:12px" onclick="startLabel('+lb.testN+',\''+lb.view+'\',\''+lb.kind+'\')">Reset plate</button>'
+   +'<button class="btn" onclick="labelMenu('+(lb.testN||1)+')">Other plates</button></div>';
+ }
+ h('<div class="topnav"><button class="lnk" onclick="labelMenu('+(lb.testN||1)+')">&larr; Plates</button><span>'+done+' / '+lb.pins.length+' labelled</span></div>'
+  +'<div class="fig" style="margin-bottom:6px">'+title+'</div>'
+  +'<div class="platebox">'+figureSVG(pinsSvg)+'</div>'+footer);
+}
+function pinName(p){return p.kind==="m"?MB[p.ref].name:p.label;}
+function pinAccept(p){
+ if(p.kind==="m")return MB[p.ref].accept||[];
+ const b=BB[p.bone]; const ex=(b&&b.accept)||[];
+ // let full prominence names match loosely too (e.g. "ASIS" vs full wording)
+ if(p.label==="ASIS")return ex.concat(["anterior superior iliac spine"]);
+ if(p.label==="PSIS")return ex.concat(["posterior superior iliac spine"]);
+ return ex.concat(b?[b.bone]:[]).filter(x=>x!==p.label);
+}
+window.openPin=function(idx){
+ if(lb.results[idx])return showPinResult(idx);
+ lb.active=idx; renderLabel();
+ const p=lb.pins[idx];
+ const deep=p.kind==="m"?MB[p.ref].deep:p.deep;
+ const sheet=document.createElement("div"); sheet.className="sheet"; sheet.id="pinsheet";
+ sheet.innerHTML='<div class="mini">Pin '+(idx+1)+(deep?' · deep structure':'')+'</div>'
+  +'<input id="pinans" type="text" autocomplete="off" autocapitalize="none" placeholder="Type the name...">'
+  +'<div class="btnrow"><button class="btn" onclick="closeSheet()">Cancel</button>'
+  +'<button class="btn" onclick="revealPin('+idx+')">Reveal</button>'
+  +'<button class="btn primary" onclick="checkPin('+idx+')">Check</button></div>';
+ document.body.appendChild(sheet);
+ const inp=document.getElementById("pinans");
+ inp.focus();
+ inp.addEventListener("keydown",e=>{if(e.key==="Enter")window.checkPin(idx);});
+};
+window.closeSheet=function(){const s=document.getElementById("pinsheet");if(s)s.remove();lb.active=null;renderLabel();};
+window.checkPin=function(idx){
+ const p=lb.pins[idx];
+ const given=document.getElementById("pinans").value.trim();
+ if(!given)return;
+ const ok=matches(given,pinName(p),pinAccept(p));
+ lb.results[idx]={ok,given};
+ const id=p.kind==="m"?p.ref:"bone-"+p.bone;
+ const r=irec(id); r.n++; if(ok)r.r++; st.totals.n++; if(ok)st.totals.r++; save();
+ const s=document.getElementById("pinsheet");
+ s.innerHTML='<div class="'+(ok?'why':'why bad')+'" style="margin:0 0 10px">'
+  +(ok?'<b>Correct.</b> ':'<b>Not quite.</b> ')
+  +'<span class="answer-reveal" style="display:block">'+esc(pinName(p))+'</span>'
+  +(p.kind==="m"?'<div class="mini" style="margin-top:6px">'+(MB[p.ref].tier==="detail"?esc(MB[p.ref].a):esc(MB[p.ref].a))+'</div>':'')
+  +'</div><button class="btn primary" onclick="closeSheet()">Continue</button>';
+};
+window.revealPin=function(idx){
+ const p=lb.pins[idx];
+ lb.results[idx]={ok:false,given:"(revealed)"};
+ const id=p.kind==="m"?p.ref:"bone-"+p.bone;
+ const r=irec(id); r.n++; st.totals.n++; save();
+ const s=document.getElementById("pinsheet");
+ s.innerHTML='<div class="why bad" style="margin:0 0 10px"><span class="answer-reveal">'+esc(pinName(p))+'</span>'
+  +(p.kind==="m"?'<div class="mini" style="margin-top:6px">'+esc(MB[p.ref].a)+'</div>':'')
+  +'</div><button class="btn primary" onclick="closeSheet()">Continue</button>';
+};
+function showPinResult(idx){
+ const p=lb.pins[idx]; const res=lb.results[idx];
+ const s=document.createElement("div"); s.className="sheet"; s.id="pinsheet";
+ s.innerHTML='<div class="'+(res.ok?'why':'why bad')+'" style="margin:0 0 10px">Pin '+(idx+1)+': <b>'+esc(pinName(p))+'</b>'
+  +(p.kind==="m"?'<div class="mini" style="margin-top:6px">'+esc(MB[p.ref].a)+'</div>':'')
+  +'</div><button class="btn primary" onclick="closeSheet()">Close</button>';
+ const old=document.getElementById("pinsheet"); if(old)old.remove();
+ document.body.appendChild(s);
+}
+/* ================= BROWSE REFERENCE ================= */
+window.browse=function(testN){
+ const regions=[...new Set(MUSCLES.filter(m=>!testN||m.test===testN).map(m=>m.region))];
+ let out='<div class="topnav"><button class="lnk" onclick="home()">&larr; Home</button></div><h2 class="plate">Reference'+(testN?' · Test '+testN:'')+'</h2>';
+ for(const r of regions){
+  out+='<div class="card"><div class="fig">'+r+'</div>';
+  for(const m of MUSCLES.filter(m=>m.region===r)){
+   out+='<div style="padding:8px 0;border-top:1px solid var(--line)">'
+    +'<b>'+m.name+'</b> <span class="badge '+m.tier+'">'+(m.tier==="detail"?"detail":"general")+'</span>'
+    +(m.deep?' <span class="badge deep">deep</span>':'')
+    +cardBody(m)+'</div>';
+  }
+  out+='</div>';
+ }
+ const bs=BONES.filter(b=>!testN||b.test===testN);
+ out+='<div class="card"><div class="fig">Bones &amp; prominences</div>';
+ for(const b of bs){out+='<div class="listline"><b>'+b.bone+'</b><span style="text-align:right">'+(b.proms.join(", ")||"-")+'</span></div>';}
+ out+='</div><div class="card"><div class="fig">Joints to know</div>'
+  +JOINTS.filter(j=>!testN||j.t===testN).map(j=>'<div class="listline"><span>'+j.n+'</span></div>').join("")+'</div>';
+ h(out);
+};
+/* ================= STATS ================= */
+window.statsView=function(){
+ const acc=st.totals.n?Math.round(100*st.totals.r/st.totals.n):0;
+ const weak=Object.keys(st.items).filter(isWeak).map(id=>{
+   const m=MB[id]; if(m)return m.name;
+   const b=id.startsWith("bone-")?BB[id.slice(5)]:null; return b?b.bone:null;
+ }).filter(Boolean);
+ h('<div class="topnav"><button class="lnk" onclick="home()">&larr; Home</button></div>'
+  +'<h2 class="plate">Progress</h2>'
+  +'<div class="card"><div class="statgrid">'
+  +'<div><div class="v">'+st.totals.n+'</div><div class="k">answered</div></div>'
+  +'<div><div class="v">'+acc+'%</div><div class="k">accuracy</div></div>'
+  +'<div><div class="v">'+Object.keys(st.learned).length+'</div><div class="k">cards learned</div></div>'
+  +'</div></div>'
+  +'<div class="card"><div class="fig">Needs work</div>'
+  +(weak.length?weak.map(w=>'<div class="listline"><span>'+esc(w)+'</span></div>').join(""):'<p class="mini">Nothing flagged yet - weak spots show up here once quizzed.</p>')
+  +'</div>'
+  +'<button class="btn ghost" onclick="if(confirm(\'Wipe all progress on this device?\')){localStorage.removeItem(KEY);location.reload();}">Reset all progress</button>');
+};
+home();
+</script>
+</body>
+</html>
