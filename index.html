@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PT62 Anatomy · OSSM</title>
+<style>
+:root{
+  --paper:#EFECE5; --panel:#F7F5EF; --ink:#26292F; --dim:#6B6E66; --line:#D8D3C6;
+  --muscle:#8E3B2C; --muscle-soft:#F0E2DC; --bone:#31656D; --bone-soft:#DFE8E7;
+  --amber:#8A6320; --amber-soft:#EFE6D2; --green:#3E6B45; --green-soft:#E1EADF;
+  --red:#9C3A32; --red-soft:#F0DEDB;
+  color-scheme: light dark;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#16181C; --panel:#1E2126; --ink:#E8E5DD; --dim:#9A9D94; --line:#34373D;
+    --muscle:#CB6A52; --muscle-soft:#33231F; --bone:#79AEB4; --bone-soft:#1E2E30;
+    --amber:#C99B4F; --amber-soft:#2E2718; --green:#7FAE86; --green-soft:#1F2B21;
+    --red:#D07A70; --red-soft:#33201E;
+  }
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;min-height:100%;line-height:1.45;}
+.wrap{max-width:560px;margin:0 auto;padding:14px 16px 72px;}
+header.site{display:flex;align-items:baseline;justify-content:space-between;border-bottom:2px solid var(--ink);padding:10px 0 8px;margin-bottom:14px;}
+.brand{font-family:Georgia,'Times New Roman',serif;font-size:21px;font-weight:700;letter-spacing:.3px;}
+.brand em{font-style:normal;color:var(--muscle);}
+.cohort{font-size:12px;color:var(--dim);}
+h2.plate{font-family:Georgia,serif;font-size:18px;font-weight:700;margin:4px 0 10px;}
+.fig{font-family:Georgia,serif;font-style:italic;color:var(--dim);font-size:13px;}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:12px;}
+.testrow{display:flex;gap:10px;align-items:baseline;border-top:1px solid var(--line);padding:10px 2px;cursor:pointer;}
+.testrow:first-of-type{border-top:none;}
+.testrow .n{font-family:Georgia,serif;font-size:22px;color:var(--muscle);min-width:26px;}
+.testrow .t{flex:1;}
+.testrow .t b{font-size:15px;}
+.testrow .t .sub{font-size:12px;color:var(--dim);}
+.testrow .due{font-size:12px;color:var(--dim);text-align:right;white-space:nowrap;}
+.due.soon{color:var(--red);font-weight:600;}
+.btn{display:block;width:100%;background:var(--panel);border:1px solid var(--line);color:var(--ink);border-radius:9px;padding:12px 14px;font-size:15px;cursor:pointer;text-align:left;margin-bottom:8px;font-family:inherit;}
+.btn:active{transform:translateY(1px);}
+.btn.primary{background:var(--ink);color:var(--paper);border-color:var(--ink);text-align:center;font-weight:600;}
+.btn.ghost{background:transparent;}
+.btn.correct{border-color:var(--green);background:var(--green-soft);}
+.btn.wrong{border-color:var(--red);background:var(--red-soft);}
+.btn:disabled{opacity:.6;}
+.btnrow{display:flex;gap:8px;}
+.btnrow .btn{text-align:center;}
+.badge{display:inline-block;font-size:11px;border-radius:5px;padding:2px 8px;font-weight:600;}
+.badge.detail{background:var(--amber-soft);color:var(--amber);}
+.badge.general{background:var(--bone-soft);color:var(--bone);}
+.badge.deep{background:var(--panel);border:1px dashed var(--dim);color:var(--dim);font-weight:500;}
+.badge.region{background:var(--muscle-soft);color:var(--muscle);}
+.qtext{font-size:17px;line-height:1.4;margin:8px 0 14px;font-weight:600;}
+.why{border-left:3px solid var(--green);background:var(--green-soft);border-radius:0 8px 8px 0;padding:10px 12px;font-size:14px;margin-top:10px;}
+.why.bad{border-left-color:var(--red);background:var(--red-soft);}
+.mini{font-size:12px;color:var(--dim);}
+.topnav{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:13px;color:var(--dim);}
+.lnk{color:var(--bone);cursor:pointer;text-decoration:underline;background:none;border:none;font:inherit;padding:0;}
+.flash{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:18px 16px;min-height:220px;display:flex;flex-direction:column;justify-content:center;cursor:pointer;}
+.flash .name{font-family:Georgia,serif;font-size:24px;margin:6px 0 10px;}
+.oia{margin-top:10px;font-size:14.5px;}
+.oia dt{font-weight:700;font-size:12px;color:var(--muscle);margin-top:9px;}
+.oia dd{margin:1px 0 0;}
+.bar{height:7px;background:var(--line);border-radius:4px;overflow:hidden;margin:6px 0 12px;}
+.bar i{display:block;height:100%;background:var(--muscle);transition:width .25s;}
+.statgrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;text-align:center;margin:8px 0;}
+.statgrid .v{font-family:Georgia,serif;font-size:24px;}
+.statgrid .k{font-size:11px;color:var(--dim);}
+.platebox{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px;overflow:hidden;}
+.platebox svg{width:100%;height:auto;display:block;touch-action:manipulation;}
+.pin{cursor:pointer;}
+.pin circle{fill:var(--panel);stroke:var(--muscle);stroke-width:1.6;}
+.pin.bonepin circle{stroke:var(--bone);}
+.pin.deep circle{stroke-dasharray:3 2;}
+.pin text{font-size:10px;font-weight:700;fill:var(--ink);text-anchor:middle;dominant-baseline:central;}
+.pin.done-right circle{fill:var(--green);stroke:var(--green);}
+.pin.done-wrong circle{fill:var(--red);stroke:var(--red);}
+.pin.done-right text,.pin.done-wrong text{fill:#fff;}
+.pin.active circle{stroke-width:3;}
+.figure-outline{fill:none;stroke:var(--dim);stroke-width:1.4;}
+.figure-fill{fill:var(--line);opacity:.25;stroke:none;}
+.sheet{position:fixed;left:0;right:0;bottom:0;background:var(--panel);border-top:1px solid var(--line);padding:14px 16px calc(14px + env(safe-area-inset-bottom,0px));box-shadow:0 -6px 24px rgba(0,0,0,.18);z-index:30;}
+.sheet input{width:100%;background:var(--paper);border:1px solid var(--line);border-radius:9px;color:var(--ink);padding:12px;font-size:16px;font-family:inherit;margin:8px 0;}
+.sheet input:focus{outline:2px solid var(--muscle);outline-offset:0;border-color:var(--muscle);}
+.answer-reveal{font-family:Georgia,serif;font-size:18px;margin-top:4px;}
+.listline{display:flex;justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding:8px 2px;font-size:14px;}
+.listline:first-child{border-top:none;}
+.footer-note{text-align:center;color:var(--dim);font-size:11px;margin-top:22px;}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important;}}
+
+/* ---- textbook plates ---- */
+.figbox{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;height:min(56vh,560px);}
+.figbox.tall{height:min(72vh,720px);}
+.figbox.learnfig{height:300px;margin-top:12px;}
+.figbox svg{width:100%;height:100%;display:block;touch-action:manipulation;-webkit-user-select:none;user-select:none;}
+.ov g{cursor:pointer;}
+.ov .cov{fill:#fff;stroke:#b9b2a3;}
+.ov .cov.pin{stroke:#8E3B2C;}
+.ov .cov.pin.act{animation:pulse 1.1s ease-in-out infinite;}
+.ov .cov.ok{fill:#E1EADF;stroke:#3E6B45;}
+.ov .cov.no{fill:#F0DEDB;stroke:#9C3A32;}
+.ov .cov.q{stroke:#cfc9bb;stroke-dasharray:3 2;}
+.ov .chip circle{fill:#8E3B2C;}
+.ov .chip.act circle{fill:#26292F;}
+.ov .chip.qc circle{fill:#a9a49a;}
+.ov text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;text-anchor:middle;dominant-baseline:central;pointer-events:none;}
+.ov .chip text{fill:#fff;font-weight:700;}
+.ov .filltxt{fill:#26292F;font-weight:600;}
+.ov .hl{fill:#8E3B2C;fill-opacity:.13;stroke:#8E3B2C;animation:pulse 1.4s ease-in-out infinite;}
+@keyframes pulse{0%,100%{stroke-opacity:1}50%{stroke-opacity:.3}}
+.ansbar{display:flex;gap:8px;align-items:center;margin:8px 0 4px;}
+.ansbar input{flex:1;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:9px;color:var(--ink);padding:11px 12px;font-size:16px;font-family:inherit;}
+.ansbar input:focus{outline:2px solid var(--muscle);outline-offset:0;border-color:var(--muscle);}
+.ansbar .btn{width:auto;margin:0;padding:11px 14px;}
+.pinno{flex:none;min-width:34px;height:34px;padding:0 6px;border-radius:17px;background:var(--muscle);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;}
+.ansmeta{display:flex;gap:16px;font-size:13px;margin:2px 2px 6px;}
+.fbk{min-height:21px;font-size:14px;margin:0 2px 8px;line-height:1.35;}
+.fbk.ok{color:var(--green);}.fbk.no{color:var(--red);}.fbk.info{color:var(--dim);}
+.platerow{display:flex;gap:8px;align-items:center;border-top:1px solid var(--line);padding:9px 0;}
+.platerow .pt{flex:1;min-width:0;font-size:14px;}
+.btn.sm{width:auto;display:inline-block;margin:0;padding:8px 12px;font-size:14px;text-align:center;}
+.figctl{display:flex;justify-content:space-between;gap:8px;margin-top:6px;font-size:13px;}
+.credit{margin-top:10px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="site">
+  <div class="brand">PT62 <em>Anatomy</em></div>
+  <div class="cohort">OSSM · Soft Tissue Therapy</div>
+</header>
+<div id="app"></div>
+<div class="footer-note">Built for Alex · progress saves on this device<br><button class="lnk" onclick="credits()">Illustrations: OpenStax, CC BY-NC-SA 4.0</button></div>
+</div>
+<script>
+"use strict";
+/* ================= DATA: MUSCLES =================
+ tier: 'detail' = attachments + actions in good detail (orange rows)
+       'general' = general attachments and actions only (white rows)
+ NOTE FOR JOEL: tier assignments are best-guess from the photo of the
+ sheet - verify against the real sheet and flip any that are wrong.
+ deep: true = not directly palpable at surface (dashed pin on plates) */
+const MUSCLES=[
+// ---- ANTERIOR TORSO (Test 2) ----
+{id:"scalenes",name:"Scalenes",region:"Anterior Torso",test:2,tier:"general",deep:false,
+ loc:"Deep lateral neck - transverse processes of cervical vertebrae down to ribs 1-2.",
+ a:"Laterally flex the neck; elevate ribs 1-2 to assist inspiration.",accept:["scalene"]},
+{id:"scm",name:"Sternocleidomastoid",region:"Anterior Torso",test:2,tier:"detail",deep:false,
+ o:"Manubrium of sternum and medial third of clavicle.",i:"Mastoid process (of the temporal bone).",
+ a:"Unilaterally: laterally flexes neck to same side and rotates head to opposite side. Bilaterally: flexes the neck; assists inspiration.",
+ accept:["scm","sterno cleido mastoid"]},
+{id:"subclavius",name:"Subclavius",region:"Anterior Torso",test:2,tier:"detail",deep:true,
+ o:"First rib and its costal cartilage.",i:"Inferior surface of the clavicle.",
+ a:"Depresses and stabilises the clavicle at the sternoclavicular joint.",accept:[]},
+{id:"pecmajor",name:"Pectoralis Major",region:"Anterior Torso",test:2,tier:"detail",deep:false,
+ o:"Medial half of clavicle, sternum and costal cartilages of ribs 1-6.",
+ i:"Lateral lip of the bicipital groove of the humerus.",
+ a:"Adducts and medially rotates the humerus; clavicular fibres flex the shoulder, sternal fibres extend it from a flexed position; horizontal adduction.",
+ accept:["pec major","pecs","pectoralis"]},
+{id:"pecminor",name:"Pectoralis Minor",region:"Anterior Torso",test:2,tier:"detail",deep:true,
+ o:"Anterior surfaces of ribs 3-5.",i:"Coracoid process of the scapula.",
+ a:"Depresses, protracts and downwardly rotates the scapula; assists inspiration by lifting the ribs when the scapula is fixed.",
+ accept:["pec minor"]},
+{id:"serratusant",name:"Serratus Anterior",region:"Anterior Torso",test:2,tier:"general",deep:false,
+ loc:"Side of the ribcage - outer surfaces of ribs 1-9 wrapping back to the medial border of the scapula (costal surface).",
+ a:"Protracts and upwardly rotates the scapula; holds the scapula flat against the ribcage.",accept:["serratus"]},
+{id:"rectusabd",name:"Rectus Abdominis",region:"Anterior Torso",test:2,tier:"detail",deep:false,
+ o:"Pubic crest and pubic symphysis.",i:"Xiphoid process and costal cartilages of ribs 5-7.",
+ a:"Flexes the trunk; posteriorly tilts the pelvis; compresses the abdomen.",accept:["rectus abdominus","abs"]},
+{id:"obliques",name:"Internal and External Obliques",region:"Anterior Torso",test:2,tier:"general",deep:false,
+ loc:"Lateral abdominal wall between the lower ribs, iliac crest and the linea alba.",
+ a:"Rotate and laterally flex the trunk (external rotates to the opposite side, internal to the same side); both flex the trunk and compress the abdomen.",
+ accept:["obliques","internal oblique","external oblique","internal and external oblique"]},
+{id:"tva",name:"Transverse Abdominals",region:"Anterior Torso",test:2,tier:"general",deep:true,
+ loc:"Deepest abdominal layer - fibres wrap horizontally around the trunk from the lower ribs, thoracolumbar fascia and iliac crest to the linea alba.",
+ a:"Compresses the abdomen; core stabilisation (no trunk movement of its own).",
+ accept:["transverse abdominis","transversus abdominis","tva","transverse abdominal"]},
+{id:"intercostals",name:"Internal and External Intercostals",region:"Anterior Torso",test:2,tier:"general",deep:true,
+ loc:"Between adjacent ribs, in two layers around the ribcage.",
+ a:"Externals lift the ribs for inspiration; internals depress the ribs in forced expiration; both stabilise the ribcage.",
+ accept:["intercostals","intercostal"]},
+{id:"diaphragm",name:"Diaphragm",region:"Anterior Torso",test:2,tier:"general",deep:true,
+ loc:"Dome-shaped sheet sealing the bottom of the ribcage - from the costal margin, xiphoid process and lumbar vertebrae into its own central tendon.",
+ a:"Prime mover of inspiration - flattens as it contracts, drawing air into the lungs.",accept:[]},
+{id:"pelvicfloor",name:"Pelvic Floor",region:"Anterior Torso",test:2,tier:"general",deep:true,
+ loc:"Muscular sling across the base of the pelvis, from the pubis back to the coccyx.",
+ a:"Supports the pelvic organs; continence; works with the diaphragm and deep abdominals in core stability.",
+ accept:["pelvic floor muscles"]},
+// ---- POSTERIOR TORSO (Test 2) ----
+{id:"erectorspinae",name:"Erector Spinae (group)",region:"Posterior Torso",test:2,tier:"general",deep:false,
+ loc:"Three columns (iliocostalis, longissimus, spinalis) running from the sacrum and iliac crest up the spine to the ribs, vertebrae and base of the skull.",
+ a:"Bilaterally: extend the spine. Unilaterally: laterally flex the spine. Control trunk flexion eccentrically.",
+ accept:["erector spinae","erectors","spinal erectors"]},
+{id:"multifidus",name:"Multifidus",region:"Posterior Torso",test:2,tier:"general",deep:true,
+ loc:"Deep spinal muscle - short fibres from the sacrum and transverse processes up to spinous processes 2-4 vertebrae above, along the whole spine.",
+ a:"Segmental stabilisation of the spine; assists extension and rotation.",accept:[]},
+{id:"levscap",name:"Levator Scapulae",region:"Posterior Torso",test:2,tier:"detail",deep:false,
+ o:"Transverse processes of C1-C4.",i:"Superior angle and upper medial border of the scapula.",
+ a:"Elevates and downwardly rotates the scapula; laterally flexes the neck when the scapula is fixed.",
+ accept:["levator scap","lev scap"]},
+{id:"traps",name:"Trapezius",region:"Posterior Torso",test:2,tier:"detail",deep:false,
+ o:"External occipital protuberance, nuchal ligament and spinous processes of C7-T12.",
+ i:"Lateral third of clavicle, acromion and spine of the scapula.",
+ a:"Upper fibres elevate the scapula and extend the neck; middle fibres retract; lower fibres depress; upper and lower together upwardly rotate the scapula.",
+ accept:["traps","trapezium muscle"]},
+{id:"rhomboids",name:"Rhomboids",region:"Posterior Torso",test:2,tier:"detail",deep:true,
+ o:"Spinous processes of C7-T5.",i:"Medial border of the scapula, below the spine of the scapula.",
+ a:"Retract, elevate and downwardly rotate the scapula.",accept:["rhomboid","rhomboid major and minor"]},
+{id:"lats",name:"Latissimus Dorsi",region:"Posterior Torso",test:2,tier:"general",deep:false,
+ loc:"Broad sheet across the lower back - thoracolumbar fascia, spinous processes of T7 down, iliac crest and lower ribs, converging into the bicipital groove of the humerus.",
+ a:"Extends, adducts and medially rotates the humerus (pulling movements).",
+ accept:["lats","lat dorsi","latissimus"]},
+{id:"ql",name:"Quadratus Lumborum",region:"Posterior Torso",test:2,tier:"general",deep:true,
+ loc:"Deep in the posterior abdominal wall - iliac crest up to the 12th rib and transverse processes of L1-L4.",
+ a:"Laterally flexes the trunk; hikes the hip; fixes the 12th rib during breathing.",
+ accept:["ql","quadratus lumborium"]},
+// ---- ANTERIOR HIP (Test 1) ----
+{id:"psoas",name:"Psoas",region:"Anterior Hip",test:1,tier:"detail",deep:true,
+ o:"Bodies and transverse processes of T12-L5.",i:"Lesser trochanter of the femur (shared with iliacus).",
+ a:"Flexes the hip; flexes the trunk on the hip; assists lateral rotation of the hip.",
+ accept:["psoas major","iliopsoas"]},
+{id:"iliacus",name:"Iliacus",region:"Anterior Hip",test:1,tier:"general",deep:true,
+ loc:"Fills the iliac fossa on the inside of the pelvis, joining psoas into the lesser trochanter.",
+ a:"Flexes the hip (part of iliopsoas).",accept:[]},
+{id:"recfem",name:"Rectus Femoris",region:"Anterior Hip",test:1,tier:"detail",deep:false,
+ o:"Anterior inferior iliac spine (AIIS).",i:"Tibial tuberosity, via the patella and patellar tendon.",
+ a:"Extends the knee and flexes the hip - the only quadriceps muscle to cross both joints.",
+ accept:["rec fem"]},
+{id:"tfl",name:"Tensor Fascia Lata",region:"Anterior Hip",test:1,tier:"general",deep:false,
+ loc:"Small muscle just behind the ASIS on the iliac crest, blending into the iliotibial band which runs to the lateral tibia.",
+ a:"Flexes, abducts and medially rotates the hip; tensions the ITB to stabilise the knee.",
+ accept:["tfl","tensor fasciae latae","tensor fascia latae"]},
+// ---- POSTERIOR HIP (Test 1) ----
+{id:"glutemax",name:"Gluteus Maximus",region:"Posterior Hip",test:1,tier:"detail",deep:false,
+ o:"Posterior iliac crest, posterior sacrum and coccyx, sacrotuberous ligament.",
+ i:"Gluteal tuberosity of the femur and the iliotibial band.",
+ a:"Extends and laterally rotates the hip; powerful in climbing, sprinting and rising from sitting.",
+ accept:["glute max","glut max"]},
+{id:"glutemedmin",name:"Gluteus Medius and Minimus",region:"Posterior Hip",test:1,tier:"detail",deep:false,
+ o:"External surface of the ilium, between the gluteal lines.",i:"Greater trochanter of the femur.",
+ a:"Abduct the hip; anterior fibres medially rotate; stabilise the pelvis on the stance leg during gait.",
+ accept:["gluteus medius","gluteus minimus","glute med","glute min","glute med and min"]},
+{id:"piriformis",name:"Piriformis",region:"Posterior Hip",test:1,tier:"detail",deep:true,
+ o:"Anterior surface of the sacrum.",i:"Superior aspect of the greater trochanter.",
+ a:"Laterally rotates the hip; abducts the hip when it is flexed.",accept:[]},
+{id:"obturators",name:"Obturator Internus and Externus",region:"Posterior Hip",test:1,tier:"general",deep:true,
+ loc:"Deep lateral rotators either side of the obturator membrane of the pelvis, running to the greater trochanter region.",
+ a:"Laterally rotate the hip; stabilise the hip joint.",
+ accept:["obturators","obturator internus","obturator externus"]},
+{id:"gemelli",name:"Gemellus Superior and Inferior",region:"Posterior Hip",test:1,tier:"general",deep:true,
+ loc:"Two small deep muscles from the ischial spine and ischial tuberosity, joining obturator internus into the greater trochanter.",
+ a:"Laterally rotate the hip.",accept:["gemelli","gemellus"]},
+{id:"quadfem",name:"Quadratus Femoris",region:"Posterior Hip",test:1,tier:"general",deep:true,
+ loc:"Deep, square muscle from the ischial tuberosity to the intertrochanteric crest of the femur.",
+ a:"Laterally rotates the hip.",accept:["quad fem"]},
+// ---- ANTERIOR LEG (Test 1) ----
+{id:"vastus",name:"Vastus Lateralis / Intermedius / Medialis",region:"Anterior Leg",test:1,tier:"detail",deep:false,
+ o:"Lateralis: lateral lip of the linea aspera and greater trochanter. Medialis: medial lip of the linea aspera. Intermedius: anterior shaft of the femur.",
+ i:"Tibial tuberosity, via the patella and patellar tendon.",
+ a:"Extend the knee (with rectus femoris they form the quadriceps).",
+ accept:["vastus","vastus lateralis","vastus medialis","vastus intermedius","quads","quadriceps"]},
+{id:"tibant",name:"Tibialis Anterior",region:"Anterior Leg",test:1,tier:"general",deep:false,
+ loc:"Shin muscle on the lateral surface of the tibia, tendon crossing to the medial cuneiform and base of the 1st metatarsal.",
+ a:"Dorsiflexes the ankle and inverts the foot.",accept:["tib ant"]},
+{id:"peroneals",name:"Peroneus Longus and Brevis",region:"Anterior Leg",test:1,tier:"general",deep:false,
+ loc:"Lateral compartment of the lower leg on the fibula; longus crosses under the sole to the 1st metatarsal, brevis to the base of the 5th metatarsal.",
+ a:"Evert the foot; assist plantarflexion.",
+ accept:["peroneals","peroneus longus","peroneus brevis","fibularis longus","fibularis brevis","fibularis longus and brevis"]},
+{id:"adductors",name:"Adductor Longus / Brevis / Magnus",region:"Anterior Leg",test:1,tier:"detail",deep:false,
+ o:"Pubis (longus and brevis) and ischial tuberosity (magnus).",
+ i:"Along the linea aspera of the femur; magnus also to the adductor tubercle.",
+ a:"Adduct the hip; magnus's posterior fibres assist hip extension.",
+ accept:["adductors","adductor longus","adductor brevis","adductor magnus","adductor group"]},
+{id:"sartorius",name:"Sartorius",region:"Anterior Leg",test:1,tier:"general",deep:false,
+ loc:"Longest muscle in the body - runs diagonally from the ASIS across the thigh to the pes anserinus on the medial tibia.",
+ a:"Flexes, abducts and laterally rotates the hip; flexes the knee (cross-legged sitting).",accept:[]},
+{id:"gracilis",name:"Gracilis",region:"Anterior Leg",test:1,tier:"general",deep:false,
+ loc:"Strap muscle down the inner thigh - pubis to the pes anserinus on the medial tibia.",
+ a:"Adducts the hip; assists knee flexion.",accept:[]},
+{id:"pectineus",name:"Pectineus",region:"Anterior Leg",test:1,tier:"general",deep:true,
+ loc:"Short flat muscle at the top of the inner thigh - superior pubis to the upper medial femur.",
+ a:"Adducts and flexes the hip.",accept:[]},
+// ---- POSTERIOR LEG (Test 1) ----
+{id:"semimem",name:"Semimembranosus",region:"Posterior Leg",test:1,tier:"detail",deep:false,
+ o:"Ischial tuberosity.",i:"Posterior aspect of the medial condyle of the tibia.",
+ a:"Flexes the knee; extends the hip; medially rotates the flexed knee.",accept:["semi mem"]},
+{id:"semitend",name:"Semitendinosus",region:"Posterior Leg",test:1,tier:"detail",deep:false,
+ o:"Ischial tuberosity.",i:"Pes anserinus on the proximal medial tibia.",
+ a:"Flexes the knee; extends the hip; medially rotates the flexed knee.",accept:["semi tend","semitendinosis"]},
+{id:"bicepsfem",name:"Biceps Femoris",region:"Posterior Leg",test:1,tier:"detail",deep:false,
+ o:"Long head: ischial tuberosity. Short head: linea aspera of the femur.",
+ i:"Head of the fibula.",
+ a:"Flexes the knee; long head extends the hip; laterally rotates the flexed knee.",
+ accept:["bicep femoris","hamstring biceps"]},
+{id:"plantaris",name:"Plantaris",region:"Posterior Leg",test:1,tier:"general",deep:true,
+ loc:"Small muscle belly above the lateral knee with a very long thin tendon running to the calcaneus.",
+ a:"Weakly assists knee flexion and plantarflexion.",accept:[]},
+{id:"popliteus",name:"Popliteus",region:"Posterior Leg",test:1,tier:"general",deep:true,
+ loc:"Small muscle behind the knee - lateral femoral condyle to the posterior proximal tibia.",
+ a:"'Unlocks' the extended knee by medially rotating the tibia to begin flexion.",accept:[]},
+{id:"gastroc",name:"Gastrocnemius",region:"Posterior Leg",test:1,tier:"detail",deep:false,
+ o:"Medial and lateral condyles of the femur (two heads).",
+ i:"Calcaneus, via the Achilles tendon.",
+ a:"Plantarflexes the ankle; assists knee flexion (crosses both joints).",
+ accept:["gastroc","gastrocnemious","calf"]},
+{id:"soleus",name:"Soleus",region:"Posterior Leg",test:1,tier:"detail",deep:false,
+ o:"Soleal line of the posterior tibia and the posterior fibula.",
+ i:"Calcaneus, via the Achilles tendon.",
+ a:"Plantarflexes the ankle (works regardless of knee position; postural endurance muscle).",accept:[]},
+{id:"fdl",name:"Flexor Digitorum Longus",region:"Posterior Leg",test:1,tier:"general",deep:true,
+ loc:"Deep posterior compartment - posterior tibia, tendon passing behind the medial malleolus to the distal phalanges of toes 2-5.",
+ a:"Flexes toes 2-5; assists plantarflexion and inversion.",accept:["fdl"]},
+{id:"fhl",name:"Flexor Hallucis Longus",region:"Posterior Leg",test:1,tier:"general",deep:true,
+ loc:"Deep posterior compartment - posterior fibula, tendon passing behind the medial malleolus to the distal phalanx of the big toe.",
+ a:"Flexes the big toe; assists plantarflexion; push-off in gait.",accept:["fhl"]},
+{id:"tibpost",name:"Tibialis Posterior",region:"Posterior Leg",test:1,tier:"general",deep:true,
+ loc:"Deepest calf muscle - posterior tibia, fibula and interosseous membrane, tendon behind the medial malleolus to the navicular and neighbouring bones.",
+ a:"Inverts the foot; assists plantarflexion; main support of the medial arch.",accept:["tib post"]},
+// ---- SHOULDER (Test 3) ----
+{id:"deltoid",name:"Deltoid",region:"Shoulder",test:3,tier:"detail",deep:false,
+ o:"Lateral third of clavicle, acromion and spine of the scapula.",
+ i:"Deltoid tuberosity of the humerus.",
+ a:"All fibres abduct the shoulder; anterior fibres flex and medially rotate; posterior fibres extend and laterally rotate.",
+ accept:["delts","deltoids"]},
+{id:"supraspinatus",name:"Supraspinatus",region:"Shoulder",test:3,tier:"detail",deep:true,
+ o:"Supraspinous fossa of the scapula.",i:"Greater tubercle of the humerus (superior facet).",
+ a:"Initiates abduction of the shoulder; stabilises the glenohumeral joint (rotator cuff).",
+ accept:["supraspinatis"]},
+{id:"infraspinatus",name:"Infraspinatus",region:"Shoulder",test:3,tier:"detail",deep:false,
+ o:"Infraspinous fossa of the scapula.",i:"Greater tubercle of the humerus (middle facet).",
+ a:"Laterally rotates the shoulder; stabilises the glenohumeral joint (rotator cuff).",
+ accept:["infraspinatis"]},
+{id:"teresmajor",name:"Teres Major",region:"Shoulder",test:3,tier:"detail",deep:false,
+ o:"Inferior angle of the scapula.",i:"Medial lip of the bicipital groove of the humerus.",
+ a:"Extends, adducts and medially rotates the shoulder ('lat's little helper').",accept:[]},
+{id:"teresminor",name:"Teres Minor",region:"Shoulder",test:3,tier:"detail",deep:false,
+ o:"Upper lateral border of the scapula.",i:"Greater tubercle of the humerus (inferior facet).",
+ a:"Laterally rotates the shoulder; stabilises the glenohumeral joint (rotator cuff).",accept:[]},
+{id:"subscapularis",name:"Subscapularis",region:"Shoulder",test:3,tier:"detail",deep:true,
+ o:"Subscapular fossa (anterior surface of the scapula).",i:"Lesser tubercle of the humerus.",
+ a:"Medially rotates the shoulder; stabilises the glenohumeral joint (rotator cuff).",
+ accept:["subscap"]},
+{id:"coracobrachialis",name:"Coracobrachialis",region:"Shoulder",test:3,tier:"general",deep:true,
+ loc:"Slender muscle from the coracoid process of the scapula to the medial shaft of the humerus.",
+ a:"Flexes and adducts the shoulder.",accept:["coraco brachialis"]},
+// ---- ANTERIOR ARM (Test 3) ----
+{id:"bicepsbrachii",name:"Biceps Brachii",region:"Anterior Arm",test:3,tier:"detail",deep:false,
+ o:"Long head: supraglenoid tubercle of the scapula. Short head: coracoid process.",
+ i:"Radial tuberosity and the bicipital aponeurosis.",
+ a:"Flexes the elbow; supinates the forearm; weakly flexes the shoulder.",
+ accept:["biceps","bicep","bicep brachii"]},
+{id:"brachialis",name:"Brachialis",region:"Anterior Arm",test:3,tier:"general",deep:true,
+ loc:"Beneath biceps on the distal anterior humerus, inserting on the ulna (ulnar tuberosity and coronoid process).",
+ a:"Flexes the elbow - the workhorse elbow flexor in any forearm position.",accept:[]},
+{id:"brachioradialis",name:"Brachioradialis",region:"Anterior Arm",test:3,tier:"general",deep:false,
+ loc:"Forearm muscle from the lateral supracondylar ridge of the humerus down to the radial styloid process.",
+ a:"Flexes the elbow, strongest in mid-pronation (hammer-grip position).",
+ accept:["brachio radialis"]},
+{id:"wristflexors",name:"Wrist Flexor (group)",region:"Anterior Arm",test:3,tier:"general",deep:false,
+ loc:"Common flexor origin on the medial epicondyle of the humerus, running down the anterior forearm into the wrist and hand.",
+ a:"Flex the wrist and fingers; grip.",
+ accept:["wrist flexors","flexor group","common flexors","wrist flexor group"]},
+// ---- POSTERIOR ARM (Test 3) ----
+{id:"triceps",name:"Triceps Brachii",region:"Posterior Arm",test:3,tier:"detail",deep:false,
+ o:"Long head: infraglenoid tubercle of the scapula. Lateral and medial heads: posterior shaft of the humerus.",
+ i:"Olecranon process of the ulna.",
+ a:"Extends the elbow; long head also extends the shoulder.",
+ accept:["triceps","tricep","tricep brachii"]},
+{id:"anconeus",name:"Anconeus",region:"Posterior Arm",test:3,tier:"general",deep:false,
+ loc:"Small triangular muscle from the lateral epicondyle of the humerus to the olecranon and posterior ulna.",
+ a:"Assists elbow extension; stabilises the elbow joint.",accept:[]},
+{id:"wristextensors",name:"Wrist Extensor (group)",region:"Posterior Arm",test:3,tier:"general",deep:false,
+ loc:"Common extensor origin on the lateral epicondyle of the humerus, running down the posterior forearm into the wrist and hand.",
+ a:"Extend the wrist and fingers; stabilise the wrist during grip.",
+ accept:["wrist extensors","extensor group","common extensors","wrist extensor group"]}
+];
+/* ================= DATA: BONES & PROMINENCES ================= */
+const BONES=[
+// Lower limb (Test 1)
+{id:"ilium",bone:"Ilium",test:1,proms:["Iliac Crest","Anterior Superior Iliac Spine (ASIS)","Anterior Inferior Iliac Spine (AIIS)","Posterior Superior Iliac Spine (PSIS)","Posterior Inferior Iliac Spine (PIIS)"],accept:["pelvis","hip bone"]},
+{id:"femur",bone:"Femur",test:1,proms:["Greater Trochanter","Lesser Trochanter","Medial and Lateral Epicondyles","Medial and Lateral Condyles"],accept:["thigh bone"]},
+{id:"patella",bone:"Patella",test:1,proms:[],accept:["kneecap","knee cap"]},
+{id:"tibia",bone:"Tibia",test:1,proms:["Tibial Tuberosity","Medial Malleolus"],accept:["shin bone"]},
+{id:"fibula",bone:"Fibula",test:1,proms:["Head of Fibula","Lateral Malleolus"],accept:[]},
+{id:"tarsals",bone:"Tarsal bones (group)",test:1,proms:[],accept:["tarsals","tarsal bones"]},
+{id:"calcaneus",bone:"Calcaneus",test:1,proms:[],accept:["heel bone"]},
+{id:"metatarsals",bone:"Metatarsal bones",test:1,proms:[],accept:["metatarsals"]},
+{id:"phalangesfoot",bone:"Phalanges (foot)",test:1,proms:[],accept:["phalanges","toes","toe bones"]},
+// Torso (Test 2)
+{id:"mandible",bone:"Mandible",test:2,proms:[],accept:["jaw","jaw bone","jawbone"]},
+{id:"occipital",bone:"Occipital",test:2,proms:["Mastoid Process"],accept:["occiput","occipital bone"]},
+{id:"clavicle",bone:"Clavicle",test:2,proms:[],accept:["collar bone","collarbone"]},
+{id:"sternum",bone:"Sternum",test:2,proms:["Manubrium","Xiphoid Process"],accept:["breastbone","breast bone"]},
+{id:"ribs",bone:"Ribs",test:2,proms:["10 joined","Costal Cartilage","2 floating"],accept:["rib","ribcage","rib cage"]},
+{id:"spine",bone:"Spine",test:2,proms:["Atlas","Axis","7 Cervical","C6 & C7 joint","12 Thoracic","5 Lumbar","L5/S1 joint","Sacrum","Coccyx"],accept:["vertebral column","spinal column","vertebrae"]},
+// Upper limb (Test 3)
+{id:"scapula",bone:"Scapula",test:3,proms:["Acromion Process","Coracoid Process","Spine of Scapula","Superior Angle","Medial Border","Inferior Angle"],accept:["shoulder blade","shoulderblade"]},
+{id:"humerus",bone:"Humerus",test:3,proms:["Head of Humerus","Medial and Lateral Condyles","Olecranon Fossa"],accept:["upper arm bone"]},
+{id:"radius",bone:"Radius",test:3,proms:["Radial Styloid Process"],accept:[]},
+{id:"ulna",bone:"Ulna",test:3,proms:["Ulna Styloid Process","Olecranon Process"],accept:[]},
+{id:"carpals",bone:"Carpal bones (group)",test:3,proms:[],accept:["carpals","carpal bones","wrist bones"]},
+{id:"metacarpals",bone:"Metacarpal bones",test:3,proms:[],accept:["metacarpals"]},
+{id:"phalangeshand",bone:"Phalanges (hand)",test:3,proms:[],accept:["phalanges","fingers","finger bones"]}
+];
+const JOINTS=[
+{n:"Atlas / Axis (atlanto-axial)",t:2},{n:"Intervertebral",t:2},{n:"Sacro-iliac",t:2},
+{n:"Hip",t:1},{n:"Knee",t:1},{n:"Ankle",t:1},
+{n:"Sternoclavicular",t:3},{n:"Acromioclavicular",t:3},{n:"Glenohumeral",t:3},{n:"Elbow",t:3},{n:"Wrist",t:3}
+];
+/* ================= APP ================= */
+const TESTS=[
+ {n:1,name:"Lower Limb",date:"2026-12-12",weekend:"12/13 Dec 2026",regions:["Anterior Hip","Posterior Hip","Anterior Leg","Posterior Leg"]},
+ {n:2,name:"Torso",date:"2027-02-13",weekend:"13/14 Feb 2027",regions:["Anterior Torso","Posterior Torso"]},
+ {n:3,name:"Upper Limb",date:"2027-05-08",weekend:"8/9 May 2027",regions:["Shoulder","Anterior Arm","Posterior Arm"]}
+];
+const MB={}; MUSCLES.forEach(m=>MB[m.id]=m);
+const BB={}; BONES.forEach(b=>BB[b.id]=b);
+const KEY="pt62-anatomy-v1";
+let st={v:1,totals:{n:0,r:0},items:{},learned:{},labelBest:{}};
+try{const raw=localStorage.getItem(KEY); if(raw){const p=JSON.parse(raw); if(p&&p.v===1)st=p;}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}}
+function irec(id){if(!st.items[id])st.items[id]={n:0,r:0};return st.items[id];}
+function isWeak(id){const r=st.items[id];return r&&r.n>0&&(r.r/r.n)<0.6;}
+const app=document.getElementById("app");
+function h(html){app.innerHTML=html;window.scrollTo(0,0);}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function pick(a,n){return shuffle(a).slice(0,n);}
+function daysUntil(d){const t=new Date(d+"T09:00:00");return Math.ceil((t-Date.now())/86400000);}
+/* ---- fuzzy answer matching ---- */
+function norm(s){return String(s).toLowerCase().replace(/\(.*?\)/g," ").replace(/[^a-z0-9 ]/g," ").replace(/\b(the|of|and|process|bones|bone|group)\b/g," ").replace(/\s+/g," ").trim();}
+function lev(a,b){const m=a.length,n=b.length;if(!m)return n;if(!n)return m;let prev=Array.from({length:n+1},(_,j)=>j);for(let i=1;i<=m;i++){const cur=[i];for(let j=1;j<=n;j++){cur[j]=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1));}prev=cur;}return prev[n];}
+function matches(ans,target,extra){
+ const a=norm(ans); if(!a)return false;
+ const cands=[target].concat(extra||[]).map(norm).filter(Boolean);
+ for(const c of cands){
+   if(a===c)return true;
+   const tol=c.length>=12?2:(c.length>=6?1:0);
+   if(tol&&lev(a,c)<=tol)return true;
+   // allow matching any full word-chunk for slash/multi names (e.g. "vastus lateralis")
+   for(const part of c.split(/\s*\/\s*/)){if(a===norm(part))return true;}
+ }
+ return false;
+}
+/* ================= FIGURES (OpenStax plates) ================= */
+const FIGS=[{"id":"body-ant","src":"img/body-ant.jpg","w":1213,"h":1260,"t":"Whole body · anterior (your right: superficial, left: deep)","tests":[1,2,3],"k":"m","L":[{"x":0,"y":19.3,"w":289.7,"h":37.4,"k":"m","r":"scm","a":"Sternocleidomastoid","acc":["sternocleidomastoid"]},{"x":216.5,"y":106.5,"w":110.0,"h":36.0,"k":"m","r":"deltoid","a":"Deltoid","acc":["deltoid"]},{"x":0,"y":192.7,"w":228.3,"h":44.5,"k":"m","r":"pecmajor","a":"Pectoralis major","acc":["pectoralis major"]},{"x":0,"y":280.5,"w":253.5,"h":36.0,"k":"m","r":"rectusabd","a":"Rectus abdominis","acc":["rectus abdominis"]},{"x":0,"y":367.5,"w":222.5,"h":80.0,"k":"m","r":"obliques","a":"Abdominal external oblique","acc":["abdominal external oblique"],"g":["obliques","oblique","abdominal obliques"]},{"x":0,"y":491.5,"w":134.5,"h":36.0,"k":"m","r":"pectineus","a":"Pectineus","acc":["pectineus"]},{"x":0,"y":577.7,"w":122.3,"h":81.5,"k":"m","r":"adductors","a":"Adductor longus","acc":["adductor longus"],"g":["adductors","adductor","adductor group"]},{"x":0,"y":701.5,"w":122.5,"h":36.0,"k":"m","r":"sartorius","a":"Sartorius","acc":["sartorius"]},{"x":0,"y":817.5,"w":210.5,"h":36.0,"k":"m","r":"recfem","a":"Rectus femoris","acc":["rectus femoris"]},{"x":0,"y":905.5,"w":212.5,"h":36.0,"k":"m","r":"vastus","a":"Vastus lateralis","acc":["vastus lateralis"],"g":["vastus","vasti","quads","quadriceps"]},{"x":0,"y":991.7,"w":223.3,"h":44.5,"k":"m","r":"peroneals","a":"Fibularis longus","acc":["fibularis longus","peroneus longus"],"g":["peroneals","fibularis","peroneus"]},{"x":0,"y":1080.5,"w":214.5,"h":36.0,"k":"m","r":"tibant","a":"Tibialis anterior","acc":["tibialis anterior"]},{"x":905.2,"y":156.2,"w":157.6,"h":44.6,"k":"m","r":"traps","a":"Trapezius","acc":["trapezius"]},{"x":908.5,"y":209.5,"w":247.0,"h":36.0,"k":"m","r":"pecminor","a":"Pectoralis minor","acc":["pectoralis minor"]},{"x":906.5,"y":261.5,"w":259.0,"h":36.0,"k":"m","r":"serratusant","a":"Serratus anterior","acc":["serratus anterior"]},{"x":907.8,"y":312.8,"w":215.3,"h":43.3,"k":"m","r":"bicepsbrachii","a":"Biceps brachii","acc":["biceps brachii"],"g":["biceps","biceps brachii"]},{"x":908.5,"y":365.5,"w":152.0,"h":36.0,"k":"m","r":"brachialis","a":"Brachialis","acc":["brachialis"]},{"x":908.5,"y":417.5,"w":226.0,"h":36.0,"k":"m","r":"brachioradialis","a":"Brachioradialis","acc":["brachioradialis"]},{"x":908.5,"y":522.5,"w":297.0,"h":42.0,"k":"m","r":"wristflexors","a":"Flexor carpi radialis","acc":["flexor carpi radialis"],"g":["wrist flexors","wrist flexor","flexor group","common flexors","forearm flexors"]},{"x":906.5,"y":595.5,"w":306.0,"h":36.0,"k":"m","r":"tfl","a":"Tensor fasciae latae","acc":["tensor fascia latae","tensor fasciae latae","tfl"]},{"x":819.2,"y":776.2,"w":141.6,"h":44.6,"k":"m","r":"psoas","a":"Iliopsoas","acc":["iliacus","iliopsoas","psoas"],"g":["psoas","psoas major","iliopsoas"]},{"x":818.3,"y":843.3,"w":121.4,"h":37.4,"k":"m","r":"gracilis","a":"Gracilis","acc":["gracilis"]},{"x":818.5,"y":923.5,"w":240.0,"h":36.0,"k":"m","r":"vastus","a":"Vastus medialis","acc":["vastus medialis"],"g":["vastus","vasti","quads","quadriceps"]},{"x":818.5,"y":986.5,"w":226.0,"h":81.0,"k":"m","r":"gastroc","a":"Soleus and gastrocnemius","acc":["calf","gastrocnemius","soleus","soleus and gastrocnemius","triceps surae"],"g":["gastrocnemius","gastroc","calf"]},{"x":908.7,"y":470.7,"w":218.6,"h":35.6,"k":"q","a":"Pronator teres"}]},{"id":"body-post","src":"img/body-post.jpg","w":1233,"h":1407,"t":"Whole body · posterior (your right: superficial, left: deep)","tests":[1,2,3],"k":"m","L":[{"x":0,"y":148.8,"w":243.2,"h":43.3,"k":"m","r":"levscap","a":"Levator scapulae","acc":["levator scapulae"]},{"x":0,"y":204.0,"w":205.0,"h":46.1,"k":"m","r":"supraspinatus","a":"Supraspinatus","acc":["supraspinatus"]},{"x":0,"y":262.5,"w":164.5,"h":36.0,"k":"m","r":"teresminor","a":"Teres minor","acc":["teres minor"]},{"x":0,"y":318.2,"w":181.8,"h":44.6,"k":"m","r":"infraspinatus","a":"Infraspinatus","acc":["infraspinatus"]},{"x":0,"y":374.7,"w":165.3,"h":44.5,"k":"m","r":"teresmajor","a":"Teres major","acc":["teres major"]},{"x":0,"y":430.8,"w":205.2,"h":43.3,"k":"m","r":"triceps","a":"Triceps brachii","acc":["triceps brachii"],"g":["triceps","triceps brachii"]},{"x":0,"y":579.8,"w":228.2,"h":43.3,"k":"m","r":"obliques","a":"External oblique","acc":["external oblique"],"g":["obliques","oblique","abdominal obliques"]},{"x":0,"y":636.5,"w":220.5,"h":79.0,"k":"m","r":"glutemedmin","a":"Gluteus medius (dissected)","acc":["gluteus medius"],"g":["gluteus medius and minimus","glute med and min"]},{"x":0,"y":730.4,"w":246.6,"h":80.2,"k":"m","r":"glutemax","a":"Gluteus maximus (dissected)","acc":["gluteus maximus"]},{"x":0,"y":824.3,"w":276.7,"h":37.4,"k":"m","r":"semimem","a":"Semimembranosus","acc":["semimembranosus"]},{"x":0,"y":927.7,"w":240.3,"h":44.5,"k":"m","r":"peroneals","a":"Peroneus longus","acc":["fibularis longus","peroneus longus"],"g":["peroneals","fibularis","peroneus"]},{"x":0,"y":1012.8,"w":232.2,"h":43.3,"k":"m","r":"tibpost","a":"Tibialis posterior","acc":["tibialis posterior"]},{"x":908.5,"y":188.5,"w":176.0,"h":36.0,"k":"m","r":"rhomboids","a":"Rhomboids","acc":["rhomboids"],"g":["rhomboids","rhomboid"]},{"x":905.2,"y":242.2,"w":157.6,"h":44.6,"k":"m","r":"traps","a":"Trapezius","acc":["trapezius"]},{"x":908.5,"y":297.5,"w":110.0,"h":36.0,"k":"m","r":"deltoid","a":"Deltoid","acc":["deltoid"]},{"x":908.5,"y":352.5,"w":246.0,"h":36.0,"k":"m","r":"lats","a":"Latissimus dorsi","acc":["latissimus dorsi"]},{"x":908.5,"y":407.5,"w":226.0,"h":36.0,"k":"m","r":"brachioradialis","a":"Brachioradialis","acc":["brachioradialis"]},{"x":908.5,"y":461.5,"w":324.5,"h":43.0,"k":"m","r":"wristextensors","a":"Extensor carpi radialis","acc":["extensor carpi radialis"],"g":["wrist extensors","wrist extensor","extensor group","common extensors","forearm extensors"]},{"x":908.5,"y":516.5,"w":321.0,"h":43.0,"k":"m","r":"wristextensors","a":"Extensor digiti minimi","acc":["extensor digiti minimi"],"g":["wrist extensors","wrist extensor","extensor group","common extensors","forearm extensors"]},{"x":907.7,"y":569.7,"w":286.5,"h":44.5,"k":"m","r":"wristextensors","a":"Extensor digitorum","acc":["extensor digitorum"],"g":["wrist extensors","wrist extensor","extensor group","common extensors","forearm extensors"]},{"x":908.5,"y":625.5,"w":324.5,"h":42.0,"k":"m","r":"wristextensors","a":"Extensor carpi ulnaris","acc":["extensor carpi ulnaris"],"g":["wrist extensors","wrist extensor","extensor group","common extensors","forearm extensors"]},{"x":906.4,"y":676.4,"w":258.2,"h":37.2,"k":"m","r":"glutemedmin","a":"Gluteus minimus","acc":["gluteus minimus"],"g":["gluteus medius and minimus","glute med and min"]},{"x":906.5,"y":728.5,"w":282.0,"h":36.0,"k":"m","r":"gemelli","a":"Gemellus muscles","acc":["gemelli","gemellus muscles"],"g":["gemelli","gemellus","gemellus muscles"]},{"x":818.8,"y":812.8,"w":227.3,"h":43.3,"k":"m","r":"bicepsfem","a":"Biceps femoris","acc":["biceps femoris"]},{"x":818.5,"y":863.5,"w":247.0,"h":36.0,"k":"m","r":"semitend","a":"Semitendinosus","acc":["semitendinosus"]},{"x":818.5,"y":913.5,"w":121.0,"h":36.0,"k":"m","r":"gracilis","a":"Gracilis","acc":["gracilis"]},{"x":818.5,"y":962.5,"w":404.0,"h":43.0,"k":"m","r":"gastroc","a":"Gastrocnemius (dissected)","acc":["gastrocnemius"],"g":["gastrocnemius","gastroc","calf"]},{"x":818.3,"y":1018.3,"w":111.4,"h":37.4,"k":"m","r":"soleus","a":"Soleus","acc":["soleus"]},{"x":0,"y":486.5,"w":255.5,"h":73.0,"k":"q","a":"Serratus posterior inferior"}]},{"id":"thigh-ant","src":"img/thigh-ant.jpg","w":845,"h":915,"t":"Hip & thigh · superficial, anterior","tests":[1],"k":"m","L":[{"x":0.7,"y":0,"w":184.5,"h":82.3,"k":"m","r":"ql","a":"Quadratus lumborum","acc":["ql","quadratus lumborum"]},{"x":2.8,"y":121.8,"w":111.3,"h":40.3,"k":"m","r":"iliacus","a":"Iliacus","acc":["iliacus"]},{"x":1.8,"y":257.8,"w":141.3,"h":82.3,"k":"b","r":"ilium","a":"Iliac crest","acc":["crest of ilium","iliac crest"]},{"x":0,"y":396.8,"w":199.2,"h":82.3,"k":"m","r":"tfl","a":"Tensor fascia latae","acc":["tensor fascia latae","tensor fasciae latae","tfl"]},{"x":0,"y":542.8,"w":133.2,"h":82.3,"k":"m","r":"recfem","a":"Rectus femoris","acc":["rectus femoris"]},{"x":0,"y":654.4,"w":147.6,"h":85.2,"k":"m","r":"vastus","a":"Vastus lateralis","acc":["vastus lateralis"],"g":["vastus","vasti","quads","quadriceps"]},{"x":519.0,"y":14.0,"w":220.1,"h":50.1,"k":"m","r":"psoas","a":"Psoas major","acc":["psoas major"],"g":["psoas","psoas major","iliopsoas"]},{"x":519.8,"y":155.8,"w":170.3,"h":40.3,"k":"m","r":"pectineus","a":"Pectineus","acc":["pectineus"]},{"x":518.8,"y":320.8,"w":138.3,"h":40.3,"k":"b","r":"spine","a":"Sacrum","acc":["sacrum"]},{"x":517.0,"y":388.0,"w":283.1,"h":50.1,"k":"m","r":"adductors","a":"Adductor longus","acc":["adductor longus"],"g":["adductors","adductor","adductor group"]},{"x":518.8,"y":436.8,"w":133.3,"h":40.3,"k":"m","r":"gracilis","a":"Gracilis","acc":["gracilis"]},{"x":517.8,"y":487.8,"w":162.3,"h":90.3,"k":"m","r":"adductors","a":"Adductor magnus","acc":["adductor magnus"],"g":["adductors","adductor","adductor group"]},{"x":518.8,"y":588.8,"w":161.3,"h":40.3,"k":"m","r":"sartorius","a":"Sartorius","acc":["sartorius"]},{"x":517.8,"y":652.8,"w":270.3,"h":40.3,"k":"m","r":"vastus","a":"Vastus medialis","acc":["vastus medialis"],"g":["vastus","vasti","quads","quadriceps"]},{"x":517.0,"y":703.0,"w":328.0,"h":92.1,"k":"q","a":"Quadriceps tendon (or patellar tendon)"}]},{"id":"thigh-deep","src":"img/thigh-deep.jpg","w":670,"h":1022,"t":"Hip & thigh · deep, anterior (adductors)","tests":[1],"k":"m","L":[{"x":0.1,"y":91.1,"w":90.9,"h":81.9,"k":"b","r":"ilium","a":"Iliac crest","acc":["crest of ilium","iliac crest"]},{"x":1.8,"y":525.8,"w":116.3,"h":40.3,"k":"b","r":"femur","a":"Femur","acc":["femur"]},{"x":440.8,"y":129.8,"w":171.3,"h":40.3,"k":"m","r":"pectineus","a":"Pectineus","acc":["pectineus"]},{"x":436.1,"y":267.1,"w":169.9,"h":81.9,"k":"m","r":"obturators","a":"Obturator externus","acc":["obturator externus"],"g":["obturators","obturator"]},{"x":435.8,"y":379.8,"w":162.3,"h":82.3,"k":"m","r":"adductors","a":"Adductor brevis","acc":["adductor brevis"],"g":["adductors","adductor","adductor group"]},{"x":435.0,"y":473.0,"w":164.1,"h":92.1,"k":"m","r":"adductors","a":"Adductor longus","acc":["adductor longus"],"g":["adductors","adductor","adductor group"]},{"x":427.8,"y":576.8,"w":162.3,"h":89.3,"k":"m","r":"adductors","a":"Adductor magnus","acc":["adductor magnus"],"g":["adductors","adductor","adductor group"]}]},{"id":"thigh-post","src":"img/thigh-post.jpg","w":886,"h":1022,"t":"Hip & thigh · posterior (deep rotators)","tests":[1],"k":"m","L":[{"x":31.8,"y":4.8,"w":227.3,"h":40.3,"k":"b","r":"ilium","a":"Iliac crest","acc":["crest of ilium","iliac crest"]},{"x":31.8,"y":65.8,"w":138.3,"h":40.3,"k":"b","r":"spine","a":"Sacrum","acc":["sacrum"]},{"x":30.8,"y":176.8,"w":170.3,"h":81.3,"k":"m","r":"obturators","a":"Obturator internus","acc":["obturator internis","obturator internus"],"g":["obturators","obturator"]},{"x":32.7,"y":287.7,"w":156.6,"h":129.6,"k":"m","r":"glutemax","a":"Gluteus maximus (cut)","acc":["gluteus maximus"]},{"x":30.8,"y":473.8,"w":162.3,"h":90.3,"k":"m","r":"adductors","a":"Adductor group","acc":["adductor group","adductors"],"g":["adductors","adductor","adductor group"]},{"x":31.8,"y":582.8,"w":133.3,"h":40.3,"k":"m","r":"gracilis","a":"Gracilis","acc":["gracilis"]},{"x":2.8,"y":672.8,"w":331.3,"h":40.3,"k":"m","r":"semimem","a":"Semimembranosus","acc":["semimembranosus"]},{"x":2.8,"y":744.8,"w":275.3,"h":40.3,"k":"m","r":"semitend","a":"Semitendinosus","acc":["semitendinosus"]},{"x":672.8,"y":0,"w":213.2,"h":90.2,"k":"m","r":"glutemedmin","a":"Gluteus medius (cut)","acc":["gluteus medius"],"g":["gluteus medius and minimus","glute med and min"]},{"x":672.8,"y":102.8,"w":147.3,"h":82.3,"k":"m","r":"glutemedmin","a":"Gluteus minimus","acc":["gluteus minimus"],"g":["gluteus medius and minimus","glute med and min"]},{"x":673.8,"y":205.8,"w":163.3,"h":40.3,"k":"m","r":"piriformis","a":"Piriformis","acc":["piriformis"]},{"x":671.1,"y":271.1,"w":161.8,"h":93.8,"k":"m","r":"gemelli","a":"Superior gemellus","acc":["superior gemellus"],"g":["gemelli","gemellus","gemellus muscles"]},{"x":672.0,"y":378.0,"w":160.1,"h":91.1,"k":"m","r":"gemelli","a":"Inferior gemellus","acc":["inferior gemellus"],"g":["gemelli","gemellus","gemellus muscles"]},{"x":672.1,"y":490.1,"w":168.9,"h":81.9,"k":"m","r":"obturators","a":"Obturator externus","acc":["obturator externus"],"g":["obturators","obturator"]},{"x":670.7,"y":599.7,"w":185.5,"h":82.5,"k":"m","r":"quadfem","a":"Quadratus femoris","acc":["quadratus femoris"]},{"x":670.0,"y":713.0,"w":134.1,"h":84.1,"k":"m","r":"bicepsfem","a":"Biceps femoris","acc":["biceps femoris"]}]},{"id":"abdo-post","src":"img/abdo-post.jpg","w":1038,"h":715,"t":"Posterior abdominal wall · psoas, iliacus, QL","tests":[1,2],"k":"m","L":[{"x":0,"y":117.0,"w":183.0,"h":31.0,"k":"m","r":"ql","a":"Quadratus lumborum","acc":["ql","quadratus lumborum"]},{"x":0,"y":419.7,"w":67.3,"h":21.6,"k":"b","r":"spine","a":"Sacrum","acc":["sacrum"]},{"x":899.0,"y":154.0,"w":139.0,"h":32.0,"k":"b","r":"ilium","a":"Hip bone (ilium)","acc":["hip bone","hip bone (ilium)","ilium","innominate","os coxae","pelvis"]},{"x":902.7,"y":279.7,"w":57.6,"h":21.6,"k":"m","r":"iliacus","a":"Iliacus","acc":["iliacus"]},{"x":902.4,"y":485.4,"w":110.3,"h":26.3,"k":"m","r":"psoas","a":"Psoas major","acc":["psoas major"],"g":["psoas","psoas major","iliopsoas"]}]},{"id":"leg-ant","src":"img/leg-ant.jpg","w":684,"h":1208,"t":"Lower leg · anterior, superficial","tests":[1],"k":"m","L":[{"x":0,"y":253.8,"w":267.2,"h":40.3,"k":"m","r":"tibant","a":"Tibialis anterior","acc":["tibialis anterior"]},{"x":2.0,"y":336.0,"w":273.1,"h":50.1,"k":"m","r":"peroneals","a":"Fibularis longus","acc":["fibularis longus","peroneus longus"],"g":["peroneals","fibularis","peroneus"]},{"x":2.8,"y":526.8,"w":259.3,"h":40.3,"k":"m","r":"peroneals","a":"Fibularis brevis","acc":["fibularis brevis","peroneus brevis"],"g":["peroneals","fibularis","peroneus"]},{"x":1.8,"y":795.8,"w":306.3,"h":82.3,"k":"q","a":"Superior extensor retinaculum"},{"x":2.8,"y":932.8,"w":279.3,"h":81.3,"k":"q","a":"Inferior extensor retinaculum"},{"x":0.1,"y":418.1,"w":324.8,"h":93.8,"k":"q","a":"Extensor digitorum longus"},{"x":1.8,"y":597.8,"w":293.3,"h":90.3,"k":"q","a":"Extensor hallucis longus"},{"x":2.8,"y":715.8,"w":264.3,"h":40.3,"k":"q","a":"Fibularis tertius"}]},{"id":"leg-post","src":"img/leg-post.jpg","w":658,"h":1328,"t":"Lower leg · posterior, superficial","tests":[1],"k":"m","L":[{"x":1.8,"y":160.8,"w":261.3,"h":90.3,"k":"m","r":"gastroc","a":"Gastrocnemius (lateral head)","acc":["gastrocnemius"],"g":["gastrocnemius","gastroc","calf"]},{"x":1.8,"y":325.8,"w":261.3,"h":90.3,"k":"m","r":"gastroc","a":"Gastrocnemius (medial head)","acc":["gastrocnemius"],"g":["gastrocnemius","gastroc","calf"]},{"x":2.8,"y":498.8,"w":155.3,"h":40.3,"k":"m","r":"plantaris","a":"Plantaris","acc":["plantaris"]},{"x":1.8,"y":630.8,"w":124.3,"h":40.3,"k":"m","r":"soleus","a":"Soleus","acc":["soleus"]},{"x":1.8,"y":1089.8,"w":291.3,"h":48.3,"k":"b","r":"calcaneus","a":"Calcaneus","acc":["calcaneus","heel bone"]}]},{"id":"leg-deep","src":"img/leg-deep.jpg","w":640,"h":1212,"t":"Lower leg · posterior, deep","tests":[1],"k":"m","L":[{"x":1.1,"y":276.1,"w":164.8,"h":51.8,"k":"m","r":"popliteus","a":"Popliteus","acc":["popliteus"]},{"x":1.8,"y":366.8,"w":208.3,"h":48.3,"k":"m","r":"soleus","a":"Soleus (cut)","acc":["soleus"]},{"x":2.0,"y":455.0,"w":273.1,"h":50.1,"k":"m","r":"peroneals","a":"Fibularis longus","acc":["fibularis longus","peroneus longus"],"g":["peroneals","fibularis","peroneus"]},{"x":0,"y":544.0,"w":287.0,"h":50.1,"k":"m","r":"tibpost","a":"Tibialis posterior","acc":["tibialis posterior"]},{"x":0.1,"y":632.1,"w":279.8,"h":93.8,"k":"m","r":"fdl","a":"Flexor digitorum longus","acc":["flexor digitorum longus"]},{"x":1.8,"y":767.8,"w":248.3,"h":90.3,"k":"m","r":"fhl","a":"Flexor hallucis longus","acc":["flexor hallucis longus"]},{"x":2.8,"y":901.8,"w":259.3,"h":40.3,"k":"m","r":"peroneals","a":"Fibularis brevis","acc":["fibularis brevis","peroneus brevis"],"g":["peroneals","fibularis","peroneus"]}]},{"id":"neck-lat","src":"img/neck-lat.jpg","w":1092,"h":698,"t":"Neck · left lateral view","tests":[2],"k":"m","L":[{"x":0,"y":314.0,"w":161.0,"h":92.1,"k":"m","r":"levscap","a":"Levator scapulae","acc":["levator scapulae"]},{"x":0,"y":447.8,"w":139.2,"h":82.3,"k":"m","r":"scalenes","a":"Medial scalene","acc":["medial scalene"],"g":["scalenes","scalene"]},{"x":0,"y":577.8,"w":143.2,"h":81.3,"k":"m","r":"scalenes","a":"Anterior scalene","acc":["anterior scalene"],"g":["scalenes","scalene"]},{"x":742.8,"y":87.8,"w":349.2,"h":40.3,"k":"m","r":"scm","a":"Sternocleidomastoid","acc":["sternocleidomastoid"]},{"x":736.1,"y":415.1,"w":174.8,"h":51.8,"k":"m","r":"traps","a":"Trapezius","acc":["trapezius"]},{"x":743.8,"y":581.8,"w":140.3,"h":40.3,"k":"b","r":"clavicle","a":"Clavicle","acc":["clavicle","collar bone","collarbone"]}]},{"id":"back-sup","src":"img/back-sup.jpg","w":1060,"h":704,"t":"Neck & upper back · superficial (left), deep (right)","tests":[2],"k":"m","L":[{"x":0,"y":131.1,"w":173.9,"h":51.8,"k":"m","r":"traps","a":"Trapezius","acc":["trapezius"]},{"x":851.7,"y":396.7,"w":208.3,"h":79.6,"k":"m","r":"rhomboids","a":"Rhomboides minor","acc":["rhomboid minor","rhomboides minor"],"g":["rhomboids","rhomboid"]},{"x":850.8,"y":502.8,"w":209.2,"h":90.3,"k":"m","r":"rhomboids","a":"Rhomboides major","acc":["rhomboid major","rhomboides major"],"g":["rhomboids","rhomboid"]}]},{"id":"back-deep","src":"img/back-deep.jpg","w":1487,"h":1600,"t":"Back · deep muscles","tests":[2],"k":"m","L":[{"x":31.6,"y":464.3,"w":225.3,"h":94.3,"k":"m","r":"erectorspinae","a":"Longissimus cervicis","acc":["longissimus","longissimus cervicis"],"g":["erector spinae","erectors","spinal erectors"]},{"x":37.9,"y":616.8,"w":137.7,"h":78.8,"k":"m","r":"erectorspinae","a":"Spinalis thoracis","acc":["spinalis","spinalis thoracis"],"g":["erector spinae","erectors","spinal erectors"]},{"x":1.7,"y":893.8,"w":158.8,"h":38.3,"k":"m","r":"multifidus","a":"Multifidus","acc":["multifidus"]},{"x":781.3,"y":153.1,"w":319.2,"h":48.8,"k":"m","r":"erectorspinae","a":"Longissimus capitis","acc":["longissimus","longissimus capitis"],"g":["erector spinae","erectors","spinal erectors"]},{"x":783.6,"y":256.0,"w":300.4,"h":36.6,"k":"m","r":"erectorspinae","a":"Iliocostalis cervicis","acc":["iliocostalis","iliocostalis cervicis"],"g":["erector spinae","erectors","spinal erectors"]},{"x":782.8,"y":354.8,"w":306.8,"h":38.3,"k":"m","r":"erectorspinae","a":"Iliocostalis thoracis","acc":["iliocostalis","iliocostalis thoracis"],"g":["erector spinae","erectors","spinal erectors"]},{"x":781.9,"y":453.6,"w":341.7,"h":47.5,"k":"m","r":"erectorspinae","a":"Longissimus thoracis","acc":["longissimus","longissimus thoracis"],"g":["erector spinae","erectors","spinal erectors"]},{"x":781.8,"y":554.1,"w":338.1,"h":38.3,"k":"m","r":"erectorspinae","a":"Iliocostalis lumborum","acc":["iliocostalis","iliocostalis lumborum"],"g":["erector spinae","erectors","spinal erectors"]},{"x":39.7,"y":341.5,"w":210.0,"h":77.2,"k":"q","a":"Semispinalis cervicis"},{"x":0,"y":754.4,"w":210.7,"h":79.8,"k":"q","a":"Semispinalis thoracis"},{"x":38.2,"y":161.6,"w":324.0,"h":128.5,"k":"q","a":"Semispinalis capitis (joined with deep spinalis capitis)"},{"x":805.8,"y":1004.1,"w":213.4,"h":49.2,"k":"q","a":"Interspinales"}]},{"id":"abdo","src":"img/abdo.jpg","w":1038,"h":578,"t":"Abdominal wall · superficial & deep layers","tests":[2],"k":"m","L":[{"x":0,"y":54.4,"w":137.6,"h":26.3,"k":"m","r":"pecmajor","a":"Pectoralis major","acc":["pectoralis major"]},{"x":0,"y":105.7,"w":137.3,"h":21.6,"k":"m","r":"lats","a":"Latissimus dorsi","acc":["latissimus dorsi"]},{"x":0,"y":163.7,"w":215.3,"h":21.6,"k":"m","r":"serratusant","a":"Anterior serratus muscles","acc":["anterior serratus muscles","serratus anterior"]},{"x":0,"y":212.4,"w":136.6,"h":25.3,"k":"m","r":"obliques","a":"External oblique","acc":["external oblique"],"g":["obliques","oblique","abdominal obliques"]},{"x":0,"y":339.7,"w":152.3,"h":66.6,"k":"m","r":"rectusabd","a":"Rectus abdominis (enclosed within","acc":["rectus abdominis"]},{"x":895.3,"y":58.3,"w":140.5,"h":26.5,"k":"m","r":"obliques","a":"External oblique","acc":["external oblique"],"g":["obliques","oblique","abdominal obliques"]},{"x":826.8,"y":115.8,"w":108.4,"h":42.4,"k":"m","r":"tva","a":"Transversus abdominis","acc":["transverse abdominis","transversus abdominis","tva"]},{"x":658.7,"y":462.7,"w":154.6,"h":21.6,"k":"m","r":"rectusabd","a":"Rectus abdominis","acc":["rectus abdominis"]},{"x":908.3,"y":549.3,"w":129.7,"h":26.5,"k":"m","r":"obliques","a":"Internal oblique","acc":["internal oblique"],"g":["obliques","oblique","abdominal obliques"]},{"x":791.3,"y":490.3,"w":133.5,"h":47.5,"k":"q","a":"Aponeurosis of internal oblique"},{"x":0,"y":431.7,"w":198.3,"h":87.6,"k":"q","a":"Tendinous intersections (between the anterior segments the rectus abdominis)"},{"x":712.7,"y":115.7,"w":64.6,"h":42.6,"k":"q","a":"Rectus sheath"},{"x":0,"y":279.5,"w":121.5,"h":25.0,"k":"q","a":"rectus sheath)"}]},{"id":"thorax","src":"img/thorax.jpg","w":1379,"h":1230,"t":"Thorax · intercostals","tests":[2],"k":"m","L":[{"x":0.8,"y":29.8,"w":139.3,"h":40.3,"k":"b","r":"clavicle","a":"Clavicle","acc":["clavicle","collar bone","collarbone"]},{"x":1.8,"y":172.8,"w":83.3,"h":40.3,"k":"b","r":"ribs","a":"Ribs","acc":["ribs"]},{"x":0,"y":342.0,"w":278.0,"h":91.1,"k":"m","r":"pecmajor","a":"Pectoralis major (dissected)","acc":["pectoralis major"]},{"x":1.8,"y":491.8,"w":179.3,"h":81.3,"k":"m","r":"intercostals","a":"Internal intercostal","acc":["internal intercostal"],"g":["intercostals","intercostal"]},{"x":0,"y":658.8,"w":150.2,"h":40.3,"k":"b","r":"sternum","a":"Sternum","acc":["breastbone","sternum"]},{"x":0.8,"y":830.8,"w":199.3,"h":81.3,"k":"m","r":"intercostals","a":"External intercostals","acc":["external intercostals"],"g":["intercostals","intercostal"]},{"x":1074.8,"y":158.8,"w":276.3,"h":40.3,"k":"m","r":"pecminor","a":"Pectoralis minor","acc":["pectoralis minor"]},{"x":1197.8,"y":767.8,"w":151.3,"h":82.3,"k":"m","r":"serratusant","a":"Serratus anterior","acc":["serratus anterior"]}]},{"id":"diaphragm","src":"img/diaphragm.jpg","w":1600,"h":1080,"t":"Diaphragm · inferior view","tests":[2],"k":"m","L":[{"x":0,"y":459.0,"w":167.4,"h":45.2,"k":"m","r":"diaphragm","a":"Diaphragm","acc":["diaphragm"]},{"x":266.8,"y":1032.8,"w":151.2,"h":35.2,"k":"b","r":"spine","a":"Vertebrae","acc":["spine","vertebra","vertebrae"]},{"x":1326.8,"y":42.6,"w":131.1,"h":35.2,"k":"b","r":"sternum","a":"Sternum","acc":["breastbone","sternum"]},{"x":1327.7,"y":590.5,"w":269.9,"h":42.2,"k":"b","r":"ribs","a":"Floating ribs (11–12)","acc":["floating rib","floating ribs","floating ribs (11–12)"]},{"x":1327.7,"y":690.8,"w":250.7,"h":42.2,"k":"m","r":"psoas","a":"Left psoas major","acc":["left psoas major","psoas major"],"g":["psoas","psoas major","iliopsoas"]},{"x":1326.8,"y":760.6,"w":217.5,"h":71.8,"k":"m","r":"ql","a":"Left quadratus lumborum","acc":["left quadratus lumborum","ql","quadratus lumborum"]},{"x":166.5,"y":0,"w":221.9,"h":77.8,"k":"q","a":"Central tendon of diaphragm"}]},{"id":"pelvic-floor","src":"img/pelvic-floor.jpg","w":1600,"h":966,"t":"Pelvic floor · superior view","tests":[2],"k":"m","L":[{"x":0.7,"y":474.9,"w":117.3,"h":34.2,"k":"b","r":"spine","a":"Sacrum","acc":["sacrum"]},{"x":601.4,"y":815.2,"w":102.0,"h":34.1,"k":"m","r":"iliacus","a":"Iliacus","acc":["iliacus"]},{"x":571.8,"y":932.4,"w":156.8,"h":33.6,"k":"b","r":"ilium","a":"Iliac crest","acc":["crest of ilium","iliac crest"]},{"x":1128.4,"y":336.0,"w":234.0,"h":44.0,"k":"m","r":"pelvicfloor","a":"Pubococcygeus","acc":["pubococcygeus"],"g":["pelvic floor","levator ani"]},{"x":1438.7,"y":437.6,"w":161.3,"h":34.2,"k":"m","r":"pelvicfloor","a":"Levator ani","acc":["levator ani"],"g":["pelvic floor","levator ani"]},{"x":1131.8,"y":536.2,"w":200.9,"h":44.0,"k":"m","r":"pelvicfloor","a":"Iliococcygeus","acc":["iliococcygeus"],"g":["pelvic floor","levator ani"]}]},{"id":"pec-ant","src":"img/pec-ant.jpg","w":1175,"h":888,"t":"Pectoral girdle muscles · anterior lateral","tests":[2,3],"k":"m","L":[{"x":142.8,"y":79.8,"w":190.3,"h":40.3,"k":"m","r":"subclavius","a":"Subclavius","acc":["subclavius"]},{"x":0,"y":394.8,"w":150.2,"h":40.3,"k":"b","r":"sternum","a":"Sternum","acc":["breastbone","sternum"]},{"x":874.8,"y":0,"w":209.3,"h":48.2,"k":"m","r":"deltoid","a":"Deltoid (cut)","acc":["deltoid"]},{"x":872.8,"y":60.8,"w":302.2,"h":90.3,"k":"b","r":"scapula","a":"Coracoid process","acc":["coracoid","coracoid process"]},{"x":873.0,"y":161.0,"w":279.1,"h":91.1,"k":"m","r":"pecmajor","a":"Pectoralis major (cut)","acc":["pectoralis major"]},{"x":872.1,"y":258.1,"w":149.8,"h":51.8,"k":"b","r":"scapula","a":"Scapula","acc":["scapula","shoulder blade"]},{"x":874.8,"y":318.8,"w":276.3,"h":40.3,"k":"m","r":"pecminor","a":"Pectoralis minor","acc":["pectoralis minor"]},{"x":873.8,"y":411.8,"w":152.3,"h":81.3,"k":"m","r":"serratusant","a":"Serratus anterior","acc":["serratus anterior"]}]},{"id":"pec-post","src":"img/pec-post.jpg","w":1192,"h":886,"t":"Pectoral girdle muscles · posterior","tests":[2,3],"k":"m","L":[{"x":261.8,"y":211.8,"w":310.3,"h":90.3,"k":"b","r":"scapula","a":"Acromion process","acc":["acromion","acromion process"]},{"x":2.8,"y":566.8,"w":124.3,"h":40.3,"k":"m","r":"deltoid","a":"Deltoid","acc":["deltoid"]},{"x":0,"y":804.1,"w":172.9,"h":51.8,"k":"m","r":"traps","a":"Trapezius","acc":["trapezius"]},{"x":1011.8,"y":212.8,"w":179.3,"h":82.3,"k":"m","r":"rhomboids","a":"Rhomboid minor","acc":["rhomboid minor"],"g":["rhomboids","rhomboid"]},{"x":1012.0,"y":340.0,"w":180.0,"h":91.1,"k":"m","r":"rhomboids","a":"Rhomboid major","acc":["rhomboid major"],"g":["rhomboids","rhomboid"]}]},{"id":"hum-sup","src":"img/hum-sup.jpg","w":1600,"h":767,"t":"Pectoralis major, deltoid & latissimus dorsi","tests":[2,3],"k":"m","L":[{"x":0,"y":99.8,"w":142.0,"h":76.0,"k":"m","r":"pecmajor","a":"Pectoralis major","acc":["pectoralis major"]},{"x":777.2,"y":206.2,"w":102.6,"h":33.3,"k":"m","r":"deltoid","a":"Deltoid","acc":["deltoid"]},{"x":776.4,"y":395.9,"w":227.2,"h":33.3,"k":"m","r":"lats","a":"Latissimus dorsi","acc":["latissimus dorsi"]}]},{"id":"shoulder-ant","src":"img/shoulder-ant.jpg","w":1239,"h":833,"t":"Deep shoulder · anterior lateral","tests":[3],"k":"m","L":[{"x":0,"y":257.0,"w":187.0,"h":91.1,"k":"m","r":"pecmajor","a":"Pectoralis major (cut)","acc":["pectoralis major"]},{"x":938.8,"y":2.8,"w":124.3,"h":90.3,"k":"m","r":"deltoid","a":"Deltoid (cut)","acc":["deltoid"]},{"x":937.8,"y":127.8,"w":301.2,"h":90.3,"k":"b","r":"scapula","a":"Coracoid process","acc":["coracoid","coracoid process"]},{"x":937.1,"y":354.1,"w":248.8,"h":51.8,"k":"m","r":"subscapularis","a":"Subscapularis","acc":["subscapularis"]},{"x":936.0,"y":486.0,"w":210.1,"h":50.1,"k":"m","r":"teresmajor","a":"Teres major","acc":["teres major"]},{"x":937.8,"y":597.8,"w":151.3,"h":81.3,"k":"m","r":"serratusant","a":"Serratus anterior","acc":["serratus anterior"]}]},{"id":"shoulder-post","src":"img/shoulder-post.jpg","w":1051,"h":862,"t":"Deep shoulder · posterior (rotator cuff)","tests":[3],"k":"m","L":[{"x":201.8,"y":0,"w":208.3,"h":40.2,"k":"m","r":"teresminor","a":"Teres minor","acc":["teres minor"]},{"x":0,"y":301.8,"w":161.2,"h":40.3,"k":"b","r":"humerus","a":"Humerus","acc":["humerus"]},{"x":768.1,"y":0,"w":252.8,"h":50.9,"k":"m","r":"supraspinatus","a":"Supraspinatus","acc":["supraspinatus"]},{"x":767.1,"y":61.1,"w":151.8,"h":93.8,"k":"b","r":"scapula","a":"Spine of scapula","acc":["scapular spine","spine","spine of scapula"]},{"x":770.8,"y":182.8,"w":209.3,"h":48.3,"k":"m","r":"deltoid","a":"Deltoid (cut)","acc":["deltoid"]},{"x":769.1,"y":268.1,"w":226.8,"h":51.8,"k":"m","r":"infraspinatus","a":"Infraspinatus","acc":["infraspinatus"]},{"x":767.0,"y":438.0,"w":210.1,"h":50.1,"k":"m","r":"teresmajor","a":"Teres major","acc":["teres major"]},{"x":589.8,"y":498.8,"w":276.3,"h":90.3,"k":"m","r":"lats","a":"Latissimus dorsi (near its origin)","acc":["latissimus dorsi"]},{"x":586.0,"y":620.0,"w":435.1,"h":50.1,"k":"m","r":"triceps","a":"Triceps brachii (long head)","acc":["triceps brachii"],"g":["triceps","triceps brachii"]},{"x":586.0,"y":745.0,"w":465.0,"h":50.1,"k":"m","r":"triceps","a":"Triceps brachii (lateral head)","acc":["triceps brachii"],"g":["triceps","triceps brachii"]}]},{"id":"arm-ant","src":"img/arm-ant.jpg","w":939,"h":900,"t":"Upper arm · anterior","tests":[3],"k":"m","L":[{"x":143.8,"y":749.8,"w":169.3,"h":40.3,"k":"m","r":"brachialis","a":"Brachialis","acc":["brachialis"]},{"x":680.0,"y":170.0,"w":243.1,"h":91.1,"k":"m","r":"bicepsbrachii","a":"Biceps brachii (short head)","acc":["biceps brachii"],"g":["biceps","biceps brachii"]},{"x":680.0,"y":286.0,"w":243.1,"h":92.1,"k":"m","r":"bicepsbrachii","a":"Biceps brachii (long head)","acc":["biceps brachii"],"g":["biceps","biceps brachii"]}]},{"id":"arm-post","src":"img/arm-post.jpg","w":840,"h":825,"t":"Upper arm · posterior","tests":[3],"k":"m","L":[{"x":0,"y":213.0,"w":250.0,"h":92.1,"k":"m","r":"triceps","a":"Triceps brachii (lateral head)","acc":["triceps brachii"],"g":["triceps","triceps brachii"]},{"x":584.0,"y":545.0,"w":251.1,"h":92.1,"k":"m","r":"triceps","a":"Triceps brachii (long head)","acc":["triceps brachii"],"g":["triceps","triceps brachii"]}]},{"id":"forearm","src":"img/forearm.jpg","w":1600,"h":651,"t":"Forearm · superficial (palmar left, dorsal right)","tests":[3],"k":"m","L":[{"x":361.7,"y":21.5,"w":173.8,"h":35.9,"k":"m","r":"bicepsbrachii","a":"Biceps brachii","acc":["biceps brachii"],"g":["biceps","biceps brachii"]},{"x":692.6,"y":39.4,"w":181.8,"h":28.9,"k":"m","r":"brachioradialis","a":"Brachioradialis","acc":["brachioradialis"]},{"x":1.3,"y":260.5,"w":145.9,"h":59.1,"k":"m","r":"wristflexors","a":"Flexor carpi radialis","acc":["flexor carpi radialis"],"g":["wrist flexors","wrist flexor","flexor group","common flexors","forearm flexors"]},{"x":0.7,"y":338.1,"w":198.2,"h":35.9,"k":"m","r":"wristflexors","a":"Palmaris longus","acc":["palmaris longus"],"g":["wrist flexors","wrist flexor","flexor group","common flexors","forearm flexors"]},{"x":1.3,"y":394.0,"w":234.2,"h":34.7,"k":"m","r":"wristflexors","a":"Flexor carpi ulnaris","acc":["flexor carpi ulnaris"],"g":["wrist flexors","wrist flexor","flexor group","common flexors","forearm flexors"]},{"x":0.1,"y":477.4,"w":349.5,"h":37.2,"k":"m","r":"wristflexors","a":"Flexor digitorum superficialis","acc":["flexor digitorum superficialis"],"g":["wrist flexors","wrist flexor","flexor group","common flexors","forearm flexors"]},{"x":996.3,"y":7.1,"w":180.2,"h":35.9,"k":"m","r":"triceps","a":"Triceps brachii","acc":["triceps brachii"],"g":["triceps","triceps brachii"]},{"x":816.1,"y":84.7,"w":359.7,"h":35.9,"k":"m","r":"wristextensors","a":"Extensor carpi radialis longus","acc":["extensor carpi radialis longus"],"g":["wrist extensors","wrist extensor","extensor group","common extensors","forearm extensors"]},{"x":816.8,"y":161.4,"w":350.5,"h":34.7,"k":"m","r":"wristextensors","a":"Extensor carpi radialis brevis","acc":["extensor carpi radialis brevis"],"g":["wrist extensors","wrist extensor","extensor group","common extensors","forearm extensors"]},{"x":1456.3,"y":196.6,"w":143.1,"h":88.5,"k":"b","r":"humerus","a":"Lateral epicondyle (humerus)","acc":["lateral condyle","lateral epicondyle (humerus)"]},{"x":1365.9,"y":312.9,"w":127.3,"h":28.9,"k":"m","r":"anconeus","a":"Anconeus","acc":["anconeus"]},{"x":1366.6,"y":360.2,"w":178.2,"h":59.1,"k":"m","r":"wristextensors","a":"Extensor carpi ulnaris","acc":["extensor carpi ulnaris"],"g":["wrist extensors","wrist extensor","extensor group","common extensors","forearm extensors"]},{"x":1366.7,"y":437.8,"w":231.2,"h":35.9,"k":"m","r":"wristextensors","a":"Extensor digitorum","acc":["extensor digitorum"],"g":["wrist extensors","wrist extensor","extensor group","common extensors","forearm extensors"]},{"x":1366.6,"y":488.0,"w":174.7,"h":59.1,"k":"m","r":"wristextensors","a":"Extensor digiti minimi","acc":["extensor digiti minimi"],"g":["wrist extensors","wrist extensor","extensor group","common extensors","forearm extensors"]},{"x":816.8,"y":277.7,"w":279.5,"h":34.7,"k":"q","a":"Extensor pollicis brevis"},{"x":814.8,"y":314.5,"w":204.5,"h":67.4,"k":"q","a":"Extensor pollicis longus"},{"x":452.3,"y":200.3,"w":176.5,"h":28.6,"k":"q","a":"Pronator teres"}]},{"id":"b-hipbone","src":"img/b-hipbone.jpg","w":970,"h":544,"t":"Hip bone · lateral and medial","tests":[1],"k":"b","L":[{"x":440.0,"y":60.0,"w":84.0,"h":20.0,"k":"b","r":"ilium","a":"Iliac crest","acc":["crest of ilium","iliac crest"]},{"x":438.5,"y":106.5,"w":89.0,"h":66.0,"k":"b","r":"ilium","a":"Anterior superior iliac spine (ASIS)","acc":["anterior superior iliac spine (asis)","asis"]},{"x":0,"y":113.5,"w":82.5,"h":67.0,"k":"b","r":"ilium","a":"Posterior superior iliac spine (PSIS)","acc":["posterior superior iliac spine (psis)","psis"]},{"x":400.9,"y":177.9,"w":133.2,"h":45.2,"k":"b","r":"ilium","a":"Anterior inferior iliac spine (AIIS)","acc":["aiis","anterior inferior iliac spine (aiis)"]},{"x":0,"y":184.9,"w":82.1,"h":65.2,"k":"b","r":"ilium","a":"Posterior inferior iliac spine (PIIS)","acc":["piis","posterior inferior iliac spine (piis)"]},{"x":885.5,"y":97.5,"w":84.5,"h":66.0,"k":"b","r":"ilium","a":"Posterior superior iliac spine (PSIS)","acc":["posterior superior iliac spine (psis)","psis"]},{"x":886.8,"y":169.8,"w":83.2,"h":66.4,"k":"b","r":"ilium","a":"Posterior inferior iliac spine (PIIS)","acc":["piis","posterior inferior iliac spine (piis)"]},{"x":886.9,"y":24.9,"w":83.1,"h":20.2,"k":"q","a":"lliac fossa"}]},{"id":"b-pelvis","src":"img/b-pelvis.jpg","w":1147,"h":548,"t":"Pelvis","tests":[1,2],"k":"b","L":[{"x":0,"y":105.2,"w":136.8,"h":26.7,"k":"j","r":"si","a":"Sacroiliac joint","acc":["sacro iliac","sacroiliac","sacroiliac joint","si joint"]},{"x":0,"y":358.6,"w":71.4,"h":28.8,"k":"b","r":"spine","a":"Coccyx","acc":["coccyx"]},{"x":992.3,"y":63.3,"w":88.5,"h":26.5,"k":"b","r":"ilium","a":"Hip bone (ilium)","acc":["hip bone","hip bone (ilium)","ilium","innominate","os coxae","pelvis"]},{"x":992.7,"y":229.7,"w":76.6,"h":21.6,"k":"b","r":"spine","a":"Sacrum","acc":["sacrum"]},{"x":0,"y":160.2,"w":177.8,"h":27.7,"k":"q","a":"Sacral promonitory"}]},{"id":"b-femur","src":"img/b-femur.jpg","w":816,"h":1249,"t":"Femur & patella · anterior and posterior","tests":[1],"k":"b","L":[{"x":37.7,"y":345.7,"w":99.6,"h":46.6,"k":"b","r":"femur","a":"Greater trochanter","acc":["greater trochanter"]},{"x":7.2,"y":1004.1,"w":105.7,"h":52.7,"k":"b","r":"femur","a":"Lateral epicondyle (femur)","acc":["lateral epicondyle (femur)"]},{"x":352.0,"y":1034.0,"w":105.9,"h":52.9,"k":"b","r":"femur","a":"Medial epicondyle (femur)","acc":["medial epicondyle (femur)"]},{"x":371.5,"y":1098.5,"w":67.0,"h":23.0,"k":"b","r":"patella","a":"Patella","acc":["kneecap","patella"]},{"x":333.3,"y":1141.3,"w":143.5,"h":26.5,"k":"b","r":"femur","a":"Medial condyle (femur)","acc":["medial condyle (femur)"]},{"x":8.5,"y":1167.5,"w":61.0,"h":23.0,"k":"b","r":"fibula","a":"Fibula","acc":["fibula"]},{"x":379.7,"y":1178.7,"w":50.6,"h":21.6,"k":"b","r":"tibia","a":"Tibia","acc":["tibia"]},{"x":365.3,"y":306.3,"w":88.5,"h":26.5,"k":"b","r":"ilium","a":"Hip bone (ilium)","acc":["hip bone","hip bone (ilium)","ilium","innominate","os coxae","pelvis"]},{"x":684.7,"y":345.7,"w":100.6,"h":46.6,"k":"b","r":"femur","a":"Greater trochanter","acc":["greater trochanter"]},{"x":328.7,"y":657.7,"w":167.6,"h":21.6,"k":"b","r":"femur","a":"Lesser trochanter","acc":["lesser trochanter"]},{"x":696.1,"y":983.1,"w":105.7,"h":52.7,"k":"b","r":"femur","a":"Lateral epicondyle (femur)","acc":["lateral epicondyle (femur)"]},{"x":696.1,"y":1131.2,"w":77.7,"h":52.7,"k":"b","r":"femur","a":"Lateral condyle (femur)","acc":["lateral condyle (femur)"]},{"x":697.5,"y":1189.5,"w":61.0,"h":23.0,"k":"b","r":"fibula","a":"Fibula","acc":["fibula"]},{"x":328.7,"y":571.7,"w":156.6,"h":46.6,"k":"q","a":"Intertrochanteric crest"},{"x":329.5,"y":535.5,"w":194.0,"h":23.0,"k":"q","a":"Intertrochanteric line"}]},{"id":"b-tibfib","src":"img/b-tibfib.jpg","w":1600,"h":1597,"t":"Tibia & fibula · anterior and posterior","tests":[1],"k":"b","L":[{"x":0,"y":389.2,"w":263.5,"h":47.2,"k":"b","r":"tibia","a":"Tibial tuberosity","acc":["tibial tuberosity"]},{"x":2.7,"y":987.7,"w":106.5,"h":38.9,"k":"b","r":"fibula","a":"Fibula","acc":["fibula"]},{"x":2.7,"y":1433.8,"w":281.3,"h":38.9,"k":"b","r":"fibula","a":"Lateral malleolus","acc":["lateral malleolus"]},{"x":1383.3,"y":205.3,"w":216.7,"h":40.3,"k":"b","r":"fibula","a":"Head of fibula","acc":["fibular head","head of fibula"]},{"x":1381.6,"y":987.7,"w":106.5,"h":38.9,"k":"b","r":"fibula","a":"Fibula","acc":["fibula"]},{"x":756.6,"y":1021.1,"w":89.8,"h":43.4,"k":"b","r":"tibia","a":"Tibia","acc":["tibia"]},{"x":670.9,"y":1356.5,"w":277.4,"h":38.9,"k":"b","r":"tibia","a":"Medial malleolus","acc":["medial malleolus"]},{"x":1225.2,"y":1409.6,"w":374.8,"h":48.6,"k":"b","r":"fibula","a":"Lateral malleolus","acc":["lateral malleolus"]}]},{"id":"b-foot","src":"img/b-foot.jpg","w":826,"h":1047,"t":"Foot · superior view","tests":[1],"k":"b","L":[{"x":0,"y":106.0,"w":171.0,"h":99.0,"k":"b","r":"phalangesfoot","a":"Phalanges (foot)","acc":["phalanges","phalanges (foot)","phalanx","toes"]},{"x":0,"y":388.5,"w":166.5,"h":97.0,"k":"b","r":"tarsals","a":"Medial cuneiform (tarsal)","acc":["medial cuneiform (tarsal)","tarsal","tarsal bone","tarsals"]},{"x":0,"y":540.7,"w":203.3,"h":82.5,"k":"b","r":"tarsals","a":"Intermediate cuneiform (tarsal)","acc":["intermediate cuneiform (tarsal)","tarsal","tarsal bone","tarsals"]},{"x":0,"y":670.1,"w":154.9,"h":64.8,"k":"b","r":"tarsals","a":"Navicular (tarsal)","acc":["navicular (tarsal)","tarsal","tarsal bone","tarsals"]},{"x":0,"y":758.8,"w":82.2,"h":40.3,"k":"b","r":"tarsals","a":"Talus (tarsal)","acc":["talus (tarsal)","tarsal","tarsal bone","tarsals"]},{"x":662.0,"y":105.0,"w":164.0,"h":91.1,"k":"b","r":"phalangesfoot","a":"Phalanges (foot)","acc":["phalanges","phalanges (foot)","phalanx","toes"]},{"x":662.1,"y":242.1,"w":163.9,"h":90.9,"k":"b","r":"phalangesfoot","a":"Phalanges (foot)","acc":["phalanges","phalanges (foot)","phalanx","toes"]},{"x":662.0,"y":378.0,"w":164.0,"h":99.1,"k":"b","r":"phalangesfoot","a":"Phalanges (foot)","acc":["phalanges","phalanges (foot)","phalanx","toes"]},{"x":648.7,"y":553.7,"w":173.5,"h":82.5,"k":"b","r":"tarsals","a":"Lateral cuneiform (tarsal)","acc":["lateral cuneiform (tarsal)","tarsal","tarsal bone","tarsals"]},{"x":649.8,"y":674.8,"w":127.3,"h":40.3,"k":"b","r":"tarsals","a":"Cuboid (tarsal)","acc":["cuboid (tarsal)","tarsal","tarsal bone","tarsals"]},{"x":619.8,"y":917.8,"w":187.3,"h":40.3,"k":"b","r":"calcaneus","a":"Calcaneus","acc":["calcaneus","heel bone"]},{"x":0,"y":849.8,"w":139.2,"h":82.3,"k":"q","a":"Trochlea of talus"}]},{"id":"b-foot-groups","src":"img/b-foot-groups.jpg","w":436,"h":427,"t":"Leg & foot · bone groups","tests":[1],"k":"b","L":[{"x":58.8,"y":200.8,"w":129.3,"h":40.3,"k":"b","r":"tarsals","a":"Tarsals","acc":["tarsal","tarsal bones","tarsals"]},{"x":0,"y":248.8,"w":188.2,"h":40.3,"k":"b","r":"metatarsals","a":"Metatarsals","acc":["metatarsal","metatarsals"]},{"x":1.3,"y":307.3,"w":188.4,"h":50.4,"k":"b","r":"phalangesfoot","a":"Phalanges (foot)","acc":["phalanges","phalanges (foot)","phalanx","toes"]}]},{"id":"b-skull-lat","src":"img/b-skull-lat.jpg","w":1600,"h":1031,"t":"Skull · right lateral","tests":[2],"k":"b","L":[{"x":0,"y":721.6,"w":192.0,"h":35.4,"k":"b","r":"occipital","a":"Mastoid process","acc":["mastoid","mastoid process"]},{"x":0,"y":793.5,"w":180.1,"h":36.7,"k":"b","r":"occipital","a":"Occipital bone","acc":["occipital","occipital bone","occiput"]},{"x":691.9,"y":922.2,"w":117.3,"h":29.5,"k":"b","r":"mandible","a":"Mandible","acc":["jaw","jawbone","mandible"]},{"x":1378.3,"y":932.8,"w":168.7,"h":95.5,"k":"q","a":"Mental protuberance of mandible"},{"x":1379.7,"y":807.4,"w":214.3,"h":29.5,"k":"q","a":"Mandibular fossa"},{"x":0,"y":632.0,"w":193.7,"h":36.3,"k":"q","a":"Mastoid portion"},{"x":0,"y":676.0,"w":193.3,"h":38.0,"k":"q","a":"Styloid process"}]},{"id":"b-skull-post","src":"img/b-skull-post.jpg","w":806,"h":593,"t":"Skull · posterior","tests":[2],"k":"b","L":[{"x":0,"y":188.0,"w":133.0,"h":27.9,"k":"b","r":"occipital","a":"Occipital bone","acc":["occipital","occipital bone","occiput"]},{"x":0,"y":377.5,"w":151.5,"h":27.0,"k":"b","r":"occipital","a":"Mastoid process","acc":["mastoid","mastoid process"]},{"x":670.6,"y":199.6,"w":130.8,"h":78.8,"k":"q","a":"External occipital protuberance"},{"x":670.6,"y":385.6,"w":86.8,"h":54.8,"k":"q","a":"Occipital condyle"}]},{"id":"b-spine","src":"img/b-spine.jpg","w":1088,"h":1038,"t":"Vertebral column","tests":[2],"k":"b","L":[{"x":0,"y":367.5,"w":132.5,"h":50.0,"k":"j","r":"intervertebral","a":"Intervertebral disc","acc":["disc","intervertebral","intervertebral disc"]},{"x":0,"y":490.5,"w":77.5,"h":23.0,"k":"b","r":"spine","a":"Sacrum","acc":["sacrum"]},{"x":0,"y":532.4,"w":75.6,"h":30.2,"k":"b","r":"spine","a":"Coccyx","acc":["coccyx"]},{"x":517.5,"y":118.5,"w":282.0,"h":54.0,"k":"b","r":"spine","a":"Cervical vertebrae (C1–C7)","acc":["cervical","cervical spine","cervical vertebrae","cervical vertebrae (c1–c7)"]},{"x":512.5,"y":252.5,"w":292.0,"h":54.0,"k":"b","r":"spine","a":"Thoracic vertebrae (T1–T12)","acc":["thoracic","thoracic spine","thoracic vertebrae","thoracic vertebrae (t1–t12)"]},{"x":516.5,"y":400.5,"w":282.0,"h":50.0,"k":"b","r":"spine","a":"Lumbar vertebrae (L1–L5)","acc":["lumbar","lumbar spine","lumbar vertebrae","lumbar vertebrae (l1–l5)"]},{"x":520.5,"y":504.5,"w":269.0,"h":82.0,"k":"b","r":"spine","a":"Sacrum and coccyx","acc":["coccyx","sacrum","sacrum and coccyx"]}]},{"id":"b-cervical","src":"img/b-cervical.jpg","w":391,"h":436,"t":"Cervical vertebrae","tests":[2],"k":"b","L":[{"x":3.0,"y":112.0,"w":83.9,"h":25.9,"k":"b","r":"spine","a":"Atlas (C1)","acc":["atlas","atlas (c1)","c1"]},{"x":3.0,"y":144.0,"w":77.9,"h":25.9,"k":"b","r":"spine","a":"Axis (C2)","acc":["axis","axis (c2)","c2"]},{"x":3.0,"y":385.0,"w":107.9,"h":48.9,"k":"b","r":"spine","a":"C7 (vertebra prominens)","acc":["c7","c7 (vertebra prominens)","vertebra prominens"]},{"x":121.9,"y":2.9,"w":107.2,"h":20.2,"k":"q","a":"Dens of axis"}]},{"id":"b-thorax","src":"img/b-thorax.jpg","w":1146,"h":678,"t":"Sternum & thoracic cage","tests":[2],"k":"b","L":[{"x":0,"y":154.7,"w":106.3,"h":21.6,"k":"b","r":"sternum","a":"Manubrium","acc":["manubrium"]},{"x":366.5,"y":223.5,"w":96.0,"h":23.0,"k":"b","r":"sternum","a":"Sternum","acc":["breastbone","sternum"]},{"x":378.7,"y":248.7,"w":108.6,"h":21.6,"k":"b","r":"sternum","a":"Manubrium","acc":["manubrium"]},{"x":366.1,"y":376.1,"w":78.7,"h":52.7,"k":"b","r":"sternum","a":"Xiphoid process","acc":["xiphoid","xiphoid process"]},{"x":31.0,"y":549.0,"w":79.9,"h":52.9,"k":"b","r":"sternum","a":"Xiphoid process","acc":["xiphoid","xiphoid process"]},{"x":985.5,"y":156.5,"w":78.0,"h":23.0,"k":"b","r":"clavicle","a":"Clavicle","acc":["clavicle","collar bone","collarbone"]},{"x":984.6,"y":247.6,"w":82.8,"h":28.8,"k":"b","r":"scapula","a":"Scapula","acc":["scapula","shoulder blade"]},{"x":985.0,"y":410.0,"w":159.9,"h":27.9,"k":"b","r":"ribs","a":"Costal cartilage","acc":["costal cartilage","costal cartilages"]},{"x":0,"y":51.5,"w":94.5,"h":48.0,"k":"q","a":"Clavicular notch"},{"x":985.6,"y":103.6,"w":152.8,"h":22.8,"k":"q","a":"Clavicular notch"},{"x":0,"y":203.0,"w":69.0,"h":52.9,"k":"q","a":"Sternal angle"},{"x":985.0,"y":313.0,"w":129.9,"h":27.9,"k":"q","a":"Sternal angle"},{"x":986.5,"y":490.5,"w":159.5,"h":27.0,"k":"q","a":"Intercostal space"}]},{"id":"b-pec","src":"img/b-pec.jpg","w":546,"h":478,"t":"Pectoral girdle · anterior","tests":[2,3],"k":"b","L":[{"x":1.4,"y":74.4,"w":155.3,"h":47.3,"k":"j","r":"ac","a":"Acromioclavicular joint","acc":["ac joint","acromioclavicular","acromioclavicular joint"]},{"x":1.4,"y":245.4,"w":125.3,"h":48.3,"k":"j","r":"gh","a":"Glenohumeral joint","acc":["gh joint","glenohumeral","glenohumeral joint","shoulder joint"]},{"x":186.8,"y":323.8,"w":64.4,"h":27.4,"k":"b","r":"scapula","a":"Scapula","acc":["scapula","shoulder blade"]},{"x":303.7,"y":50.7,"w":70.6,"h":21.6,"k":"b","r":"clavicle","a":"Clavicle","acc":["clavicle","collar bone","collarbone"]},{"x":2.4,"y":1.4,"w":145.3,"h":48.3,"k":"q","a":"Coracoclavicular ligament"},{"x":401.3,"y":5.3,"w":134.5,"h":48.5,"k":"q","a":"Costoclavicular ligament"}]},{"id":"b-scapula","src":"img/b-scapula.jpg","w":968,"h":422,"t":"Scapula · anterior and posterior","tests":[3],"k":"b","L":[{"x":87.9,"y":2.9,"w":83.2,"h":20.2,"k":"b","r":"scapula","a":"Acromion process","acc":["acromion","acromion process"]},{"x":422.0,"y":61.0,"w":78.9,"h":46.9,"k":"b","r":"scapula","a":"Superior angle","acc":["superior angle"]},{"x":0,"y":69.9,"w":75.1,"h":44.2,"k":"b","r":"scapula","a":"Coracoid process","acc":["coracoid","coracoid process"]},{"x":423.0,"y":165.0,"w":53.9,"h":25.9,"k":"b","r":"scapula","a":"Spine of scapula","acc":["scapular spine","spine","spine of scapula"]},{"x":408.9,"y":309.9,"w":119.2,"h":20.2,"k":"b","r":"scapula","a":"Medial border","acc":["medial border"]},{"x":399.7,"y":382.7,"w":135.6,"h":39.3,"k":"b","r":"scapula","a":"Inferior angle","acc":["inferior angle"]},{"x":687.9,"y":2.9,"w":150.2,"h":24.2,"k":"b","r":"scapula","a":"Coracoid process","acc":["coracoid","coracoid process"]},{"x":888.9,"y":81.9,"w":79.1,"h":20.2,"k":"b","r":"scapula","a":"Acromion process","acc":["acromion","acromion process"]},{"x":422.5,"y":252.5,"w":111.0,"h":42.0,"k":"q","a":"Subscapular fossa"},{"x":197.0,"y":2.0,"w":126.9,"h":42.9,"k":"q","a":"Suprascapular notch"},{"x":531.0,"y":27.0,"w":176.9,"h":25.9,"k":"q","a":"Suprascapular notch"}]},{"id":"b-humerus","src":"img/b-humerus.jpg","w":672,"h":648,"t":"Humerus · anterior and posterior","tests":[3],"k":"b","L":[{"x":309.9,"y":57.9,"w":48.2,"h":20.2,"k":"b","r":"humerus","a":"Head of humerus","acc":["head","head of humerus","humeral head"]},{"x":285.5,"y":515.5,"w":95.0,"h":46.0,"k":"b","r":"humerus","a":"Medial epicondyle (humerus)","acc":["medial condyle","medial epicondyle (humerus)"]},{"x":285.9,"y":428.9,"w":140.2,"h":20.2,"k":"b","r":"humerus","a":"Olecranon fossa","acc":["olecranon fossa"]},{"x":578.5,"y":438.5,"w":93.5,"h":46.0,"k":"b","r":"humerus","a":"Lateral epicondyle (humerus)","acc":["lateral condyle","lateral epicondyle (humerus)"]},{"x":578.9,"y":500.9,"w":90.2,"h":44.2,"k":"b","r":"ulna","a":"Olecranon process","acc":["olecranon","olecranon process"]},{"x":285.9,"y":602.9,"w":152.2,"h":42.2,"k":"q","a":"Coronoid process of ulna"},{"x":0,"y":541.9,"w":68.1,"h":41.2,"k":"q","a":"Head of radius"},{"x":0,"y":452.9,"w":54.1,"h":40.2,"k":"q","a":"Radial fossa"},{"x":513.4,"y":540.4,"w":141.2,"h":59.2,"k":"q","a":"Head of radius"}]},{"id":"b-forearm","src":"img/b-forearm.jpg","w":1179,"h":1600,"t":"Ulna & radius · anterior and posterior","tests":[3],"k":"b","L":[{"x":0,"y":1066.2,"w":107.1,"h":37.8,"k":"b","r":"radius","a":"Radius","acc":["radius"]},{"x":507.2,"y":280.3,"w":170.1,"h":87.5,"k":"b","r":"ulna","a":"Olecranon process","acc":["olecranon","olecranon process"]},{"x":567.3,"y":966.8,"w":80.0,"h":37.8,"k":"b","r":"ulna","a":"Ulna","acc":["ulna"]},{"x":1054.9,"y":1194.7,"w":116.6,"h":37.8,"k":"b","r":"radius","a":"Radius","acc":["radius"]},{"x":497.9,"y":1367.3,"w":247.9,"h":80.0,"k":"b","r":"ulna","a":"Ulnar styloid process","acc":["styloid process of ulna","ulna styloid","ulnar styloid","ulnar styloid process"]},{"x":497.9,"y":1464.8,"w":247.9,"h":80.0,"k":"b","r":"radius","a":"Radial styloid process","acc":["radial styloid","radial styloid process","styloid process of radius"]},{"x":497.9,"y":1091.5,"w":202.9,"h":80.0,"k":"q","a":"Ulnar notch of the radius"},{"x":0,"y":315.9,"w":192.4,"h":80.0,"k":"q","a":"Radial notch of the ulna"},{"x":1058.7,"y":383.4,"w":120.3,"h":80.0,"k":"q","a":"Head of radius"},{"x":0,"y":419.1,"w":121.1,"h":80.0,"k":"q","a":"Head of radius"},{"x":0,"y":517.6,"w":117.4,"h":81.0,"k":"q","a":"Neck of radius"},{"x":1058.7,"y":526.0,"w":120.3,"h":80.0,"k":"q","a":"Neck of radius"},{"x":499.7,"y":1203.1,"w":207.6,"h":37.8,"k":"q","a":"Head of ulna"},{"x":0,"y":624.7,"w":151.9,"h":88.0,"k":"q","a":"Radial tuberosity"}]},{"id":"b-hand","src":"img/b-hand.jpg","w":1600,"h":993,"t":"Wrist & hand","tests":[3],"k":"b","L":[{"x":0,"y":340.7,"w":172.5,"h":41.7,"k":"b","r":"phalangeshand","a":"Phalanges (hand)","acc":["fingers","phalanges","phalanges (hand)","phalanx"]},{"x":684.5,"y":554.0,"w":188.8,"h":76.4,"k":"b","r":"metacarpals","a":"Metacarpals","acc":["metacarpal","metacarpals"]},{"x":0,"y":621.6,"w":131.3,"h":42.8,"k":"b","r":"carpals","a":"Carpals","acc":["carpal","carpal bones","carpals"]},{"x":720.7,"y":638.9,"w":133.8,"h":42.8,"k":"b","r":"carpals","a":"Carpals","acc":["carpal","carpal bones","carpals"]},{"x":0,"y":656.4,"w":152.6,"h":41.7,"k":"b","r":"carpals","a":"Trapezium (carpal)","acc":["carpal","carpal bone","carpals","trapezium (carpal)"]},{"x":723.0,"y":675.9,"w":115.1,"h":33.3,"k":"b","r":"carpals","a":"Hamate (carpal)","acc":["carpal","carpal bone","carpals","hamate (carpal)"]},{"x":0,"y":691.2,"w":144.4,"h":41.7,"k":"b","r":"carpals","a":"Trapezoid (carpal)","acc":["carpal","carpal bone","carpals","trapezoid (carpal)"]},{"x":720.9,"y":708.5,"w":126.0,"h":41.7,"k":"b","r":"carpals","a":"Capitate (carpal)","acc":["capitate (carpal)","carpal","carpal bone","carpals"]},{"x":0,"y":724.9,"w":137.1,"h":42.8,"k":"b","r":"carpals","a":"Scaphoid (carpal)","acc":["carpal","carpal bone","carpals","scaphoid (carpal)"]},{"x":723.0,"y":744.5,"w":117.6,"h":33.3,"k":"b","r":"carpals","a":"Pisiform (carpal)","acc":["carpal","carpal bone","carpals","pisiform (carpal)"]},{"x":720.1,"y":777.9,"w":133.4,"h":41.7,"k":"b","r":"carpals","a":"Triquetrum (carpal)","acc":["carpal","carpal bone","carpals","triquetrum (carpal)"]},{"x":723.0,"y":813.1,"w":101.9,"h":33.3,"k":"b","r":"carpals","a":"Lunate (carpal)","acc":["carpal","carpal bone","carpals","lunate (carpal)"]},{"x":749.5,"y":859.4,"w":70.5,"h":33.3,"k":"b","r":"ulna","a":"Ulna","acc":["ulna"]},{"x":428.0,"y":908.1,"w":408.5,"h":39.1,"k":"b","r":"radius","a":"Radius","acc":["radius"]},{"x":1448.2,"y":187.0,"w":151.8,"h":41.7,"k":"b","r":"phalangeshand","a":"Phalanges (hand)","acc":["fingers","phalanges","phalanges (hand)","phalanx"]},{"x":1224.9,"y":700.1,"w":306.5,"h":73.4,"k":"b","r":"carpals","a":"Carpals","acc":["carpal","carpal bones","carpals"]},{"x":1092.8,"y":736.6,"w":451.6,"h":127.6,"k":"b","r":"carpals","a":"Trapezoid (carpal)","acc":["carpal","carpal bone","carpals","trapezoid (carpal)"]},{"x":1396.9,"y":749.0,"w":155.7,"h":41.7,"k":"b","r":"carpals","a":"Trapezium (carpal)","acc":["carpal","carpal bone","carpals","trapezium (carpal)"]},{"x":1397.6,"y":816.6,"w":139.5,"h":42.8,"k":"b","r":"carpals","a":"Scaphoid (carpal)","acc":["carpal","carpal bone","carpals","scaphoid (carpal)"]}]}];
+const FIG_CREDIT='Illustrations: OpenStax, Anatomy and Physiology 2e (Betts et al.), CC BY-NC-SA 4.0. Cropped; labels covered or highlighted by this app.';
+const FIGB={};FIGS.forEach(f=>FIGB[f.id]=f);
+const JOINT_NAMES={ac:"Acromioclavicular joint",sc:"Sternoclavicular joint",gh:"Glenohumeral joint",si:"Sacroiliac joint",intervertebral:"Intervertebral disc"};
+function pinId(e){return e.k==="m"?e.r:(e.k==="b"?"bone-"+e.r:"joint-"+e.r);}
+const FIGIDX={};
+FIGS.forEach(f=>f.L.forEach((e,i)=>{if(e.k==="q")return;const k=pinId(e);(FIGIDX[k]=FIGIDX[k]||[]).push({f:f.id,i:i});}));
+Object.values(FIGIDX).forEach(a=>a.sort((x,y)=>(x.f.startsWith("body")?1:0)-(y.f.startsWith("body")?1:0)));
+const FIG_FALLBACK={coracobrachialis:{f:"shoulder-ant",match:"Coracoid process",note:"Coracobrachialis isn\u2019t labelled on these plates. It arises from the coracoid process (highlighted) and runs to the inner shaft of the humerus, just beneath the short head of biceps."}};
+function pinAccept(e){
+ let a=(e.acc||[]).concat([e.a]);
+ if(e.k==="m"){const m=MB[e.r];a=a.concat(e.g?e.g:[m.name].concat(m.accept||[]));}
+ else if(e.k==="b"){const b=BB[e.r];if(b&&norm(e.a)===norm(b.bone))a=a.concat([b.bone]).concat(b.accept||[]);}
+ return a;
+}
+const KNOWN=new Set();
+FIGS.forEach(f=>f.L.forEach(e=>{if(e.k!=="q")pinAccept(e).forEach(x=>{const n=norm(x);if(n)KNOWN.add(n);});}));
+MUSCLES.forEach(m=>[m.name].concat(m.accept||[]).forEach(x=>{const n=norm(x);if(n)KNOWN.add(n);}));
+function judge(given,e){
+ const g=norm(given);if(!g)return false;
+ const c=pinAccept(e).map(norm).filter(Boolean);
+ if(c.includes(g))return true;
+ if(KNOWN.has(g))return false;
+ return matches(given,e.a,pinAccept(e));
+}
+/* ---- plate viewer ---- */
+function figMount(box,f){
+ box.innerHTML='<svg viewBox="0 0 '+f.w+' '+f.h+'" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg"><image href="'+f.src+'" x="0" y="0" width="'+f.w+'" height="'+f.h+'"/><g class="ov"></g></svg>';
+ const svg=box.querySelector("svg");
+ return {box:box,svg:svg,ov:svg.querySelector(".ov"),f:f,vb:[0,0,f.w,f.h]};
+}
+function figScale(V){const r=V.svg.getBoundingClientRect();return Math.min(r.width/V.vb[2],r.height/V.vb[3])||0.3;}
+function setVB(V,vb,anim,done){
+ const from=V.vb.slice();V.vb=vb;
+ const reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+ if(!anim||reduce){V.svg.setAttribute("viewBox",vb.join(" "));if(done)done();return;}
+ const t0=performance.now(),D=240;
+ function step(t){const k=Math.min(1,(t-t0)/D),q=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+  V.svg.setAttribute("viewBox",from.map((v,i)=>v+(vb[i]-v)*q).join(" "));
+  if(k<1)requestAnimationFrame(step);else if(done)done();}
+ requestAnimationFrame(step);
+}
+function fitVB(f){return [0,0,f.w,f.h];}
+function medH(f){const hs=f.L.filter(e=>e.k!=="q").map(e=>e.h).sort((a,b)=>a-b);return hs.length?hs[Math.floor(hs.length/2)]:30;}
+function focusVB(V,e){
+ const f=V.f,r=V.svg.getBoundingClientRect(),cw=r.width||340,ch=r.height||400;
+ const fit=Math.min(cw/f.w,ch/f.h);
+ const s=Math.max(fit,Math.min(fit*4,26/Math.min(medH(f),e.h)));
+ const w=cw/s,h=ch/s;
+ if(w>=f.w&&h>=f.h)return fitVB(f);
+ const ex=e.x+e.w/2,ey=e.y+e.h/2;
+ let cx=ex+(f.w/2-ex)*0.45;
+ cx=Math.min(cx,e.x+w/2-8/s);cx=Math.max(cx,e.x+e.w-w/2+8/s);
+ let x=cx-w/2,y=ey-h/2;
+ x=w<f.w?Math.max(0,Math.min(f.w-w,x)):(f.w-w)/2;
+ y=h<f.h?Math.max(0,Math.min(f.h-h,y)):(f.h-h)/2;
+ return [x,y,w,h];
+}
+function svgPoint(V,ev){const pt=V.svg.createSVGPoint();pt.x=ev.clientX;pt.y=ev.clientY;return pt.matrixTransform(V.svg.getScreenCTM().inverse());}
+function zoomAt(V,ev,mult){
+ const f=V.f;
+ if(V.vb[2]<f.w-1&&V.vb[3]<f.h-1){setVB(V,fitVB(f),true,()=>V.redraw&&V.redraw());return;}
+ const p=svgPoint(V,ev),r=V.svg.getBoundingClientRect(),s=Math.min(r.width/f.w,r.height/f.h)*mult;
+ const w=r.width/s,h=r.height/s;
+ const x=w<f.w?Math.max(0,Math.min(f.w-w,p.x-w/2)):(f.w-w)/2,y=h<f.h?Math.max(0,Math.min(f.h-h,p.y-h/2)):(f.h-h)/2;
+ setVB(V,[x,y,w,h],true,()=>V.redraw&&V.redraw());
+}
+function chip(cx,cy,r,txt,cls){
+ return '<g class="chip '+cls+'"><circle cx="'+cx+'" cy="'+cy+'" r="'+r+'"/><text x="'+cx+'" y="'+cy+'" font-size="'+(r*1.1)+'">'+txt+'</text></g>';
+}
+function fitText(e,txt,s){
+ const fs=Math.max(1,Math.min(e.h*0.6,(e.w-4/s)/(Math.max(3,txt.length)*0.56)));
+ return '<text class="filltxt" x="'+(e.x+e.w/2)+'" y="'+(e.y+e.h/2)+'" font-size="'+fs+'">'+esc(txt)+'</text>';
+}
+function rect(e,cls,s,extra){
+ return '<rect class="'+cls+'" x="'+e.x+'" y="'+e.y+'" width="'+e.w+'" height="'+e.h+'" rx="'+(3/s)+'" style="stroke-width:'+(extra||1.6)/s+'"/>';
+}
+function quizOverlay(V){
+ const f=V.f,s=figScale(V),r=10.5/s;let o='';
+ f.L.forEach((e,i)=>{
+  if(e.k==="q"){
+   if(lb.qOpen[i])return;
+   o+='<g onclick="qTap('+i+')">'+rect(e,'cov q',s,1)+chip(e.x+r*0.95,e.y+e.h/2,r*0.8,'?','qc')+'</g>';return;
+  }
+  const res=lb.res[i],act=lb.active===i;
+  if(res)o+='<g onclick="pinTap('+i+')">'+rect(e,'cov '+(res.ok?'ok':'no'),s)+fitText(e,e.a,s)+'</g>';
+  else o+='<g onclick="pinTap('+i+')">'+rect(e,'cov pin'+(act?' act':''),s,act?3.2:1.6)+chip(e.x+r*1.05,e.y+e.h/2,r,i+1,act?'pc act':'pc')+'</g>';
+ });
+ V.ov.innerHTML=o;
+}
+function learnOverlay(V,idxs){
+ const s=figScale(V);let o='';
+ idxs.forEach(i=>{const e=V.f.L[i],p=3/s;
+  o+='<rect class="hl" x="'+(e.x-p)+'" y="'+(e.y-p)+'" width="'+(e.w+2*p)+'" height="'+(e.h+2*p)+'" rx="'+(4/s)+'" style="stroke-width:'+(3/s)+'"/>';});
+ V.ov.innerHTML=o;
+}
+
+/* ================= HOME ================= */
+window.home=function(){
+ const next=TESTS.find(t=>daysUntil(t.date)>=0)||TESTS[2];
+ const dd=daysUntil(next.date);
+ let rows=TESTS.map(t=>{
+   const d=daysUntil(t.date);
+   const due=d<0?"done":(d+" days");
+   return '<div class="testrow" onclick="testMenu('+t.n+')"><div class="n">'+t.n+'</div>'
+    +'<div class="t"><b>Anatomy Test '+t.n+' · '+t.name+'</b><div class="sub">'+t.regions.join(" · ")+'</div></div>'
+    +'<div class="due'+(d>=0&&d<=21?' soon':'')+'">'+t.weekend+'<br>'+due+'</div></div>';
+ }).join("");
+ const acc=st.totals.n?Math.round(100*st.totals.r/st.totals.n):null;
+ h('<div class="card"><div class="fig">Next up</div>'
+  +'<h2 class="plate">Test '+next.n+' · '+next.name+(dd>=0?' <span style="color:var(--muscle)">in '+dd+' days</span>':'')+'</h2>'
+  +'<button class="btn primary" onclick="startQuiz('+next.n+')">Quick quiz · Test '+next.n+'</button>'
+  +'<div class="btnrow"><button class="btn" onclick="learnMenu('+next.n+')">Learn</button>'
+  +'<button class="btn" onclick="labelMenu('+next.n+')">Label the plate</button></div></div>'
+  +'<div class="card"><div class="fig">The three anatomy tests</div>'+rows+'</div>'
+  +'<div class="card"><div class="fig">Everything else</div>'
+  +'<button class="btn" onclick="browse()">Full muscle &amp; bone reference</button>'
+  +'<button class="btn" onclick="startQuiz(0)">Mixed quiz · all regions</button>'
+  +'<button class="btn" onclick="statsView()">Progress'+(acc!==null?' · '+acc+'% overall':'')+'</button></div>'
+  +'<p class="mini" style="padding:0 2px">Orange-tier muscles need attachments and actions in detail; blue-tier need general location and actions only, exactly as the OSSM sheet splits them. Tap any test to drill just that region.</p>');
+};
+window.testMenu=function(n){
+ const t=TESTS[n-1];
+ h('<div class="topnav"><button class="lnk" onclick="home()">&larr; Home</button><span>'+t.weekend+'</span></div>'
+  +'<h2 class="plate">Test '+n+' · '+t.name+'</h2>'
+  +'<div class="card">'
+  +'<button class="btn primary" onclick="startQuiz('+n+')">Quiz me</button>'
+  +'<button class="btn" onclick="learnMenu('+n+')">Learn (flashcards)</button>'
+  +'<button class="btn" onclick="labelMenu('+n+')">Label the plate</button>'
+  +'<button class="btn ghost" onclick="browse('+n+')">Read the reference</button><button class="btn ghost" onclick="credits()">About &amp; credits</button></div>');
+};
+/* ================= LEARN (flashcards) ================= */
+let deck=[],deckTotal=0,deckDone=0,flipped=false;
+window.learnMenu=function(n){
+ const t=TESTS[n-1];
+ const btns=t.regions.map(r=>'<button class="btn" onclick="startLearn(\''+r+'\')">'+r+' <span class="mini">('+MUSCLES.filter(m=>m.region===r).length+' muscles)</span></button>').join("");
+ h('<div class="topnav"><button class="lnk" onclick="testMenu('+n+')">&larr; Test '+n+'</button></div>'
+  +'<h2 class="plate">Learn · '+t.name+'</h2><div class="card">'+btns
+  +'<button class="btn ghost" onclick="startLearnBones('+n+')">Bones &amp; prominences</button></div>');
+};
+window.startLearn=function(region){
+ deck=shuffle(MUSCLES.filter(m=>m.region===region)); deckTotal=deck.length; deckDone=0; renderCard(region);
+};
+function cardBody(m){
+ if(m.tier==="detail"){
+  return '<dl class="oia"><dt>Origin</dt><dd>'+m.o+'</dd><dt>Insertion</dt><dd>'+m.i+'</dd><dt>Actions</dt><dd>'+m.a+'</dd></dl>';
+ }
+ return '<dl class="oia"><dt>General attachments</dt><dd>'+m.loc+'</dd><dt>Actions</dt><dd>'+m.a+'</dd></dl>';
+}
+function renderCard(region){
+ if(!deck.length){
+   h('<div class="card"><h2 class="plate">'+region+' done</h2><p>'+deckTotal+' cards reviewed.</p>'
+    +'<button class="btn primary" style="margin-top:12px" onclick="startLearn(\''+region+'\')">Go again</button>'
+    +'<button class="btn" onclick="home()">Home</button></div>');return;
+ }
+ const m=deck[0]; flipped=false;
+ h('<div class="topnav"><button class="lnk" onclick="home()">&larr; End session</button><span>'+(deckDone+1)+' / '+deckTotal+'</span></div>'
+  +'<div class="bar"><i style="width:'+Math.round(100*deckDone/deckTotal)+'%"></i></div>'
+  +'<div class="flash" id="flash" onclick="flipCard()">'
+  +'<div><span class="badge '+m.tier+'">'+(m.tier==="detail"?"Detail tier":"General tier")+'</span> '
+  +(m.deep?'<span class="badge deep">deep</span> ':'')+'<span class="badge region">'+m.region+'</span></div>'
+  +'<div class="name">'+m.name+'</div>'
+  +'<div id="cardback" class="mini">Tap to reveal</div></div>'
+  +'<div class="btnrow" id="learnbtns" style="margin-top:10px;visibility:hidden">'
+  +'<button class="btn" onclick="learnAgain(\''+region+'\')">Again</button>'
+  +'<button class="btn primary" onclick="learnGot(\''+region+'\')">Got it</button></div>');
+}
+window.flipCard=function(){
+ if(flipped)return; flipped=true;
+ const m=deck[0];
+ document.getElementById("cardback").outerHTML=cardBody(m)+learnFigHTML(m.id);
+ document.getElementById("learnbtns").style.visibility="visible";
+ mountLearnFig(m.id,0);
+};
+window.learnAgain=function(region){const m=deck.shift();deck.splice(Math.min(3,deck.length),0,m);renderCard(region);};
+window.learnGot=function(region){const m=deck.shift();st.learned[m.id]=true;deckDone++;save();renderCard(region);};
+window.startLearnBones=function(n){
+ const items=BONES.filter(b=>b.test===n).map(b=>({id:"bone-"+b.id,name:b.bone,region:"Bones · Test "+n,tier:"general",deep:false,
+  loc:b.proms.length?("Prominences to know: "+b.proms.join(", ")+"."):"Know its location and shape.",
+  a:JOINTS.filter(j=>j.t===n).length?"Joints for this test: "+JOINTS.filter(j=>j.t===n).map(j=>j.n).join(", ")+".":""}));
+ deck=shuffle(items);deckTotal=deck.length;deckDone=0;renderCard("Bones · Test "+n);
+};
+/* ================= QUIZ ================= */
+let qz={qs:[],i:0,right:0,picked:null};
+function mkQ(correctText,optTexts,prompt,why,itemId){
+ const opts=shuffle([correctText].concat(optTexts));
+ return {prompt,opts,correct:opts.indexOf(correctText),why,itemId};
+}
+function distinct(arr,notEq,n){const out=[];for(const x of shuffle(arr)){if(x!==notEq&&!out.includes(x))out.push(x);if(out.length===n)break;}return out;}
+function buildQuiz(testN){
+ const ms=MUSCLES.filter(m=>!testN||m.test===testN);
+ const bs=BONES.filter(b=>!testN||b.test===testN);
+ const qs=[];
+ const weakFirst=shuffle(ms).sort((a,b)=>(isWeak(b.id)?1:0)-(isWeak(a.id)?1:0));
+ for(const m of weakFirst){
+  const peers=ms.filter(x=>x.id!==m.id);
+  const names=peers.map(p=>p.name);
+  if(m.tier==="detail"){
+   const kind=["o","i","which","id"][Math.floor(Math.random()*4)];
+   if(kind==="o"){
+    const d=distinct(peers.filter(p=>p.tier==="detail").map(p=>p.o),m.o,3);
+    if(d.length===3)qs.push(mkQ(m.o,d,"Where does <b>"+m.name+"</b> originate?","Origin: "+m.o+" · Insertion: "+m.i,m.id));
+   }else if(kind==="i"){
+    const d=distinct(peers.filter(p=>p.tier==="detail").map(p=>p.i),m.i,3);
+    if(d.length===3)qs.push(mkQ(m.i,d,"Where does <b>"+m.name+"</b> insert?","Origin: "+m.o+" · Insertion: "+m.i,m.id));
+   }else if(kind==="which"){
+    const d=distinct(names,m.name,3);
+    if(d.length===3)qs.push(mkQ(m.name,d,"Which muscle? <b>Actions:</b> "+m.a,m.name+" - origin: "+m.o+" Insertion: "+m.i,m.id));
+   }else{
+    const d=distinct(names,m.name,3);
+    if(d.length===3)qs.push(mkQ(m.name,d,"Which muscle? <b>Origin:</b> "+m.o+" <b>Insertion:</b> "+m.i,"Actions: "+m.a,m.id));
+   }
+  }else{
+   const useLoc=Math.random()<0.5&&m.loc;
+   const d=distinct(names,m.name,3);
+   if(d.length===3)qs.push(mkQ(m.name,d,"Which muscle? "+(useLoc?"<b>Found:</b> "+m.loc:"<b>Actions:</b> "+m.a),(useLoc?"Actions: "+m.a:"Found: "+m.loc),m.id));
+  }
+ }
+ // bone questions
+ const withProms=bs.filter(b=>b.proms.length);
+ for(const b of shuffle(withProms)){
+  const prom=pick(b.proms,1)[0];
+  const d=distinct(bs.map(x=>x.bone),b.bone,3);
+  if(d.length===3)qs.push(mkQ(b.bone,d,"The <b>"+prom+"</b> is a feature of which bone?","The "+b.bone+"'s prominences: "+b.proms.join(", ")+".","bone-"+b.id));
+  const otherProms=withProms.filter(x=>x.id!==b.id).flatMap(x=>x.proms);
+  const prom2=pick(b.proms,1)[0];
+  const d2=distinct(otherProms,prom2,3);
+  if(d2.length===3)qs.push(mkQ(prom2,d2,"Which of these is found on the <b>"+b.bone+"</b>?","The "+b.bone+"'s prominences: "+b.proms.join(", ")+".","bone-"+b.id));
+ }
+ return pick(qs,10);
+}
+window.startQuiz=function(testN){
+ qz={qs:buildQuiz(testN),i:0,right:0,picked:null,testN};
+ if(!qz.qs.length){h('<div class="card">Not enough material for a quiz here yet.</div>');return;}
+ renderQ();
+};
+function renderQ(){
+ if(qz.i>=qz.qs.length){
+  const pct=Math.round(100*qz.right/qz.qs.length);
+  h('<div class="card"><div class="fig">Quiz complete</div>'
+   +'<h2 class="plate">'+qz.right+' / '+qz.qs.length+' · '+pct+'%</h2>'
+   +'<p class="mini">'+(pct>=80?"Test standard. Keep it ticking over.":pct>=60?"Getting there - weak spots will come round again.":"Early days - hit Learn mode for this region, then quiz again.")+'</p>'
+   +'<button class="btn primary" style="margin-top:12px" onclick="startQuiz('+(qz.testN||0)+')">Another round</button>'
+   +'<button class="btn" onclick="home()">Home</button></div>');return;
+ }
+ const q=qz.qs[qz.i]; qz.picked=null;
+ h('<div class="topnav"><button class="lnk" onclick="home()">&larr; Quit</button><span>'+(qz.i+1)+' / '+qz.qs.length+'</span></div>'
+  +'<div class="bar"><i style="width:'+Math.round(100*qz.i/qz.qs.length)+'%"></i></div>'
+  +'<div class="qtext">'+q.prompt+'</div>'
+  +q.opts.map((o,i)=>'<button class="btn" id="opt'+i+'" onclick="answer('+i+')">'+esc(o)+'</button>').join("")
+  +'<div id="qwhy"></div>');
+}
+window.answer=function(i){
+ if(qz.picked!==null)return; qz.picked=i;
+ const q=qz.qs[qz.i]; const ok=i===q.correct;
+ const r=irec(q.itemId); r.n++; if(ok)r.r++;
+ st.totals.n++; if(ok){st.totals.r++;qz.right++;} save();
+ q.opts.forEach((_,j)=>{const el=document.getElementById("opt"+j);el.disabled=true;
+  if(j===q.correct)el.classList.add("correct"); else if(j===i&&!ok)el.classList.add("wrong");});
+ document.getElementById("qwhy").innerHTML='<div class="why'+(ok?'':' bad')+'">'+(ok?'':'<b>Not this time.</b> ')+q.why+'</div>'
+  +'<button class="btn primary" style="margin-top:10px" onclick="qnext()">Next</button>';
+};
+window.qnext=function(){qz.i++;renderQ();};
+/* ================= LABEL THE PLATE ================= */
+let lb=null,LV=null;
+window.labelMenu=function(n){
+ const figs=FIGS.filter(f=>f.tests.includes(n));
+ const row=f=>{const pins=f.L.filter(e=>e.k!=="q").length,best=st.labelBest[f.id];
+  return '<div class="platerow"><div class="pt"><b>'+esc(f.t)+'</b><div class="mini">'+pins+' blanks'+(best!=null?' · best '+best+'/'+pins:'')+'</div></div>'
+   +'<button class="btn sm primary" onclick="startLabel(\''+f.id+'\','+n+')">Label</button>'
+   +'<button class="btn sm" onclick="studyFig(\''+f.id+'\','+n+')">Study</button></div>';};
+ const body=figs.filter(f=>f.id.startsWith("body")),mus=figs.filter(f=>f.k==="m"&&!f.id.startsWith("body")),bon=figs.filter(f=>f.k==="b");
+ h('<div class="topnav"><button class="lnk" onclick="testMenu('+n+')">&larr; Test '+n+'</button></div>'
+  +'<h2 class="plate">Label the plate · Test '+n+'</h2>'
+  +'<p class="mini" style="margin-bottom:10px">Real textbook plates with the labels covered, like the workbook. <b>Label</b> takes you through each blank; <b>Study</b> shows the labels, tap to zoom.</p>'
+  +(mus.length?'<div class="card"><div class="fig">Muscles</div>'+mus.map(row).join("")+'</div>':'')
+  +(bon.length?'<div class="card"><div class="fig">Bones &amp; landmarks</div>'+bon.map(row).join("")+'</div>':'')
+  +(body.length?'<div class="card"><div class="fig">Whole body</div>'+body.map(row).join("")+'</div>':'')
+  +'<p class="mini credit">'+FIG_CREDIT+'</p>');
+};
+function nextUnanswered(from){const n=lb.pins;for(let k=1;k<=n;k++){const i=(from+k+n)%n;if(!lb.res[i])return i;}return null;}
+window.startLabel=function(fid,n){
+ const f=FIGB[fid];
+ lb={f:f,n:n,res:{},qOpen:{},active:null,whole:false,pins:f.L.filter(e=>e.k!=="q").length,adv:null};
+ h('<div class="topnav"><button class="lnk" onclick="labelMenu('+n+')">&larr; Plates</button><span id="lbprog"></span></div>'
+  +'<div class="fig" style="margin-bottom:2px">'+esc(f.t)+'</div>'
+  +'<div class="ansbar"><span class="pinno" id="pinno">1</span><input id="pinans" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="Name this label"><button class="btn primary" onclick="checkPin()">Check</button></div>'
+  +'<div class="ansmeta"><button class="lnk" onclick="revealPin()">Reveal</button><button class="lnk" onclick="skipPin()">Skip</button><button class="lnk" id="wholebtn" onclick="toggleWhole()">Whole plate</button></div>'
+  +'<div class="fbk" id="fbk"></div>'
+  +'<div class="figbox" id="figbox"></div><div id="lbdone"></div>'
+  +'<p class="mini credit">'+FIG_CREDIT+'</p>');
+ LV=figMount(document.getElementById("figbox"),f);LV.redraw=()=>quizOverlay(LV);
+ LV.svg.querySelector("image").addEventListener("click",()=>toggleWhole());
+ document.getElementById("pinans").addEventListener("keydown",ev=>{if(ev.key==="Enter"){ev.preventDefault();if(lb.active!=null&&lb.res[lb.active])nextPin();else checkPin();}});
+ lb.active=nextUnanswered(-1);
+ requestAnimationFrame(()=>lbRefresh(false));
+};
+function lbRefresh(anim){
+ const f=lb.f,done=Object.keys(lb.res).length,right=Object.values(lb.res).filter(r=>r.ok).length;
+ document.getElementById("lbprog").textContent=done+" / "+lb.pins+" · "+right+" correct";
+ document.getElementById("pinno").textContent=lb.active!=null?(lb.active+1):"\u2713";
+ document.getElementById("wholebtn").textContent=lb.whole?"Zoom to label":"Whole plate";
+ const e=lb.active!=null?f.L[lb.active]:null;
+ setVB(LV,(lb.whole||!e)?fitVB(f):focusVB(LV,e),anim,()=>quizOverlay(LV));
+ quizOverlay(LV);
+ if(done===lb.pins)lbFinish();
+}
+function showFb(i){
+ const e=lb.f.L[i],res=lb.res[i],fb=document.getElementById("fbk");
+ const sheet=e.k==="m"&&norm(MB[e.r].name)!==norm(e.a)?' <span class="mini">(on your sheet: '+esc(MB[e.r].name)+')</span>':'';
+ fb.className="fbk "+(res.ok?"ok":"no");
+ fb.innerHTML=(res.ok?'<b>Correct.</b> ':(res.given==="(revealed)"?'':'<b>Not quite.</b> You put \u201c'+esc(res.given)+'\u201d. '))
+  +'It\u2019s <b>'+esc(e.a)+'</b>'+sheet+(res.ok?'':' <button class="lnk" onclick="nextPin()">Next</button>');
+}
+window.checkPin=function(){
+ if(!lb||lb.active==null)return;
+ const i=lb.active,e=lb.f.L[i];
+ if(lb.res[i]){nextPin();return;}
+ const inp=document.getElementById("pinans"),given=inp.value.trim();
+ if(!given){inp.focus();return;}
+ const ok=judge(given,e);
+ lb.res[i]={ok:ok,given:given};
+ const r=irec(pinId(e));r.n++;if(ok)r.r++;st.totals.n++;if(ok)st.totals.r++;save();
+ showFb(i);quizOverlay(LV);
+ if(ok){clearTimeout(lb.adv);lb.adv=setTimeout(nextPin,750);}
+ if(Object.keys(lb.res).length===lb.pins)lbRefresh(false);
+};
+window.nextPin=function(){
+ clearTimeout(lb.adv);
+ const n=nextUnanswered(lb.active==null?-1:lb.active);
+ lb.active=n;
+ const inp=document.getElementById("pinans");inp.value="";
+ if(n!=null){const fb=document.getElementById("fbk");fb.className="fbk";fb.innerHTML="";}
+ lbRefresh(true);
+ if(n!=null)inp.focus({preventScroll:true});
+};
+window.skipPin=function(){
+ if(lb.active==null)return;
+ const n=nextUnanswered(lb.active);
+ if(n!=null&&n!==lb.active){lb.active=n;document.getElementById("pinans").value="";document.getElementById("fbk").innerHTML="";lbRefresh(true);}
+};
+window.revealPin=function(){
+ if(lb.active==null||lb.res[lb.active])return;
+ const i=lb.active,e=lb.f.L[i];
+ lb.res[i]={ok:false,given:"(revealed)"};
+ const r=irec(pinId(e));r.n++;st.totals.n++;save();
+ showFb(i);quizOverlay(LV);
+ if(Object.keys(lb.res).length===lb.pins)lbRefresh(false);
+};
+window.pinTap=function(i){
+ if(lb.res[i]){showFb(i);return;}
+ clearTimeout(lb.adv);lb.active=i;
+ document.getElementById("pinans").value="";document.getElementById("fbk").innerHTML="";
+ lbRefresh(true);document.getElementById("pinans").focus({preventScroll:true});
+};
+window.qTap=function(i){
+ lb.qOpen[i]=true;const fb=document.getElementById("fbk");
+ fb.className="fbk info";fb.innerHTML='Not on your sheet: <b>'+esc(lb.f.L[i].a)+'</b>';quizOverlay(LV);
+};
+window.toggleWhole=function(){lb.whole=!lb.whole;lbRefresh(true);};
+function lbFinish(){
+ const f=lb.f,right=Object.values(lb.res).filter(r=>r.ok).length;
+ if(st.labelBest[f.id]==null||right>st.labelBest[f.id]){st.labelBest[f.id]=right;save();}
+ const misses=Object.keys(lb.res).map(Number).filter(i=>!lb.res[i].ok).sort((a,b)=>a-b);
+ document.getElementById("lbdone").innerHTML='<div class="card" style="margin-top:12px"><h2 class="plate">'+right+' / '+lb.pins+'</h2>'
+  +(misses.length?'<div class="fig" style="margin-bottom:4px">To revisit</div>'+misses.map(i=>'<div class="listline"><span>'+(i+1)+'. '+esc(lb.res[i].given)+'</span><b>'+esc(f.L[i].a)+'</b></div>').join(""):'<p>Clean sheet: the whole plate from memory.</p>')
+  +(misses.length?'<button class="btn primary" style="margin-top:12px" onclick="retryMisses()">Retry the '+misses.length+' missed</button>':'')
+  +'<button class="btn" onclick="startLabel(\''+f.id+'\','+lb.n+')">Start this plate again</button>'
+  +'<button class="btn ghost" onclick="labelMenu('+lb.n+')">Other plates</button></div>';
+}
+window.retryMisses=function(){
+ Object.keys(lb.res).forEach(i=>{if(!lb.res[i].ok)delete lb.res[i];});
+ document.getElementById("lbdone").innerHTML="";document.getElementById("fbk").innerHTML="";
+ lb.active=nextUnanswered(-1);lbRefresh(true);
+};
+/* ---- study a plate (labels visible, tap to zoom) ---- */
+let SV=null;
+window.studyFig=function(fid,n){
+ const f=FIGB[fid];
+ h('<div class="topnav"><button class="lnk" onclick="labelMenu('+n+')">&larr; Plates</button><span>Tap the plate to zoom</span></div>'
+  +'<div class="fig" style="margin-bottom:6px">'+esc(f.t)+'</div>'
+  +'<div class="figbox tall" id="figbox"></div>'
+  +'<button class="btn primary" style="margin-top:12px" onclick="startLabel(\''+f.id+'\','+n+')">Now label it</button>'
+  +'<p class="mini credit">'+FIG_CREDIT+'</p>');
+ SV=figMount(document.getElementById("figbox"),f);
+ SV.svg.addEventListener("click",ev=>zoomAt(SV,ev,2.6));
+};
+/* ---- plates inside Learn cards ---- */
+let LF=null;
+function learnFigHTML(id){
+ const occ=FIGIDX[id],fb=FIG_FALLBACK[id];
+ if(!occ&&!fb)return '';
+ const nf=occ?[...new Set(occ.map(x=>x.f))].length:1;
+ return '<div class="figbox learnfig" id="learnfig" onclick="event.stopPropagation()"></div>'
+  +'<div class="figctl" onclick="event.stopPropagation()"><span id="lfcap" class="mini"></span><span><button class="lnk" id="lfwhole" onclick="lfWhole()">Whole plate</button>'
+  +(nf>1?' · <button class="lnk" onclick="lfNext()">Next plate</button>':'')+'</span></div>'
+  +(fb?'<p class="mini" onclick="event.stopPropagation()">'+fb.note+'</p>':'');
+}
+function mountLearnFig(id,k){
+ const occ=FIGIDX[id],fb=FIG_FALLBACK[id],box=document.getElementById("learnfig");
+ if(!box)return;
+ let f,idxs,nf=1;
+ if(occ){const list=[...new Set(occ.map(x=>x.f))];nf=list.length;f=FIGB[list[k%nf]];idxs=occ.filter(x=>x.f===f.id).map(x=>x.i);}
+ else{f=FIGB[fb.f];idxs=f.L.map((e,i)=>e.a===fb.match?i:-1).filter(i=>i>=0);}
+ LF=figMount(box,f);LF.id=id;LF.k=k;LF.idxs=idxs;LF.whole=false;LF.redraw=()=>learnOverlay(LF,idxs);
+ document.getElementById("lfcap").textContent=f.t+(nf>1?' ('+((k%nf)+1)+' of '+nf+')':'');
+ document.getElementById("lfwhole").textContent="Whole plate";
+ LF.svg.querySelector("image").addEventListener("click",()=>lfWhole());
+ requestAnimationFrame(()=>{setVB(LF,focusVB(LF,f.L[idxs[0]]),false);learnOverlay(LF,idxs);});
+}
+window.lfWhole=function(){
+ if(!LF)return;LF.whole=!LF.whole;
+ document.getElementById("lfwhole").textContent=LF.whole?"Zoom in":"Whole plate";
+ setVB(LF,LF.whole?fitVB(LF.f):focusVB(LF,LF.f.L[LF.idxs[0]]),true,()=>learnOverlay(LF,LF.idxs));
+ learnOverlay(LF,LF.idxs);
+};
+window.lfNext=function(){if(LF)mountLearnFig(LF.id,LF.k+1);};
+/* ---- about & credits ---- */
+window.credits=function(){
+ h('<div class="topnav"><button class="lnk" onclick="home()">&larr; Home</button></div><h2 class="plate">About &amp; credits</h2>'
+  +'<div class="card"><p>Anatomical illustrations are from <b>Anatomy and Physiology 2e</b> by J. Gordon Betts et al., published by OpenStax at Rice University under a <a class="lnk" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a> licence. The book is free to read at <a class="lnk" href="https://openstax.org/details/books/anatomy-and-physiology-2e" target="_blank" rel="noopener">openstax.org</a>.</p>'
+  +'<p class="mini" style="margin-top:8px">Changes: figures cropped into single views; labels are covered, numbered or highlighted by the app for practice. Not endorsed by OpenStax. This app is free and non-commercial, and the adapted figures are shared under the same licence.</p></div>'
+  +'<div class="card"><p class="mini">Built for Alex, OSSM Diploma in Soft Tissue Therapy, cohort PT62. Syllabus content follows the course muscle and bone sheets. Progress is stored only on this device.</p></div>');
+};
+/* ================= BROWSE REFERENCE ================= */
+window.browse=function(testN){
+ const regions=[...new Set(MUSCLES.filter(m=>!testN||m.test===testN).map(m=>m.region))];
+ let out='<div class="topnav"><button class="lnk" onclick="home()">&larr; Home</button></div><h2 class="plate">Reference'+(testN?' · Test '+testN:'')+'</h2>';
+ for(const r of regions){
+  out+='<div class="card"><div class="fig">'+r+'</div>';
+  for(const m of MUSCLES.filter(m=>m.region===r)){
+   out+='<div style="padding:8px 0;border-top:1px solid var(--line)">'
+    +'<b>'+m.name+'</b> <span class="badge '+m.tier+'">'+(m.tier==="detail"?"detail":"general")+'</span>'
+    +(m.deep?' <span class="badge deep">deep</span>':'')
+    +cardBody(m)+'</div>';
+  }
+  out+='</div>';
+ }
+ const bs=BONES.filter(b=>!testN||b.test===testN);
+ out+='<div class="card"><div class="fig">Bones &amp; prominences</div>';
+ for(const b of bs){out+='<div class="listline"><b>'+b.bone+'</b><span style="text-align:right">'+(b.proms.join(", ")||"-")+'</span></div>';}
+ out+='</div><div class="card"><div class="fig">Joints to know</div>'
+  +JOINTS.filter(j=>!testN||j.t===testN).map(j=>'<div class="listline"><span>'+j.n+'</span></div>').join("")+'</div>';
+ h(out);
+};
+/* ================= STATS ================= */
+window.statsView=function(){
+ const acc=st.totals.n?Math.round(100*st.totals.r/st.totals.n):0;
+ const weak=Object.keys(st.items).filter(isWeak).map(id=>{
+   const m=MB[id]; if(m)return m.name;
+   if(id.startsWith("joint-"))return JOINT_NAMES[id.slice(6)]||null;
+   const b=id.startsWith("bone-")?BB[id.slice(5)]:null; return b?b.bone:null;
+ }).filter(Boolean);
+ h('<div class="topnav"><button class="lnk" onclick="home()">&larr; Home</button></div>'
+  +'<h2 class="plate">Progress</h2>'
+  +'<div class="card"><div class="statgrid">'
+  +'<div><div class="v">'+st.totals.n+'</div><div class="k">answered</div></div>'
+  +'<div><div class="v">'+acc+'%</div><div class="k">accuracy</div></div>'
+  +'<div><div class="v">'+Object.keys(st.learned).length+'</div><div class="k">cards learned</div></div>'
+  +'</div></div>'
+  +'<div class="card"><div class="fig">Needs work</div>'
+  +(weak.length?weak.map(w=>'<div class="listline"><span>'+esc(w)+'</span></div>').join(""):'<p class="mini">Nothing flagged yet - weak spots show up here once quizzed.</p>')
+  +'</div>'
+  +'<button class="btn ghost" onclick="if(confirm(\'Wipe all progress on this device?\')){localStorage.removeItem(KEY);location.reload();}">Reset all progress</button>');
+};
+home();
+</script>
+</body>
+</html>
