@@ -4,6 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>PT62 Anatomy · OSSM</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#EFECE5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16181C" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="PT62 Anatomy">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+
 <style>
 :root{
   --paper:#EFECE5; --panel:#F7F5EF; --ink:#26292F; --dim:#6B6E66; --line:#D8D3C6;
@@ -564,6 +574,7 @@ window.home=function(){
   +'<button class="btn" onclick="labelMenu('+next.n+')">Label the plate</button></div></div>'
   +'<div class="card"><div class="fig">The three anatomy tests</div>'+rows+'</div>'
   +'<div class="card"><div class="fig">Everything else</div>'
+  +'<button class="btn primary" id="installbtn" style="display:'+(deferredInstall?'block':'none')+'" onclick="installApp()">Install as an app</button>'
   +'<button class="btn" onclick="browse()">Full muscle &amp; bone reference</button>'
   +'<button class="btn" onclick="startQuiz(0)">Mixed quiz · all regions</button>'
   +'<button class="btn" onclick="statsView()">Progress'+(acc!==null?' · '+acc+'% overall':'')+'</button></div>'
@@ -913,6 +924,13 @@ window.statsView=function(){
   +'</div>'
   +'<button class="btn ghost" onclick="if(confirm(\'Wipe all progress on this device?\')){localStorage.removeItem(KEY);location.reload();}">Reset all progress</button>');
 };
+/* ================= INSTALL & OFFLINE ================= */
+let deferredInstall=null;
+function setInstallBtn(on){const b=document.getElementById("installbtn");if(b)b.style.display=on?"block":"none";}
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstall=e;setInstallBtn(true);});
+window.addEventListener("appinstalled",()=>{deferredInstall=null;setInstallBtn(false);});
+window.installApp=async function(){if(!deferredInstall)return;deferredInstall.prompt();try{await deferredInstall.userChoice;}catch(e){}deferredInstall=null;setInstallBtn(false);};
+if("serviceWorker" in navigator){window.addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{});});}
 home();
 </script>
 </body>
