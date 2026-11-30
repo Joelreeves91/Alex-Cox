@@ -136,6 +136,55 @@ h2.plate{font-family:Georgia,serif;font-size:18px;font-weight:700;margin:4px 0 1
 .btn.sm{width:auto;display:inline-block;margin:0;padding:8px 12px;font-size:14px;text-align:center;}
 .figctl{display:flex;justify-content:space-between;gap:8px;margin-top:6px;font-size:13px;}
 .credit{margin-top:10px;}
+/* ---- game ---- */
+.hero .lvlrow{display:flex;justify-content:space-between;align-items:flex-start;}
+.lvlname{font-family:Georgia,serif;font-size:21px;font-weight:700;}
+.streak{font-size:24px;font-weight:700;text-align:right;line-height:1;}
+.streak span{display:block;font-size:11px;color:var(--dim);font-weight:500;margin-top:4px;}
+.streak.off{opacity:.45;}
+.xpbar{height:10px;background:var(--line);border-radius:5px;overflow:hidden;margin:12px 0 5px;}
+.xpbar i{display:block;height:100%;background:linear-gradient(90deg,var(--amber),var(--muscle));border-radius:5px;transition:width .5s;}
+.bosscard{display:flex;gap:14px;align-items:center;width:100%;text-align:left;cursor:pointer;color:var(--ink);font:inherit;border-color:var(--amber);background:var(--amber-soft);}
+.bosscard .ico{font-size:32px;}
+.bosscard .bt{display:flex;flex-direction:column;gap:2px;}
+.section-h{font-size:12px;letter-spacing:1.6px;text-transform:uppercase;color:var(--dim);margin:20px 2px 10px;font-weight:600;}
+.grp{margin-bottom:16px;}
+.grph{display:flex;justify-content:space-between;align-items:baseline;margin:0 2px 7px;font-size:14px;font-weight:700;}
+.grph .lnk{font-size:12px;font-weight:500;}
+.topic{display:block;width:100%;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:8px;color:var(--ink);font:inherit;cursor:pointer;}
+.topic:active{transform:translateY(1px);}
+.tname{display:flex;justify-content:space-between;align-items:baseline;font-size:15px;font-weight:600;margin-bottom:9px;}
+.tcount{font-size:12px;color:var(--dim);font-weight:500;}
+.dots{display:flex;flex-wrap:wrap;gap:4px;}
+.dots .d{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--line);box-sizing:border-box;}
+.dots .d.g{background:var(--green);border-color:var(--green);}
+.dots .d.a{background:var(--amber);border-color:var(--amber);}
+.dots .d.r{background:var(--red);border-color:var(--red);}
+.btn.opt.sel{border-color:var(--muscle);background:var(--muscle-soft);}
+.btn.missed{border-color:var(--amber);background:var(--amber-soft);}
+.why.amb{border-left-color:var(--amber);background:var(--amber-soft);}
+.xpgain{float:right;color:var(--amber);font-weight:700;}
+.combo{color:var(--muscle);font-weight:700;}
+.qsub{font-weight:400;font-size:15px;}
+.qtag{display:inline-block;font-size:11px;font-weight:600;color:var(--muscle);background:var(--muscle-soft);border-radius:5px;padding:2px 8px;margin-top:4px;}
+.figbox.qfig{height:min(40vh,330px);margin-bottom:10px;}
+.endcard{text-align:center;}
+.bigscore{font-family:Georgia,serif;font-size:46px;font-weight:700;margin-top:6px;}
+.xpbig{font-size:20px;font-weight:700;color:var(--amber);margin-top:8px;}
+.streakbig{font-size:18px;font-weight:700;margin-top:8px;}
+.bossres{font-size:16px;font-weight:700;margin-top:10px;}
+.bossres.win{color:var(--green);font-size:20px;}
+.enddots{margin-top:14px;display:flex;justify-content:center;}
+.enddots .dots{justify-content:center;}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:8px;margin-top:6px;}
+.bdg{border:1px solid var(--line);border-radius:10px;padding:9px 10px;font-size:13px;}
+.bdg b{display:inline;}.bdg .mini{display:block;margin-top:2px;}
+.bdg.off{opacity:.45;}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:11px 18px;border-radius:22px;font-size:14px;z-index:50;box-shadow:0 6px 20px rgba(0,0,0,.25);transition:opacity .4s,transform .4s;max-width:90vw;text-align:center;}
+.toast.out{opacity:0;transform:translateX(-50%) translateY(10px);}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:60;}
+.pop{display:inline-block;animation:pop .35s ease-out;}
+@keyframes pop{0%{transform:scale(.6)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
 </style>
 </head>
 <body>
@@ -422,6 +471,148 @@ const JOINTS=[
 {n:"Hip",t:1},{n:"Knee",t:1},{n:"Ankle",t:1},
 {n:"Sternoclavicular",t:3},{n:"Acromioclavicular",t:3},{n:"Glenohumeral",t:3},{n:"Elbow",t:3},{n:"Wrist",t:3}
 ];
+/* ================= DATA: MOVEMENTS (main movers / also assist / never-correct distractors) ================= */
+const MOVES=[
+{id:"hflex",t:1,m:"flex the hip",ms:["psoas","iliacus","recfem"],al:["tfl","sartorius","pectineus","adductors","gracilis"],dx:["glutemax","semimem","semitend","bicepsfem","piriformis","quadfem","gastroc","tibant"],opp:"hext"},
+{id:"hext",t:1,m:"extend the hip",ms:["glutemax","semimem","semitend","bicepsfem"],al:["adductors","glutemedmin","piriformis"],dx:["psoas","iliacus","recfem","tfl","sartorius","pectineus","vastus","tibant"],opp:"hflex"},
+{id:"habd",t:1,m:"abduct the hip",ms:["glutemedmin","tfl"],al:["sartorius","piriformis","glutemax"],dx:["adductors","gracilis","pectineus","semimem","semitend","vastus","tibant","soleus"],opp:"hadd"},
+{id:"hadd",t:1,m:"adduct the hip",ms:["adductors","gracilis","pectineus"],al:["glutemax","quadfem","obturators","semimem","semitend","psoas","iliacus"],dx:["glutemedmin","tfl","sartorius","piriformis","vastus","tibant","gastroc"],opp:"habd"},
+{id:"hlat",t:1,m:"laterally rotate the hip",ms:["glutemax","piriformis","obturators","gemelli","quadfem"],al:["sartorius","psoas","iliacus","glutemedmin","bicepsfem","adductors","pectineus"],dx:["tfl","vastus","recfem","tibant","gastroc","soleus","peroneals"],opp:"hmed"},
+{id:"hmed",t:1,m:"medially rotate the hip",ms:["tfl","glutemedmin"],al:["semimem","semitend","adductors","gracilis","pectineus"],dx:["piriformis","obturators","gemelli","quadfem","glutemax","sartorius","bicepsfem"],opp:"hlat"},
+{id:"kext",t:1,m:"extend the knee",ms:["vastus","recfem"],al:["tfl"],dx:["semimem","semitend","bicepsfem","gastroc","popliteus","sartorius","gracilis","plantaris"],opp:"kflex"},
+{id:"kflex",t:1,m:"flex the knee",ms:["semimem","semitend","bicepsfem"],al:["gastroc","sartorius","gracilis","popliteus","plantaris"],dx:["vastus","recfem","tibant","soleus","peroneals","tibpost","glutemax"],opp:"kext"},
+{id:"kunlock",t:1,m:"\u201cunlock\u201d the fully extended knee",ms:["popliteus"],al:[],dx:["plantaris","bicepsfem","vastus","gastroc","sartorius"]},
+{id:"adf",t:1,m:"dorsiflex the ankle",ms:["tibant"],al:[],dx:["gastroc","soleus","tibpost","peroneals","fdl","fhl","plantaris"],opp:"apf"},
+{id:"apf",t:1,m:"plantarflex the ankle",ms:["gastroc","soleus"],al:["plantaris","tibpost","peroneals","fdl","fhl"],dx:["tibant","vastus","recfem","popliteus","semimem","sartorius"],opp:"adf"},
+{id:"finv",t:1,m:"invert the foot",ms:["tibant","tibpost"],al:["fdl","fhl","gastroc","soleus"],dx:["peroneals","vastus","popliteus","sartorius","plantaris"],opp:"fev"},
+{id:"fev",t:1,m:"evert the foot",ms:["peroneals"],al:[],dx:["tibant","tibpost","fdl","fhl","gastroc","soleus","popliteus"],opp:"finv"},
+{id:"bigtoe",t:1,m:"flex the big toe",ms:["fhl"],al:[],dx:["fdl","tibpost","peroneals","tibant","plantaris"]},
+{id:"toes",t:1,m:"flex toes 2 to 5",ms:["fdl"],al:[],dx:["fhl","tibpost","peroneals","tibant","soleus"]},
+{id:"tflex",t:2,m:"flex the trunk",ms:["rectusabd","obliques"],al:["psoas","iliacus"],dx:["erectorspinae","multifidus","ql","traps","lats","rhomboids","levscap"],opp:"text"},
+{id:"text",t:2,m:"extend the spine",ms:["erectorspinae","multifidus"],al:["ql","lats"],dx:["rectusabd","obliques","scm","pecmajor","serratusant","diaphragm","pecminor"],opp:"tflex"},
+{id:"tlat",t:2,m:"laterally flex the trunk",ms:["ql","obliques","erectorspinae"],al:["rectusabd","multifidus","psoas","lats"],dx:["diaphragm","pecminor","subclavius","rhomboids","scm","levscap"]},
+{id:"trot",t:2,m:"rotate the trunk",ms:["obliques"],al:["multifidus","erectorspinae"],dx:["rectusabd","ql","diaphragm","pecminor","levscap","subclavius"]},
+{id:"nflex",t:2,m:"flex the neck",ms:["scm"],al:["scalenes"],dx:["traps","levscap","erectorspinae","rhomboids","multifidus"]},
+{id:"nlat",t:2,m:"laterally flex the neck",ms:["scm","scalenes","levscap"],al:["traps","erectorspinae","multifidus"],dx:["rhomboids","pecminor","serratusant","lats","subclavius","rectusabd"]},
+{id:"insp",t:2,m:"breathe in (inspiration)",ms:["diaphragm","intercostals"],al:["scalenes","scm","pecminor","serratusant","ql","pecmajor"],dx:["rectusabd","obliques","tva","multifidus","rhomboids"],opp:"exp"},
+{id:"exp",t:2,m:"force breathing out (forced expiration)",ms:["rectusabd","obliques","tva","intercostals"],al:["ql","lats"],dx:["diaphragm","scalenes","scm","pecminor","levscap"],opp:"insp"},
+{id:"selev",t:2,m:"elevate the scapula",ms:["traps","levscap"],al:["rhomboids"],dx:["pecminor","subclavius","lats","rectusabd"],opp:"sdep"},
+{id:"sdep",t:2,m:"depress the scapula",ms:["traps","pecminor"],al:["lats","subclavius","serratusant","pecmajor"],dx:["levscap","rhomboids","scalenes","scm"],opp:"selev"},
+{id:"sret",t:2,m:"retract the scapula",ms:["traps","rhomboids"],al:["lats"],dx:["serratusant","pecminor","pecmajor","subclavius","scalenes"],opp:"spro"},
+{id:"spro",t:2,m:"protract the scapula",ms:["serratusant","pecminor"],al:["pecmajor"],dx:["rhomboids","traps","levscap","lats"],opp:"sret"},
+{id:"sup",t:2,m:"upwardly rotate the scapula",ms:["traps","serratusant"],al:[],dx:["rhomboids","levscap","pecminor","lats"],opp:"sdown"},
+{id:"sdown",t:2,m:"downwardly rotate the scapula",ms:["rhomboids","levscap","pecminor"],al:["lats"],dx:["traps","serratusant","subclavius","scm"],opp:"sup"},
+{id:"shflex",t:3,m:"flex the shoulder",ms:["deltoid","pecmajor","coracobrachialis"],al:["bicepsbrachii","supraspinatus"],dx:["lats","teresmajor","triceps","infraspinatus","teresminor","anconeus"],opp:"shext"},
+{id:"shext",t:3,m:"extend the shoulder",ms:["lats","teresmajor","deltoid"],al:["triceps","pecmajor","teresminor","infraspinatus"],dx:["coracobrachialis","bicepsbrachii","supraspinatus","brachialis","brachioradialis"],opp:"shflex"},
+{id:"shabd",t:3,m:"abduct the shoulder",ms:["deltoid","supraspinatus"],al:["bicepsbrachii","infraspinatus","serratusant","traps"],dx:["lats","teresmajor","pecmajor","coracobrachialis","triceps"],opp:"shadd"},
+{id:"shadd",t:3,m:"adduct the shoulder",ms:["pecmajor","lats","teresmajor"],al:["coracobrachialis","triceps","teresminor","infraspinatus"],dx:["supraspinatus","brachialis","brachioradialis","anconeus"],opp:"shabd"},
+{id:"shmed",t:3,m:"medially rotate the shoulder",ms:["subscapularis","pecmajor","lats","teresmajor"],al:["deltoid","coracobrachialis"],dx:["infraspinatus","teresminor","brachialis","triceps","anconeus"],opp:"shlat"},
+{id:"shlat",t:3,m:"laterally rotate the shoulder",ms:["infraspinatus","teresminor"],al:["deltoid","supraspinatus"],dx:["subscapularis","pecmajor","lats","teresmajor","coracobrachialis"],opp:"shmed"},
+{id:"eflex",t:3,m:"flex the elbow",ms:["bicepsbrachii","brachialis","brachioradialis"],al:["wristflexors","wristextensors"],dx:["triceps","anconeus","deltoid","coracobrachialis","teresmajor"],opp:"eext"},
+{id:"eext",t:3,m:"extend the elbow",ms:["triceps","anconeus"],al:[],dx:["bicepsbrachii","brachialis","brachioradialis","coracobrachialis","deltoid"],opp:"eflex"},
+{id:"supin",t:3,m:"powerfully supinate the forearm",ms:["bicepsbrachii"],al:["brachioradialis"],dx:["triceps","anconeus","brachialis","coracobrachialis"]},
+{id:"wflex",t:3,m:"flex the wrist",ms:["wristflexors"],al:[],dx:["wristextensors","brachioradialis","anconeus","triceps"],opp:"wext"},
+{id:"wext",t:3,m:"extend the wrist",ms:["wristextensors"],al:[],dx:["wristflexors","brachialis","bicepsbrachii","anconeus"],opp:"wflex"}
+];
+/* ================= DATA: CONTRAINDICATIONS ================= */
+const CI_OPTS=["Treat as normal","Treat, but adapt","Refer before treating","Don\u2019t treat today"];
+const CONTRA=[
+{n:"Post-marathon calves",s:"Fit runner, sore calves three days after a marathon, otherwise well.",a:0,w:"Normal post-event soreness with no red flags."},
+{n:"Nervous first-timer",s:"First ever massage, a bit nervous, no medical history.",a:0,w:"Nerves aren\u2019t a contraindication. Explain what you\u2019ll do and check in on pressure."},
+{n:"Stiff after a long drive",s:"Tight hamstrings and a stiff lower back after a long drive. No other symptoms.",a:0,w:"Ordinary muscular stiffness, no red flags."},
+{n:"Fever",s:"Temperature of 38.5\u00b0C and aching all over.",a:3,w:"A fever means a systemic infection. Massage can make it worse and spread it to you. Rebook."},
+{n:"Alcohol",s:"Had two pints at lunch before the appointment.",a:3,w:"Alcohol dulls feedback on pressure and makes consent unreliable. Rebook."},
+{n:"Stomach bug",s:"Sickness and diarrhoea yesterday.",a:3,w:"Likely infectious. Rebook for at least 48 hours after their last symptoms."},
+{n:"Spreading rash",s:"A widespread itchy rash that might be contagious.",a:3,w:"Possible contagious skin condition. Don\u2019t treat; suggest their GP or pharmacist."},
+{n:"Hot, swollen calf",s:"Hot, swollen, red, painful calf after a long-haul flight.",a:2,w:"Classic signs of a possible DVT. Never massage it: same-day medical assessment."},
+{n:"Saddle numbness",s:"Back pain with numbness around the saddle area and new bladder problems.",a:2,w:"Red flags for cauda equina syndrome, a medical emergency: A&E now."},
+{n:"Unexplained lump",s:"Noticed an unexplained lump in the thigh last week.",a:2,w:"Undiagnosed lumps need a GP check before you work on or near them."},
+{n:"Chemotherapy",s:"Currently having chemotherapy for cancer.",a:2,w:"Get medical consent first; treatment usually needs adapting by someone trained in oncology massage."},
+{n:"Untreated high BP",s:"Very high blood pressure reading today and not yet seen a doctor about it.",a:2,w:"Uncontrolled hypertension needs medical review before massage."},
+{n:"Varicose veins",s:"Varicose veins on the back of the left calf.",a:1,w:"Local contraindication: no pressure over the veins. Treat the rest."},
+{n:"Fresh ankle sprain",s:"Rolled an ankle yesterday. It\u2019s swollen and bruised.",a:1,w:"An acute injury is a local contraindication for the first few days. Work around it, not on it."},
+{n:"Dead leg",s:"A big bruise on the thigh from a knock two days ago.",a:1,w:"Avoid it: deep work on a fresh contusion risks myositis ossificans."},
+{n:"Athlete\u2019s foot",s:"Athlete\u2019s foot between the toes.",a:1,w:"Contagious fungal infection: avoid the feet, tight hygiene, treat the rest."},
+{n:"Open graze",s:"An open, weeping graze on the knee.",a:1,w:"Cover it and avoid the area. Treat the rest."},
+{n:"Sunburn",s:"Sunburn across the shoulders.",a:1,w:"Avoid the burnt skin; treat elsewhere."},
+{n:"Diabetes",s:"Type 1 diabetes, well managed.",a:1,w:"Treat with care: check skin sensation, avoid recent injection sites, have something sugary to hand."},
+{n:"Osteoporosis",s:"Diagnosed with osteoporosis last year.",a:1,w:"Lighter pressure; no forceful techniques or heavy joint loading."}
+];
+/* ================= DATA: INJURIES (q, answer, distractors, why) ================= */
+const INJ=[
+{n:"Inversion sprain",q:"A footballer rolls his ankle over (inversion). Which ligament is most commonly sprained?",a:"Anterior talofibular ligament",d:["Deltoid ligament","Calcaneofibular ligament","Posterior talofibular ligament"],w:"The ATFL is the weakest lateral ankle ligament and usually the first to go."},
+{n:"Morning heel pain",q:"Heel pain worst for the first few steps in the morning, easing as you move about. Most likely?",a:"Plantar fasciitis",d:["Achilles tendinopathy","Peroneal tendinopathy","Lateral ankle sprain"],w:"First-step heel pain is the classic sign of plantar fasciitis (plantar heel pain)."},
+{n:"Achilles tendon",q:"Which muscles join to form the Achilles (calcaneal) tendon?",a:"Gastrocnemius and soleus",d:["Tibialis posterior and flexor digitorum longus","Peroneus longus and brevis","Tibialis anterior and soleus"],w:"Gastrocnemius and soleus share the Achilles tendon to the calcaneus."},
+{n:"Shin splints",q:"Pain along the lower inside border of the tibia in a runner who has just upped their mileage. Most likely?",a:"Medial tibial stress syndrome (shin splints)",d:["Achilles tendinopathy","Patellar tendinopathy","Iliotibial band syndrome"],w:"Diffuse pain along the medial tibial border after a training jump is typical MTSS."},
+{n:"Stress fracture flag",q:"A runner\u2019s shin pain comes with pinpoint bony tenderness that aches at night. What does that suggest?",a:"Possible stress fracture: refer",d:["Tight calves: treat as normal","Normal training soreness","Muscle cramp"],w:"Focal bony tenderness and night pain are red flags for a stress fracture."},
+{n:"ITB syndrome",q:"Lateral knee pain in a distance runner, worse downhill, tender just above the outside of the knee. Most likely?",a:"Iliotibial band syndrome",d:["Patellar tendinopathy","Medial collateral ligament sprain","Medial meniscus tear"],w:"Classic ITB syndrome, where the band crosses the lateral femoral epicondyle."},
+{n:"Jumper\u2019s knee",q:"Pain just below the kneecap in a basketball player who jumps a lot. Most likely?",a:"Patellar tendinopathy",d:["Iliotibial band syndrome","Hamstring strain","Medial collateral ligament sprain"],w:"Repeated jumping overloads the patellar tendon: \u201cjumper\u2019s knee\u201d."},
+{n:"Valgus knee",q:"A tackle forces the knee inwards (valgus) on a planted foot. Which ligament is most at risk?",a:"Medial collateral ligament",d:["Lateral collateral ligament","Posterior cruciate ligament","Anterior talofibular ligament"],w:"A valgus force stretches the inside of the knee, loading the MCL."},
+{n:"Locking knee",q:"Twisting on a bent, weight-bearing knee, then clicking, locking and swelling the next day. Most likely?",a:"Meniscus tear: refer",d:["Hamstring strain","Iliotibial band syndrome","Quadriceps contusion"],w:"Twisting under load plus locking suggests a meniscal tear."},
+{n:"Pes anserinus",q:"Which three tendons insert at the pes anserinus?",a:"Sartorius, gracilis, semitendinosus",d:["Sartorius, gracilis, semimembranosus","Gracilis, semitendinosus, biceps femoris","Sartorius, rectus femoris, gracilis"],w:"\u201cSay Grace before Tea\u201d: Sartorius, Gracilis, semiTendinosus."},
+{n:"Hamstring strain",q:"A sprinter feels a sudden sharp pain at the back of the thigh mid-stride. Which hamstring is most often strained?",a:"Biceps femoris (long head)",d:["Semitendinosus","Semimembranosus","Adductor magnus"],w:"The long head of biceps femoris is the classic sprinting strain."},
+{n:"Groin strain",q:"A sudden groin strain while kicking or changing direction most often involves which muscle?",a:"Adductor longus",d:["Gracilis","Pectineus","Sartorius"],w:"Adductor longus is the most commonly strained groin muscle."},
+{n:"Dead leg",q:"Why avoid deep massage over a fresh quadriceps contusion (dead leg)?",a:"Risk of myositis ossificans",d:["It can spread infection","It causes cramp","It weakens the tendon"],w:"Working a fresh bleed in the muscle can trigger bone to form within it."},
+{n:"Piriformis",q:"Deep buttock pain with tingling down the back of the leg, worse sitting. Which muscle is classically linked to irritating the sciatic nerve?",a:"Piriformis",d:["Gluteus medius","Quadratus lumborum","Iliacus"],w:"The sciatic nerve runs right by (sometimes through) piriformis."},
+{n:"Cauda equina",q:"Low back pain with numbness around the saddle area and changes in bladder control. What do you do?",a:"Send to A&E immediately",d:["Treat the erector spinae","Ice and rest for a week","MET for quadratus lumborum"],w:"Red flags for cauda equina syndrome, a surgical emergency."},
+{n:"Low back pain advice",q:"Simple, non-specific low back pain with no red flags. Best general advice?",a:"Stay active within comfort",d:["Strict bed rest","Avoid all exercise for six weeks","Wear a back brace at all times"],w:"Keep active and carry on with normal activities as far as possible."},
+{n:"Impingement",q:"Which rotator cuff tendon is most often irritated in shoulder impingement?",a:"Supraspinatus",d:["Infraspinatus","Teres minor","Subscapularis"],w:"Supraspinatus runs under the acromion, where it gets pinched."},
+{n:"Tennis elbow",q:"Pain on the outside of the elbow, worse gripping a racket or a kettle. Most likely?",a:"Lateral epicondylalgia (tennis elbow)",d:["Medial epicondylalgia (golfer\u2019s elbow)","Olecranon bursitis","Biceps tendinopathy"],w:"Overload of the common extensor origin at the lateral epicondyle."},
+{n:"Golfer\u2019s elbow",q:"Golfer\u2019s elbow involves which tendon origin?",a:"Common flexor origin, medial epicondyle",d:["Common extensor origin, lateral epicondyle","Triceps insertion, olecranon","Biceps insertion, radial tuberosity"],w:"Medial elbow pain from overload of the wrist flexors\u2019 common origin."},
+{n:"Lesser tubercle",q:"Which rotator cuff muscle is the only one attaching to the lesser tubercle?",a:"Subscapularis",d:["Supraspinatus","Infraspinatus","Teres minor"],w:"The other three attach to the greater tubercle."},
+{n:"PEACE: the A",q:"In PEACE & LOVE acute injury management, what does the A in PEACE stand for?",a:"Avoid anti-inflammatories",d:["Apply heat","Avoid all movement","Assess with massage"],w:"PEACE: Protect, Elevate, Avoid anti-inflammatories, Compress, Educate."},
+{n:"Acute injury",q:"Deep massage directly over a fresh soft tissue injury in the first few days is...",a:"A local contraindication: work around it",d:["The best time to break down scar tissue","Fine if you use more oil","Recommended to reduce swelling"],w:"Leave the acute site alone while inflammation settles."},
+{n:"Healing phases",q:"Which healing phase lays down new, disorganised collagen before it remodels along lines of stress?",a:"Proliferation (repair)",d:["Inflammation","Remodelling","Degeneration"],w:"Inflammation, then proliferation (new collagen), then remodelling (realignment)."}
+];
+/* ================= DATA: TECHNIQUES ================= */
+const TECH=[
+{n:"STR sequence",q:"Soft tissue release (STR): what\u2019s the basic sequence?",a:"Shorten the muscle, lock it, then lengthen it",d:["Lengthen the muscle, then lock it","Contract, relax, then stretch","Friction across the fibres, then stretch"],w:"Shortened position, apply the lock, then lengthen while the lock holds."},
+{n:"Active STR",q:"In active STR, who moves the limb to lengthen the muscle?",a:"The client",d:["The therapist","Nobody: it\u2019s a static hold","A second therapist"],w:"Passive: therapist moves it. Active: client moves it. Weight-bearing: body weight does it."},
+{n:"Weight-bearing STR",q:"Which form of STR uses the client\u2019s own body weight, such as a lunge?",a:"Weight-bearing STR",d:["Passive STR","Active-assisted STR","Positional release"],w:"Done in a functional position like standing or lunging."},
+{n:"MET: PIR",q:"MET with post-isometric relaxation (PIR): which muscle contracts?",a:"The target muscle (the one being stretched)",d:["Its antagonist","Both at once","Neither: it\u2019s passive"],w:"The target contracts isometrically, relaxes, then is taken to a new barrier."},
+{n:"MET: RI",q:"MET with reciprocal inhibition (RI): which muscle contracts?",a:"The antagonist of the target muscle",d:["The target muscle itself","A muscle on the other limb","None"],w:"Contracting the antagonist relaxes the target: handy when the target is too sore to contract."},
+{n:"MET effort",q:"How hard does the client usually contract during MET?",a:"Lightly: around 10\u201320% of maximum",d:["About 50%","Maximal effort","No contraction at all"],w:"A light contraction is enough and keeps it controlled."},
+{n:"MET hold",q:"Roughly how long is the isometric contraction held in MET?",a:"About 5\u201310 seconds",d:["1 second","60 seconds","3 minutes"],w:"A short hold of around 5\u201310 seconds is typical."},
+{n:"New barrier",q:"After the MET contraction and relaxation, what does the therapist do?",a:"Gently take the muscle to its new barrier",d:["Return it to the start position","Apply transverse frictions","Ask for a maximal contraction"],w:"Use the relaxation to take up the new range, then repeat."},
+{n:"NMT target",q:"Neuromuscular technique (NMT) mainly targets...",a:"Trigger points: tender taut spots that can refer pain",d:["Joint capsules","Bone surfaces","The skin only"],w:"Sustained, specific pressure on trigger points and taut bands."},
+{n:"Ischaemic compression",q:"Holding sustained pressure on a trigger point until it eases is called...",a:"Ischaemic compression",d:["Effleurage","Tapotement","Transverse friction"],w:"Also called trigger point pressure release."},
+{n:"Position of ease",q:"In positional release, the tender area is placed into...",a:"A position of ease, where the tenderness reduces",d:["A stretch at end of range","A forceful contraction","Rapid oscillation"],w:"Find the tender point, move into the position where it eases most, and hold."},
+{n:"Positional release hold",q:"How long is the position of ease typically held?",a:"About 90 seconds",d:["About 5 seconds","About 10 minutes","Until the client falls asleep"],w:"Around 90 seconds, then return slowly and passively."},
+{n:"Frictions",q:"Deep transverse frictions are applied...",a:"Across the fibres of a tendon or ligament",d:["Along the fibres with lots of oil","In circles over the whole muscle belly","With a loose fist over large areas"],w:"Short, deep strokes across the fibres, usually without oil."},
+{n:"When not to friction",q:"When should you not use deep transverse frictions?",a:"Over an acute, inflamed injury",d:["On a chronic tendinopathy","On a healed ligament","On adhesions"],w:"Frictions aggravate acute inflammation; keep them for later-stage problems."},
+{n:"Connective tissue",q:"Connective tissue (myofascial) techniques are usually done...",a:"Slowly, with little or no oil",d:["Fast, with plenty of oil","With vibration only","Only over bony points"],w:"Minimal lubricant lets your hands engage and move the fascia."},
+{n:"Effleurage",q:"Effleurage at the start of a treatment mainly...",a:"Warms the tissue and lets you assess it",d:["Breaks down scar tissue","Releases trigger points","Stretches the joint capsule"],w:"Long gliding strokes warm the tissue and let you feel what\u2019s there."},
+{n:"Petrissage",q:"Kneading, wringing and picking up are all forms of...",a:"Petrissage",d:["Effleurage","Tapotement","Frictions"],w:"Petrissage lifts, squeezes and kneads."},
+{n:"Pre-event",q:"A pre-event massage should be...",a:"Brisk and short, with no deep work",d:["Slow and deep with frictions","An hour long","Focused on trigger points"],w:"Warm up and prepare; never leave them sore before competing."},
+{n:"Post-event",q:"Straight after an event, massage should be...",a:"Light and flushing, avoiding deep work",d:["Deep frictions on sore spots","Vigorous tapotement","Long trigger point holds"],w:"Tissue is fatigued and may be micro-damaged, so keep it light."},
+{n:"Tapotement",q:"Hacking and cupping (tapotement) are best suited to...",a:"Stimulating before an event",d:["Calming a post-event athlete","Treating an acute injury","Releasing trigger points"],w:"Tapotement is stimulating, which suits pre-event work."}
+];
+/* ================= DATA: SOAP sorting ================= */
+const SOAP_OPTS=["S \u00b7 Subjective","O \u00b7 Objective","A \u00b7 Assessment","P \u00b7 Plan"];
+const SOAP_WHY=["Subjective: what the client tells you (symptoms, history, goals, pain they report).","Objective: what you observe, measure or test (posture, palpation, range, strength).","Assessment: your interpretation of the findings.","Plan: treatment, advice, homework and follow-up."];
+const SOAP=[
+["Says the back of her heel aches for the first few minutes of every run.",0],
+["Rates the pain 6/10 when running downhill.",0],
+["Tender to touch 3 cm above the heel; calf length reduced on the left.",1],
+["Findings consistent with Achilles overload from a jump in mileage.",2],
+["Calf STR and soleus MET today; heel raises daily; review in one week.",3],
+["Neck stiffness that builds through the week from long hours at a laptop.",0],
+["Head sits forward; upper trapezius and levator scapulae tight and tender.",1],
+["Postural neck tension; no neurological signs.",2],
+["NMT to upper trapezius; advice on screen height; recheck in two weeks.",3],
+["Felt a twinge at the back of the thigh sprinting last month.",0],
+["Straight leg raise: 70\u00b0 right, 85\u00b0 left.",1],
+["Healing grade 1 hamstring strain, now remodelling.",2],
+["Progressive hamstring loading and MET; graded return to sprinting.",3],
+["Wants to complete a half marathon in April.",0],
+["Hip abduction strength reduced on the right.",1],
+["Weak right gluteus medius likely contributing to knee pain.",2],
+["Glute med strengthening three times a week; reassess next visit.",3],
+["Skin warm and slightly swollen over the outside of the knee.",1],
+["Reports sleeping badly since the pain started.",0],
+["Refer to GP if no improvement in three weeks.",3]
+].map(([t,a])=>({n:"SOAP: "+(t.length>34?t.slice(0,34)+"\u2026":t),t:t,a:a}));
+
 /* ================= APP ================= */
 const TESTS=[
  {n:1,name:"Lower Limb",date:"2026-12-12",weekend:"12/13 Dec 2026",regions:["Anterior Hip","Posterior Hip","Anterior Leg","Posterior Leg"]},
@@ -555,41 +746,6 @@ function learnOverlay(V,idxs){
  V.ov.innerHTML=o;
 }
 
-/* ================= HOME ================= */
-window.home=function(){
- const next=TESTS.find(t=>daysUntil(t.date)>=0)||TESTS[2];
- const dd=daysUntil(next.date);
- let rows=TESTS.map(t=>{
-   const d=daysUntil(t.date);
-   const due=d<0?"done":(d+" days");
-   return '<div class="testrow" onclick="testMenu('+t.n+')"><div class="n">'+t.n+'</div>'
-    +'<div class="t"><b>Anatomy Test '+t.n+' · '+t.name+'</b><div class="sub">'+t.regions.join(" · ")+'</div></div>'
-    +'<div class="due'+(d>=0&&d<=21?' soon':'')+'">'+t.weekend+'<br>'+due+'</div></div>';
- }).join("");
- const acc=st.totals.n?Math.round(100*st.totals.r/st.totals.n):null;
- h('<div class="card"><div class="fig">Next up</div>'
-  +'<h2 class="plate">Test '+next.n+' · '+next.name+(dd>=0?' <span style="color:var(--muscle)">in '+dd+' days</span>':'')+'</h2>'
-  +'<button class="btn primary" onclick="startQuiz('+next.n+')">Quick quiz · Test '+next.n+'</button>'
-  +'<div class="btnrow"><button class="btn" onclick="learnMenu('+next.n+')">Learn</button>'
-  +'<button class="btn" onclick="labelMenu('+next.n+')">Label the plate</button></div></div>'
-  +'<div class="card"><div class="fig">The three anatomy tests</div>'+rows+'</div>'
-  +'<div class="card"><div class="fig">Everything else</div>'
-  +'<button class="btn primary" id="installbtn" style="display:'+(deferredInstall?'block':'none')+'" onclick="installApp()">Install as an app</button>'
-  +'<button class="btn" onclick="browse()">Full muscle &amp; bone reference</button>'
-  +'<button class="btn" onclick="startQuiz(0)">Mixed quiz · all regions</button>'
-  +'<button class="btn" onclick="statsView()">Progress'+(acc!==null?' · '+acc+'% overall':'')+'</button></div>'
-  +'<p class="mini" style="padding:0 2px">Orange-tier muscles need attachments and actions in detail; blue-tier need general location and actions only, exactly as the OSSM sheet splits them. Tap any test to drill just that region.</p>');
-};
-window.testMenu=function(n){
- const t=TESTS[n-1];
- h('<div class="topnav"><button class="lnk" onclick="home()">&larr; Home</button><span>'+t.weekend+'</span></div>'
-  +'<h2 class="plate">Test '+n+' · '+t.name+'</h2>'
-  +'<div class="card">'
-  +'<button class="btn primary" onclick="startQuiz('+n+')">Quiz me</button>'
-  +'<button class="btn" onclick="learnMenu('+n+')">Learn (flashcards)</button>'
-  +'<button class="btn" onclick="labelMenu('+n+')">Label the plate</button>'
-  +'<button class="btn ghost" onclick="browse('+n+')">Read the reference</button><button class="btn ghost" onclick="credits()">About &amp; credits</button></div>');
-};
 /* ================= LEARN (flashcards) ================= */
 let deck=[],deckTotal=0,deckDone=0,flipped=false;
 window.learnMenu=function(n){
@@ -641,87 +797,6 @@ window.startLearnBones=function(n){
   a:JOINTS.filter(j=>j.t===n).length?"Joints for this test: "+JOINTS.filter(j=>j.t===n).map(j=>j.n).join(", ")+".":""}));
  deck=shuffle(items);deckTotal=deck.length;deckDone=0;renderCard("Bones · Test "+n);
 };
-/* ================= QUIZ ================= */
-let qz={qs:[],i:0,right:0,picked:null};
-function mkQ(correctText,optTexts,prompt,why,itemId){
- const opts=shuffle([correctText].concat(optTexts));
- return {prompt,opts,correct:opts.indexOf(correctText),why,itemId};
-}
-function distinct(arr,notEq,n){const out=[];for(const x of shuffle(arr)){if(x!==notEq&&!out.includes(x))out.push(x);if(out.length===n)break;}return out;}
-function buildQuiz(testN){
- const ms=MUSCLES.filter(m=>!testN||m.test===testN);
- const bs=BONES.filter(b=>!testN||b.test===testN);
- const qs=[];
- const weakFirst=shuffle(ms).sort((a,b)=>(isWeak(b.id)?1:0)-(isWeak(a.id)?1:0));
- for(const m of weakFirst){
-  const peers=ms.filter(x=>x.id!==m.id);
-  const names=peers.map(p=>p.name);
-  if(m.tier==="detail"){
-   const kind=["o","i","which","id"][Math.floor(Math.random()*4)];
-   if(kind==="o"){
-    const d=distinct(peers.filter(p=>p.tier==="detail").map(p=>p.o),m.o,3);
-    if(d.length===3)qs.push(mkQ(m.o,d,"Where does <b>"+m.name+"</b> originate?","Origin: "+m.o+" · Insertion: "+m.i,m.id));
-   }else if(kind==="i"){
-    const d=distinct(peers.filter(p=>p.tier==="detail").map(p=>p.i),m.i,3);
-    if(d.length===3)qs.push(mkQ(m.i,d,"Where does <b>"+m.name+"</b> insert?","Origin: "+m.o+" · Insertion: "+m.i,m.id));
-   }else if(kind==="which"){
-    const d=distinct(names,m.name,3);
-    if(d.length===3)qs.push(mkQ(m.name,d,"Which muscle? <b>Actions:</b> "+m.a,m.name+" - origin: "+m.o+" Insertion: "+m.i,m.id));
-   }else{
-    const d=distinct(names,m.name,3);
-    if(d.length===3)qs.push(mkQ(m.name,d,"Which muscle? <b>Origin:</b> "+m.o+" <b>Insertion:</b> "+m.i,"Actions: "+m.a,m.id));
-   }
-  }else{
-   const useLoc=Math.random()<0.5&&m.loc;
-   const d=distinct(names,m.name,3);
-   if(d.length===3)qs.push(mkQ(m.name,d,"Which muscle? "+(useLoc?"<b>Found:</b> "+m.loc:"<b>Actions:</b> "+m.a),(useLoc?"Actions: "+m.a:"Found: "+m.loc),m.id));
-  }
- }
- // bone questions
- const withProms=bs.filter(b=>b.proms.length);
- for(const b of shuffle(withProms)){
-  const prom=pick(b.proms,1)[0];
-  const d=distinct(bs.map(x=>x.bone),b.bone,3);
-  if(d.length===3)qs.push(mkQ(b.bone,d,"The <b>"+prom+"</b> is a feature of which bone?","The "+b.bone+"'s prominences: "+b.proms.join(", ")+".","bone-"+b.id));
-  const otherProms=withProms.filter(x=>x.id!==b.id).flatMap(x=>x.proms);
-  const prom2=pick(b.proms,1)[0];
-  const d2=distinct(otherProms,prom2,3);
-  if(d2.length===3)qs.push(mkQ(prom2,d2,"Which of these is found on the <b>"+b.bone+"</b>?","The "+b.bone+"'s prominences: "+b.proms.join(", ")+".","bone-"+b.id));
- }
- return pick(qs,10);
-}
-window.startQuiz=function(testN){
- qz={qs:buildQuiz(testN),i:0,right:0,picked:null,testN};
- if(!qz.qs.length){h('<div class="card">Not enough material for a quiz here yet.</div>');return;}
- renderQ();
-};
-function renderQ(){
- if(qz.i>=qz.qs.length){
-  const pct=Math.round(100*qz.right/qz.qs.length);
-  h('<div class="card"><div class="fig">Quiz complete</div>'
-   +'<h2 class="plate">'+qz.right+' / '+qz.qs.length+' · '+pct+'%</h2>'
-   +'<p class="mini">'+(pct>=80?"Test standard. Keep it ticking over.":pct>=60?"Getting there - weak spots will come round again.":"Early days - hit Learn mode for this region, then quiz again.")+'</p>'
-   +'<button class="btn primary" style="margin-top:12px" onclick="startQuiz('+(qz.testN||0)+')">Another round</button>'
-   +'<button class="btn" onclick="home()">Home</button></div>');return;
- }
- const q=qz.qs[qz.i]; qz.picked=null;
- h('<div class="topnav"><button class="lnk" onclick="home()">&larr; Quit</button><span>'+(qz.i+1)+' / '+qz.qs.length+'</span></div>'
-  +'<div class="bar"><i style="width:'+Math.round(100*qz.i/qz.qs.length)+'%"></i></div>'
-  +'<div class="qtext">'+q.prompt+'</div>'
-  +q.opts.map((o,i)=>'<button class="btn" id="opt'+i+'" onclick="answer('+i+')">'+esc(o)+'</button>').join("")
-  +'<div id="qwhy"></div>');
-}
-window.answer=function(i){
- if(qz.picked!==null)return; qz.picked=i;
- const q=qz.qs[qz.i]; const ok=i===q.correct;
- const r=irec(q.itemId); r.n++; if(ok)r.r++;
- st.totals.n++; if(ok){st.totals.r++;qz.right++;} save();
- q.opts.forEach((_,j)=>{const el=document.getElementById("opt"+j);el.disabled=true;
-  if(j===q.correct)el.classList.add("correct"); else if(j===i&&!ok)el.classList.add("wrong");});
- document.getElementById("qwhy").innerHTML='<div class="why'+(ok?'':' bad')+'">'+(ok?'':'<b>Not this time.</b> ')+q.why+'</div>'
-  +'<button class="btn primary" style="margin-top:10px" onclick="qnext()">Next</button>';
-};
-window.qnext=function(){qz.i++;renderQ();};
 /* ================= LABEL THE PLATE ================= */
 let lb=null,LV=null;
 window.labelMenu=function(n){
@@ -781,7 +856,7 @@ window.checkPin=function(){
  if(!given){inp.focus();return;}
  const ok=judge(given,e);
  lb.res[i]={ok:ok,given:given};
- const r=irec(pinId(e));r.n++;if(ok)r.r++;st.totals.n++;if(ok)st.totals.r++;save();
+ record(pinId(e),ok?'g':'r');gainXP(ok?5:0);
  showFb(i);quizOverlay(LV);
  if(ok){clearTimeout(lb.adv);lb.adv=setTimeout(nextPin,750);}
  if(Object.keys(lb.res).length===lb.pins)lbRefresh(false);
@@ -804,7 +879,7 @@ window.revealPin=function(){
  if(lb.active==null||lb.res[lb.active])return;
  const i=lb.active,e=lb.f.L[i];
  lb.res[i]={ok:false,given:"(revealed)"};
- const r=irec(pinId(e));r.n++;st.totals.n++;save();
+ record(pinId(e),'r');
  showFb(i);quizOverlay(LV);
  if(Object.keys(lb.res).length===lb.pins)lbRefresh(false);
 };
@@ -822,6 +897,7 @@ window.toggleWhole=function(){lb.whole=!lb.whole;lbRefresh(true);};
 function lbFinish(){
  const f=lb.f,right=Object.values(lb.res).filter(r=>r.ok).length;
  if(st.labelBest[f.id]==null||right>st.labelBest[f.id]){st.labelBest[f.id]=right;save();}
+ checkBadges();if(right===lb.pins)confetti();
  const misses=Object.keys(lb.res).map(Number).filter(i=>!lb.res[i].ok).sort((a,b)=>a-b);
  document.getElementById("lbdone").innerHTML='<div class="card" style="margin-top:12px"><h2 class="plate">'+right+' / '+lb.pins+'</h2>'
   +(misses.length?'<div class="fig" style="margin-bottom:4px">To revisit</div>'+misses.map(i=>'<div class="listline"><span>'+(i+1)+'. '+esc(lb.res[i].given)+'</span><b>'+esc(f.L[i].a)+'</b></div>').join(""):'<p>Clean sheet: the whole plate from memory.</p>')
@@ -904,26 +980,254 @@ window.browse=function(testN){
   +JOINTS.filter(j=>!testN||j.t===testN).map(j=>'<div class="listline"><span>'+j.n+'</span></div>').join("")+'</div>';
  h(out);
 };
-/* ================= STATS ================= */
+/* ================= GAME ENGINE ================= */
+st.xp=st.xp||0;st.streak=st.streak||{count:0,best:0,last:-9};st.boss=st.boss||{};st.badges=st.badges||{};st.bestCombo=st.bestCombo||0;
+function today(){return Math.floor((Date.now()-new Date().getTimezoneOffset()*60000)/86400000);}
+const BOX_DAYS=[0,1,2,4,8,16,32];
+function record(id,g){
+ const r=irec(id);r.n++;if(g==="g")r.r++;else if(g==="a")r.r+=0.5;
+ r.l=g;r.b=g==="g"?Math.min(6,(r.b||0)+1):(g==="a"?Math.max(1,r.b||1):0);r.d=today()+(g==="r"?0:BOX_DAYS[r.b]);
+ st.totals.n++;if(g==="g")st.totals.r++;save();
+}
+const LEVELS=["Fresh Hands","Knot Spotter","Trigger Hunter","Fascia Fixer","Origin Oracle","Insertion Ace","STR Specialist","MET Maestro","Clinic Ready","Soft Tissue Legend"];
+function need(L){return 150*L*(L+1)/2;}
+function lvl(xp){let L=0;while(L<LEVELS.length-1&&xp>=need(L+1))L++;return L;}
+function gainXP(n){if(!n)return;const b=lvl(st.xp);st.xp+=n;save();const a=lvl(st.xp);if(a>b){toast("\u2b50 Level up! <b>"+LEVELS[a]+"</b>");confetti();}}
+function toast(html){const t=document.createElement("div");t.className="toast";t.innerHTML=html;document.body.appendChild(t);setTimeout(()=>t.classList.add("out"),2600);setTimeout(()=>t.remove(),3200);}
+function buzz(g){try{if(navigator.vibrate)navigator.vibrate(g==="r"?[70]:[12]);}catch(e){}}
+function confetti(){
+ if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ const c=document.createElement("canvas");c.className="confetti";document.body.appendChild(c);
+ const x=c.getContext&&c.getContext("2d");if(!x){c.remove();return;}
+ const W=c.width=innerWidth,H=c.height=innerHeight,cols=["#8E3B2C","#3E6B45","#C99B4F","#31656D","#CB6A52"];
+ const P=Array.from({length:90},()=>({x:W/2,y:H*0.35,vx:(Math.random()-.5)*13,vy:-Math.random()*12-4,s:5+Math.random()*5,c:cols[Math.floor(Math.random()*5)],r:Math.random()*6}));
+ let t=0;(function f(){t++;x.clearRect(0,0,W,H);P.forEach(p=>{p.vy+=0.35;p.x+=p.vx;p.y+=p.vy;p.r+=0.2;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/2,p.s,p.s*0.6);x.restore();});if(t<110)requestAnimationFrame(f);else c.remove();})();
+}
+function pick1(a){return a[Math.floor(Math.random()*a.length)];}
+function opts4(correct,pool){const d=[];for(const x of shuffle(pool)){if(x&&x!==correct&&!d.includes(x))d.push(x);if(d.length===3)break;}if(d.length<3)return null;const o=shuffle([correct].concat(d));return {opts:o,correct:o.indexOf(correct)};}
+function Q(id,type,prompt,o,why,extra){if(!o)return null;return Object.assign({id:id,type:type,prompt:prompt,opts:o.opts,correct:o.correct,why:why},extra||{});}
+const MV={};MOVES.forEach(m=>MV[m.id]=m);
+/* ---- question generators ---- */
+function qFig(key){
+ const occ=FIGIDX[key];if(!occ)return null;
+ const o=pick1(occ),f=FIGB[o.f],e=f.L[o.i];
+ const kind=e.k==="m"?"m":"b",seen=new Set([norm(e.a)]),pool=[];
+ const add=x=>{if(x.k==="q"||pinId(x)===key)return;if((x.k==="m"?"m":"b")!==kind)return;const n=norm(x.a);if(seen.has(n))return;seen.add(n);pool.push(x.a);};
+ shuffle(f.L).forEach(add);
+ if(pool.length<3)shuffle(FIGS).forEach(g=>g.L.forEach(add));
+ const sheet=e.k==="m"&&norm(MB[e.r].name)!==norm(e.a)?" (on your sheet: "+MB[e.r].name+")":"";
+ return Q(key,"fig","Name the highlighted label",opts4(e.a,pool.slice(0,8)),"It\u2019s <b>"+esc(e.a)+"</b>"+esc(sheet)+".",{fig:f.id,idx:o.i});
+}
+function qMuscle(id){
+ const m=MB[id],same=MUSCLES.filter(x=>x.test===m.test&&x.id!==id);
+ const kinds=m.tier==="detail"?["o","i","acts","oi"]:["loc","acts"];
+ if(FIGIDX[id])kinds.push("fig","fig");
+ for(const k of shuffle(kinds)){let q=null;
+  if(k==="o")q=Q(id,"mcq","Where does <b>"+m.name+"</b> originate?",opts4(m.o,same.filter(x=>x.tier==="detail").map(x=>x.o)),"Origin: "+m.o+"<br>Insertion: "+m.i);
+  if(k==="i")q=Q(id,"mcq","Where does <b>"+m.name+"</b> insert?",opts4(m.i,same.filter(x=>x.tier==="detail").map(x=>x.i)),"Origin: "+m.o+"<br>Insertion: "+m.i);
+  if(k==="acts")q=Q(id,"mcq","Which muscle does this?<br><span class=\"qsub\">"+m.a+"</span>",opts4(m.name,same.filter(x=>x.a!==m.a).map(x=>x.name)),"<b>"+m.name+"</b>: "+(m.tier==="detail"?m.o+" to "+m.i:m.loc));
+  if(k==="oi")q=Q(id,"mcq","Which muscle runs from <b>"+m.o.replace(/\.$/,"")+"</b> to <b>"+m.i.replace(/\.$/,"")+"</b>?",opts4(m.name,same.map(x=>x.name)),"Actions: "+m.a);
+  if(k==="loc")q=Q(id,"mcq","Which muscle is this?<br><span class=\"qsub\">"+m.loc+"</span>",opts4(m.name,same.filter(x=>x.loc!==m.loc).map(x=>x.name)),"Actions: "+m.a);
+  if(k==="fig")q=qFig(id);
+  if(q)return q;}
+ return null;
+}
+function qBone(iid){
+ const b=BB[iid.slice(5)],proms=b.proms.filter(p=>!/^\d|joint/i.test(p)),kinds=[];
+ if(proms.length)kinds.push("of","on");if(FIGIDX[iid])kinds.push("fig","fig");
+ for(const k of shuffle(kinds)){let q=null;const p=proms.length?pick1(proms):null;
+  if(k==="of")q=Q(iid,"mcq","The <b>"+p+"</b> is a feature of which bone?",opts4(b.bone,BONES.filter(x=>x.id!==b.id&&!x.proms.includes(p)).map(x=>x.bone)),"<b>"+b.bone+"</b>: "+b.proms.join(", ")+".");
+  if(k==="on")q=Q(iid,"mcq","Which of these is found on the <b>"+b.bone+"</b>?",opts4(p,BONES.filter(x=>x.test===b.test&&x.id!==b.id).flatMap(x=>x.proms).filter(x=>!b.proms.includes(x)&&!/^\d|joint/i.test(x))),"<b>"+b.bone+"</b>: "+b.proms.join(", ")+".");
+  if(k==="fig")q=qFig(iid);
+  if(q)return q;}
+ return null;
+}
+const nm=x=>MB[x].name;
+function mvWhy(mv){return "Main movers: "+mv.ms.map(nm).join(", ")+"."+(mv.al.length?" Also assist: "+mv.al.map(nm).join(", ")+".":"");}
+function qMove(iid){
+ const mv=MV[iid.slice(3)];
+ if(mv.ms.length===1)return Q(iid,"mcq","Which muscle is the main mover to <b>"+mv.m+"</b>?",opts4(nm(mv.ms[0]),mv.dx.map(nm)),mvWhy(mv));
+ if(mv.opp&&Math.random()<0.3){
+  const op=MV[mv.opp],ag=pick1(mv.ms),bad=new Set(op.ms.concat(op.al));
+  const q=Q(iid,"mcq","<b>"+nm(ag)+"</b> helps to "+mv.m+". Which of these is an <b>antagonist</b> to that?",opts4(nm(pick1(op.ms)),mv.ms.concat(mv.dx).filter(x=>!bad.has(x)&&x!==ag).map(nm)),"Main movers to "+op.m+": "+op.ms.map(nm).join(", ")+".");
+  if(q)return q;}
+ const cs=shuffle(mv.ms).slice(0,4),opts=shuffle(cs.concat(shuffle(mv.dx).slice(0,6-cs.length)));
+ return {id:iid,type:"multi",prompt:"Tap <b>every</b> main mover used to "+mv.m+".<br><span class=\"qsub\">"+cs.length+" to find</span>",opts:opts.map(nm),cset:opts.map((x,i)=>cs.includes(x)?i:-1).filter(i=>i>=0),why:mvWhy(mv)};
+}
+function qContra(iid){const c=CONTRA[+iid.split("-")[1]];return {id:iid,type:"mcq",fixed:true,prompt:"<span class=\"qsub\">"+c.s+"</span><br>What do you do?",opts:CI_OPTS,correct:c.a,why:c.w};}
+function qPlain(src){return iid=>{const x=src[+iid.split("-")[1]];return Q(iid,"mcq",x.q,(()=>{const o=shuffle([x.a].concat(x.d));return {opts:o,correct:o.indexOf(x.a)};})(),x.w);};}
+function qSoap(iid){const s=SOAP[+iid.split("-")[1]];return {id:iid,type:"mcq",fixed:true,prompt:"Where does this go in the SOAP note?<br><span class=\"qsub\">\u201c"+s.t+"\u201d</span>",opts:SOAP_OPTS,correct:s.a,why:SOAP_WHY[s.a]};}
+/* ---- topics ---- */
+const TOPICS=[];
+[1,2,3].forEach(n=>{const tn=TESTS[n-1].name;
+ TOPICS.push({id:"m"+n,g:n,name:"Muscles",full:tn+" muscles",items:()=>MUSCLES.filter(m=>m.test===n).map(m=>m.id),gen:qMuscle});
+ TOPICS.push({id:"b"+n,g:n,name:"Bones & landmarks",full:tn+" bones",items:()=>BONES.filter(b=>b.test===n).map(b=>"bone-"+b.id),gen:qBone});
+ TOPICS.push({id:"mv"+n,g:n,name:"Movements",full:tn+" movements",items:()=>MOVES.filter(x=>x.t===n).map(x=>"mv-"+x.id),gen:qMove});});
+TOPICS.push({id:"ci",g:"c",name:"Contraindications",full:"Contraindications",items:()=>CONTRA.map((_,i)=>"ci-"+i),gen:qContra});
+TOPICS.push({id:"inj",g:"c",name:"Injuries & red flags",full:"Injuries",items:()=>INJ.map((_,i)=>"inj-"+i),gen:qPlain(INJ)});
+TOPICS.push({id:"tech",g:"c",name:"Techniques",full:"Techniques",items:()=>TECH.map((_,i)=>"tech-"+i),gen:qPlain(TECH)});
+TOPICS.push({id:"soap",g:"c",name:"SOAP notes",full:"SOAP notes",items:()=>SOAP.map((_,i)=>"soap-"+i),gen:qSoap});
+const TOPIC={};TOPICS.forEach(T=>TOPIC[T.id]=T);
+function prio(id){const r=st.items[id],t=today();if(!r||!r.l)return 2;if(r.l==="r")return 0;if((r.d||0)<=t)return 1;if(r.l==="a")return 1.5;return 3+((r.d||0)-t);}
+function fill(list,n,maxPer){ // list: [{id,T,p}] sorted by priority
+ const qs=[],per={};let guard=0;
+ while(qs.length<n&&guard++<6){
+  for(const x of list){if(qs.length>=n)break;if(maxPer&&(per[x.T.id]||0)>=maxPer)continue;if(qs.some(q=>q.id===x.id)&&guard===1)continue;
+   const q=x.T.gen(x.id);if(q){q.tag=x.T.full;qs.push(q);per[x.T.id]=(per[x.T.id]||0)+1;}}
+  if(!list.length)break;}
+ return qs;
+}
+function ranked(Ts,boost){const out=[];Ts.forEach(T=>T.items().forEach(id=>out.push({id:id,T:T,p:prio(id)-(boost&&T.g===boost?0.6:0)+Math.random()*0.6})));return out.sort((a,b)=>a.p-b.p);}
+function nextTest(){return TESTS.find(t=>daysUntil(t.date)>=0)||TESTS[2];}
+/* ---- session ---- */
+let ses=null;
+window.startSession=function(kind,arg){
+ let qs=[];
+ if(kind==="topic")qs=fill(ranked([TOPIC[arg]]),10);
+ if(kind==="daily")qs=shuffle(fill(ranked(TOPICS,nextTest().n),12,4));
+ if(kind==="boss"){const n=arg,plan={["m"+n]:9,["b"+n]:5,["mv"+n]:6};Object.keys(plan).forEach(k=>{qs=qs.concat(fill(shuffle(ranked([TOPIC[k]])),plan[k]));});qs=shuffle(qs).slice(0,20);}
+ if(!qs.length){h('<div class="card">Nothing to ask yet. <button class="lnk" onclick="home()">Home</button></div>');return;}
+ ses={kind:kind,arg:arg,qs:qs,i:0,combo:0,best:0,xp:0,grades:[],ans:null,sel:{},V:null};
+ renderSQ();
+};
+function mult(){return ses.combo>=6?3:(ses.combo>=3?2:1);}
+function comboHTML(){return ses.combo>=2?"\ud83d\udd25 "+ses.combo+" in a row"+(mult()>1?" \u00b7 \u00d7"+mult()+" XP":""):"";}
+function renderSQ(){
+ if(ses.i>=ses.qs.length)return endSession();
+ const q=ses.qs[ses.i];ses.ans=null;ses.sel={};
+ const opts=q.type==="multi"
+  ?q.opts.map((o,i)=>'<button class="btn opt" id="opt'+i+'" onclick="toggleOpt('+i+')">'+esc(o)+'</button>').join("")+'<button class="btn primary" id="chk" onclick="checkMulti()">Check</button>'
+  :q.opts.map((o,i)=>'<button class="btn opt" id="opt'+i+'" onclick="answerS('+i+')">'+esc(o)+'</button>').join("");
+ const title=ses.kind==="daily"?"Today\u2019s run":(ses.kind==="boss"?"\ud83c\udfc6 Boss \u00b7 Test "+ses.arg:"");
+ h('<div class="topnav"><button class="lnk" onclick="home()">&larr; Quit</button><span class="combo" id="combo">'+comboHTML()+'</span><span>'+(ses.i+1)+' / '+ses.qs.length+'</span></div>'
+  +'<div class="bar"><i style="width:'+Math.round(100*ses.i/ses.qs.length)+'%"></i></div>'
+  +'<div><span class="qtag">'+esc(title||q.tag||"")+(title&&q.tag?' \u00b7 '+esc(q.tag):'')+'</span></div>'
+  +'<div class="qtext">'+q.prompt+'</div>'
+  +(q.type==="fig"?'<div class="figbox qfig" id="qfig"></div>':'')
+  +opts+'<div id="sfb"></div>');
+ if(q.type==="fig"){const f=FIGB[q.fig];ses.V=figMount(document.getElementById("qfig"),f);
+  requestAnimationFrame(()=>{setVB(ses.V,focusVB(ses.V,f.L[q.idx]),false);figQOverlay(ses.V,q.idx,null);});}
+}
+function figQOverlay(V,idx,state){
+ const f=V.f,s=figScale(V),r=10.5/s;let o="";
+ f.L.forEach((e,i)=>{if(i!==idx)o+=rect(e,"cov",s,1);});
+ const e=f.L[idx];
+ o+=state?rect(e,"cov "+state,s)+fitText(e,e.a,s):rect(e,"cov pin act",s,3.2)+chip(e.x+r*1.05,e.y+e.h/2,r,"?","pc act");
+ V.ov.innerHTML=o;
+}
+window.answerS=function(i){
+ if(!ses||ses.ans!=null)return;const q=ses.qs[ses.i];ses.ans=i;const ok=i===q.correct;
+ q.opts.forEach((_,j)=>{const el=document.getElementById("opt"+j);el.disabled=true;if(j===q.correct)el.classList.add("correct");else if(j===i&&!ok)el.classList.add("wrong");});
+ if(q.type==="fig")figQOverlay(ses.V,q.idx,ok?"ok":"no");
+ grade(ok?"g":"r");
+};
+window.toggleOpt=function(i){if(!ses||ses.ans!=null)return;ses.sel[i]=!ses.sel[i];document.getElementById("opt"+i).classList.toggle("sel",!!ses.sel[i]);};
+window.checkMulti=function(){
+ if(!ses||ses.ans!=null)return;const q=ses.qs[ses.i];ses.ans=1;let hit=0,wrong=0;
+ q.opts.forEach((_,j)=>{const el=document.getElementById("opt"+j),c=q.cset.includes(j),s=!!ses.sel[j];el.disabled=true;el.classList.remove("sel");
+  if(c&&s){hit++;el.classList.add("correct");}else if(c){el.classList.add("missed");}else if(s){wrong++;el.classList.add("wrong");}});
+ document.getElementById("chk").style.display="none";
+ const n=q.cset.length;grade(hit===n&&!wrong?"g":(hit>=Math.ceil(n/2)&&wrong<=1?"a":"r"));
+};
+function grade(g){
+ const q=ses.qs[ses.i];record(q.id,g);ses.grades.push(g);
+ if(g==="g"){ses.combo++;ses.best=Math.max(ses.best,ses.combo);}else ses.combo=0;
+ if(ses.best>st.bestCombo){st.bestCombo=ses.best;save();}
+ const gain=g==="g"?10*mult():(g==="a"?4:0);ses.xp+=gain;gainXP(gain);buzz(g);
+ document.getElementById("combo").innerHTML=comboHTML();
+ document.getElementById("sfb").innerHTML='<div class="why'+(g==="g"?"":(g==="a"?" amb":" bad"))+'">'+(gain?'<span class="xpgain pop">+'+gain+' XP</span>':'')
+  +'<b>'+(g==="g"?"Correct":(g==="a"?"Nearly":"Not this time"))+'</b><div style="margin-top:4px">'+q.why+'</div></div>'
+  +'<button class="btn primary" style="margin-top:10px" onclick="nextQ()">'+(ses.i+1<ses.qs.length?"Next":"Finish")+'</button>';
+}
+window.nextQ=function(){ses.i++;renderSQ();};
+function markDaily(){const t=today(),s=st.streak;if(s.last===t)return false;s.count=s.last===t-1?s.count+1:1;s.last=t;s.best=Math.max(s.best||0,s.count);save();return true;}
+function endSession(){
+ const n=ses.qs.length,g=ses.grades.filter(x=>x==="g").length,a=ses.grades.filter(x=>x==="a").length,pct=Math.round(100*(g+a/2)/n);
+ let extra="",T=ses.kind==="topic"?TOPIC[ses.arg]:null;
+ if(ses.kind==="daily"){const fresh=markDaily();extra='<div class="streakbig pop">\ud83d\udd25 '+st.streak.count+'-day streak</div>'+(fresh?'':'<p class="mini">Today\u2019s run was already counted; the XP still banks.</p>');}
+ if(ses.kind==="boss"){st.boss[ses.arg]=Math.max(st.boss[ses.arg]||0,pct);save();
+  extra=pct>=80?'<div class="bossres win pop">\ud83c\udfc6 Boss beaten!</div>':'<div class="bossres">The boss survives. Hit 80% to beat it.</div>';}
+ const again=ses.kind==="topic"?"'topic','"+ses.arg+"'":(ses.kind==="boss"?"'boss',"+ses.arg:"'daily'");
+ h('<div class="card endcard"><div class="fig">'+(T?T.full:(ses.kind==="boss"?"Boss battle \u00b7 Test "+ses.arg:"Today\u2019s run"))+'</div>'
+  +'<div class="bigscore pop">'+pct+'%</div><div class="mini">'+g+' right'+(a?', '+a+' nearly':'')+' out of '+n+' \u00b7 best combo '+ses.best+'</div>'
+  +'<div class="xpbig">+'+ses.xp+' XP</div>'+extra
+  +(T?'<div class="enddots">'+dots(T.items())+'</div>':'')
+  +'<button class="btn primary" style="margin-top:14px" onclick="startSession('+again+')">Go again</button>'
+  +'<button class="btn" onclick="home()">Home</button></div>');
+ if(pct===100||(ses.kind==="boss"&&pct>=80))confetti();
+ checkBadges();
+}
+/* ---- badges ---- */
+function allGreen(T){const ids=T.items();return ids.length&&ids.every(id=>st.items[id]&&st.items[id].l==="g");}
+function pinsOf(f){return f.L.filter(e=>e.k!=="q").length;}
+const BADGES=[
+ {id:"first",name:"First run",desc:"Finish a daily run",ok:()=>st.streak.best>=1},
+ {id:"s3",name:"On a roll",desc:"3-day streak",ok:()=>st.streak.best>=3},
+ {id:"s7",name:"Habit formed",desc:"7-day streak",ok:()=>st.streak.best>=7},
+ {id:"c10",name:"Hot hands",desc:"10 right in a row",ok:()=>st.bestCombo>=10},
+ {id:"clean",name:"Clean sheet",desc:"Label a whole plate perfectly",ok:()=>FIGS.some(f=>st.labelBest[f.id]===pinsOf(f))},
+ {id:"safe",name:"Safe hands",desc:"Every contraindication green",ok:()=>allGreen(TOPIC.ci)},
+ {id:"flags",name:"Red flag radar",desc:"Every injury card green",ok:()=>allGreen(TOPIC.inj)},
+ {id:"soap",name:"Note perfect",desc:"Every SOAP card green",ok:()=>allGreen(TOPIC.soap)},
+ {id:"tech",name:"Technique nerd",desc:"Every technique card green",ok:()=>allGreen(TOPIC.tech)},
+ {id:"mover",name:"Prime mover",desc:"Every movement green",ok:()=>["mv1","mv2","mv3"].every(t=>allGreen(TOPIC[t]))},
+ {id:"m1",name:"Legs locked in",desc:"All lower limb muscles green",ok:()=>allGreen(TOPIC.m1)},
+ {id:"m2",name:"Core knowledge",desc:"All torso muscles green",ok:()=>allGreen(TOPIC.m2)},
+ {id:"m3",name:"Armed and ready",desc:"All upper limb muscles green",ok:()=>allGreen(TOPIC.m3)},
+ {id:"boss1",name:"Lower limb boss",desc:"Beat the Test 1 boss",ok:()=>(st.boss[1]||0)>=80},
+ {id:"boss2",name:"Torso boss",desc:"Beat the Test 2 boss",ok:()=>(st.boss[2]||0)>=80},
+ {id:"boss3",name:"Upper limb boss",desc:"Beat the Test 3 boss",ok:()=>(st.boss[3]||0)>=80}
+];
+function checkBadges(){const fresh=BADGES.filter(b=>!st.badges[b.id]&&b.ok());fresh.forEach(b=>st.badges[b.id]=today());if(fresh.length)save();
+ fresh.forEach((b,k)=>setTimeout(()=>toast("\ud83c\udfc5 <b>"+b.name+"</b> \u00b7 "+b.desc),400+k*1200));}
+/* ---- home ---- */
+function dots(ids){return '<span class="dots">'+ids.map(id=>{const r=st.items[id];return '<i class="d'+(r&&r.l?" "+r.l:"")+'"></i>';}).join("")+'</span>';}
+function greens(ids){return ids.filter(id=>st.items[id]&&st.items[id].l==="g").length;}
+function topicCard(T){const ids=T.items();return '<button class="topic" onclick="startSession(\'topic\',\''+T.id+'\')"><div class="tname"><span>'+T.name+'</span><span class="tcount">'+greens(ids)+'/'+ids.length+'</span></div>'+dots(ids)+'</button>';}
+function plateCls(f){const b=st.labelBest[f.id];if(b==null)return "";const r=b/pinsOf(f);return r>=0.8?"g":(r>=0.5?"a":"r");}
+function plateCard(n){const fs=FIGS.filter(f=>f.tests.includes(n));
+ return '<button class="topic" onclick="labelMenu('+n+')"><div class="tname"><span>Label the plates</span><span class="tcount">'+fs.filter(f=>plateCls(f)==="g").length+'/'+fs.length+'</span></div><span class="dots">'+fs.map(f=>'<i class="d '+plateCls(f)+'"></i>').join("")+'</span></button>';}
+window.home=function(){
+ const nt=nextTest(),dd=daysUntil(nt.date),L=lvl(st.xp),top=L>=LEVELS.length-1;
+ const pct=top?100:Math.round(100*(st.xp-need(L))/(need(L+1)-need(L)));
+ const t=today(),s=st.streak,streak=s.last>=t-1?s.count:0,done=s.last===t,bb=st.boss[nt.n];
+ let o='<div class="card hero"><div class="lvlrow"><div><div class="fig">Level '+(L+1)+'</div><div class="lvlname">'+LEVELS[L]+'</div></div>'
+  +'<div class="streak'+(streak?'':' off')+'">\ud83d\udd25 '+streak+'<span>day streak</span></div></div>'
+  +'<div class="xpbar"><i style="width:'+pct+'%"></i></div><div class="mini">'+st.xp+' XP'+(top?'':' \u00b7 '+(need(L+1)-st.xp)+' to '+LEVELS[L+1])+'</div>'
+  +'<button class="btn primary" style="margin-top:12px" onclick="startSession(\'daily\')">'+(done?'\u2713 Today\u2019s run done \u00b7 go again for XP':'\u25b6 Today\u2019s run \u00b7 12 questions')+'</button>'
+  +'<button class="btn primary" id="installbtn" style="display:'+(deferredInstall?'block':'none')+'" onclick="installApp()">Install as an app</button></div>'
+  +'<button class="card bosscard" onclick="startSession(\'boss\','+nt.n+')"><span class="ico">\ud83c\udfc6</span><span class="bt"><span class="fig">Boss battle</span><b>Test '+nt.n+' \u00b7 '+nt.name+'</b><span class="mini">'+(dd>=0?dd+' days to go':'Done')+' \u00b7 '+(bb!=null?(bb>=80?'beaten, best '+bb+'%':'best '+bb+'%, need 80%'):'20 questions, need 80%')+'</span></span></button>'
+  +'<div class="section-h">Drill a category</div>';
+ [1,2,3].forEach(n=>{const T=TESTS[n-1],d=daysUntil(T.date);
+  o+='<div class="grp"><div class="grph"><span>Test '+n+' \u00b7 '+T.name+'</span><button class="lnk" onclick="testMenu('+n+')">'+(d>=0?d+' days':'done')+' \u00b7 more</button></div>'
+   +topicCard(TOPIC["m"+n])+topicCard(TOPIC["b"+n])+topicCard(TOPIC["mv"+n])+plateCard(n)+'</div>';});
+ o+='<div class="grp"><div class="grph"><span>Clinical</span></div>'+["ci","inj","tech","soap"].map(id=>topicCard(TOPIC[id])).join("")
+  +'<p class="mini" style="margin:2px 2px 0">Clinical cards follow standard UK sports massage practice. Where OSSM\u2019s notes differ, the course wins.</p></div>'
+  +'<div class="card"><button class="btn" onclick="statsView()">Progress &amp; badges \u00b7 '+Object.keys(st.badges).length+'/'+BADGES.length+'</button><button class="btn ghost" onclick="credits()">About &amp; credits</button></div>';
+ h(o);
+};
+window.testMenu=function(n){const t=TESTS[n-1];
+ h('<div class="topnav"><button class="lnk" onclick="home()">&larr; Home</button><span>'+t.weekend+'</span></div><h2 class="plate">Test '+n+' \u00b7 '+t.name+'</h2>'
+  +'<div class="card"><button class="btn primary" onclick="startSession(\'boss\','+n+')">\ud83c\udfc6 Boss battle \u00b7 20 questions</button>'
+  +'<button class="btn" onclick="learnMenu('+n+')">Learn (flashcards)</button><button class="btn" onclick="labelMenu('+n+')">Label the plates</button>'
+  +'<button class="btn ghost" onclick="browse('+n+')">Read the reference</button></div>');};
+/* ---- progress & badges ---- */
+function nameOf(id){
+ if(MB[id])return MB[id].name;if(id.startsWith("bone-"))return (BB[id.slice(5)]||{}).bone;if(id.startsWith("joint-"))return JOINT_NAMES[id.slice(6)];
+ if(id.startsWith("mv-")){const m=MV[id.slice(3)];return m?"Movement: "+m.m:null;}
+ const p=id.split("-"),src={ci:CONTRA,inj:INJ,tech:TECH,soap:SOAP}[p[0]];return src&&src[+p[1]]?src[+p[1]].n:null;
+}
 window.statsView=function(){
- const acc=st.totals.n?Math.round(100*st.totals.r/st.totals.n):0;
- const weak=Object.keys(st.items).filter(isWeak).map(id=>{
-   const m=MB[id]; if(m)return m.name;
-   if(id.startsWith("joint-"))return JOINT_NAMES[id.slice(6)]||null;
-   const b=id.startsWith("bone-")?BB[id.slice(5)]:null; return b?b.bone:null;
- }).filter(Boolean);
- h('<div class="topnav"><button class="lnk" onclick="home()">&larr; Home</button></div>'
-  +'<h2 class="plate">Progress</h2>'
-  +'<div class="card"><div class="statgrid">'
-  +'<div><div class="v">'+st.totals.n+'</div><div class="k">answered</div></div>'
-  +'<div><div class="v">'+acc+'%</div><div class="k">accuracy</div></div>'
-  +'<div><div class="v">'+Object.keys(st.learned).length+'</div><div class="k">cards learned</div></div>'
-  +'</div></div>'
-  +'<div class="card"><div class="fig">Needs work</div>'
-  +(weak.length?weak.map(w=>'<div class="listline"><span>'+esc(w)+'</span></div>').join(""):'<p class="mini">Nothing flagged yet - weak spots show up here once quizzed.</p>')
-  +'</div>'
+ const L=lvl(st.xp),acc=st.totals.n?Math.round(100*st.totals.r/st.totals.n):0;
+ const red=Object.keys(st.items).filter(id=>st.items[id].l==="r").map(nameOf).filter(Boolean);
+ h('<div class="topnav"><button class="lnk" onclick="home()">&larr; Home</button></div><h2 class="plate">Progress &amp; badges</h2>'
+  +'<div class="card"><div class="statgrid"><div><div class="v">'+(L+1)+'</div><div class="k">'+LEVELS[L]+'</div></div><div><div class="v">'+st.xp+'</div><div class="k">XP</div></div><div><div class="v">'+acc+'%</div><div class="k">accuracy</div></div></div>'
+  +'<div class="statgrid"><div><div class="v">\ud83d\udd25 '+(st.streak.last>=today()-1?st.streak.count:0)+'</div><div class="k">streak</div></div><div><div class="v">'+(st.streak.best||0)+'</div><div class="k">best streak</div></div><div><div class="v">'+st.bestCombo+'</div><div class="k">best combo</div></div></div></div>'
+  +'<div class="card"><div class="fig">Badges</div><div class="badges">'+BADGES.map(b=>'<div class="bdg'+(st.badges[b.id]?'':' off')+'">'+(st.badges[b.id]?'\ud83c\udfc5':'\ud83d\udd12')+' <b>'+b.name+'</b><span class="mini">'+b.desc+'</span></div>').join("")+'</div></div>'
+  +'<div class="card"><div class="fig">Last answer wrong</div>'+(red.length?red.map(w=>'<div class="listline"><span>'+esc(w)+'</span></div>').join(""):'<p class="mini">Nothing red right now.</p>')+'</div>'
   +'<button class="btn ghost" onclick="if(confirm(\'Wipe all progress on this device?\')){localStorage.removeItem(KEY);location.reload();}">Reset all progress</button>');
 };
+
 /* ================= INSTALL & OFFLINE ================= */
 let deferredInstall=null;
 function setInstallBtn(on){const b=document.getElementById("installbtn");if(b)b.style.display=on?"block":"none";}

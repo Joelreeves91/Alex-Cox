@@ -16,5 +16,7 @@ After changing anything in `img` or `icons`, bump `CACHE` in `sw.js` (e.g. `pt62
 ## Editing
 Muscle tiers, attachments and actions are in the `MUSCLES` list near the top of the script in `index.html`. Each muscle has `tier:"detail"` (orange on the sheet) or `tier:"general"` (white on the sheet).
 
+Movements, contraindications, injuries, techniques and SOAP cards are the `MOVES`, `CONTRA`, `INJ`, `TECH` and `SOAP` lists in the same script. Edit or add cards there to match OSSM's handouts; progress dots follow each card's position in its list.
+
 ## Credits
 See `CREDITS.md`.
